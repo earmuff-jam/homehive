@@ -1,6 +1,6 @@
 import React from "react";
 
-import { useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 
 import EditPdfDocumentPanel from "./EditPdfDocumentPanel";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -62,23 +62,19 @@ describe("EditPdfDocumentPanel", () => {
   };
 
   const TestWrapper = ({ values = defaultValues, ...props }) => {
-    const { control, formState, trigger } = useForm({
+    const methods = useForm({
       mode: "onChange",
       defaultValues: values,
     });
 
     return (
-      <>
-        <EditPdfDocumentPanel
-          control={control}
-          errors={formState.errors}
-          {...props}
-        />
+      <FormProvider {...methods}>
+        <EditPdfDocumentPanel {...props} />
 
-        <button type="button" onClick={() => trigger()}>
+        <button type="button" onClick={() => methods.trigger()}>
           Validate
         </button>
-      </>
+      </FormProvider>
     );
   };
 

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Controller } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 
 import {
   AddCircleOutlineRounded,
@@ -35,8 +35,6 @@ const getFieldRules = (fieldName) => ({
 
 const EditPdfDocumentPanel = ({
   signerFields = [],
-  control,
-  errors,
   signers = [],
   activeSigner,
   handleSelectSigner,
@@ -45,6 +43,9 @@ const EditPdfDocumentPanel = ({
   addFollowUpSigners,
   handleRemoveSigner,
 }) => {
+  const { control, formState } = useFormContext();
+  const errors = formState?.errors;
+
   return (
     <Box
       sx={{
@@ -53,6 +54,8 @@ const EditPdfDocumentPanel = ({
         flex: 1,
         position: "sticky",
         alignSelf: "flex-start",
+        height: "800px",
+        overflowY: "auto",
       }}
     >
       <Stack spacing={1} marginBottom="1rem" data-tour="esign-4">
@@ -113,7 +116,7 @@ const EditPdfDocumentPanel = ({
           )}
         </Box>
 
-        <Stack spacing={1} sx={{ maxHeight: 420, overflowY: "auto" }}>
+        <Stack spacing={1}>
           {signerFields.map((fieldSigner, index) => {
             const signer = signers[index] || fieldSigner;
             const isActive = activeSigner?.id === signer.id;
