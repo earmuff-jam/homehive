@@ -1,10 +1,6 @@
 import dayjs from "dayjs";
 
-import {
-  CompleteRentStatusEnumValue,
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-} from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 
 // useSelectedPropertyDetails ...
 // defines a function that returns details about a specific property
@@ -42,9 +38,9 @@ export const useSelectedPropertyDetails = (
     const isCurrentMonthPaid =
       currentMonthRent?.rentMonth === today.format("MMMM") &&
       [
-        ManualRentStatusEnumValue,
-        CompleteRentStatusEnumValue,
-        PaidRentStatusEnumValue,
+        PAYMENT_STATUS.Complete,
+        PAYMENT_STATUS.Manual,
+        PAYMENT_STATUS.Paid,
       ].includes(currentMonthRent?.status);
 
     if (!isCurrentMonthPaid) {

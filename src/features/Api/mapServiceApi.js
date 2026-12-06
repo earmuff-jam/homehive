@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-// MapserviceApiTagTypes ...
-const MapserviceApiTagTypes = {
+// MapServiceApiTagTypes ...
+const MapServiceApiTagTypes = {
   userLatLon: "userLatLon",
 };
 
@@ -14,14 +14,16 @@ export const mapServiceApi = createApi({
       return headers;
     },
   }),
-  tagTypes: [MapserviceApiTagTypes.userLatLon],
+  tagTypes: [MapServiceApiTagTypes.userLatLon],
   endpoints: (builder) => ({
+    // getUserLatlon ...
+    // defines a function that retrieves user lat / lon
     getUserLatlon: builder.query({
       query: (address) => {
         const encodedAddress = encodeURIComponent(address);
         return `search?q=${encodedAddress}&format=json&limit=1`;
       },
-      providesTags: [MapserviceApiTagTypes.userLatLon],
+      providesTags: [MapServiceApiTagTypes.userLatLon],
       transformResponse: (response) => {
         if (!response?.length) return null;
         const { lat, lon } = response[0];

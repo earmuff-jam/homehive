@@ -2,12 +2,12 @@ import React from "react";
 
 import { Card, CardContent, Grid, Skeleton, Typography } from "@mui/material";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
-import { formatCurrency, getOccupancyRate } from "features/Rent/utils";
+import { getOccupancyRate } from "features/Rent/utils/getOccupancyRate";
 
 export default function PropertyStatistics({
   isPropertyLoading,
   property,
-  isAnyTenantSoR,
+  isAnyTenantSoR = false,
   tenants,
   dataTour,
 }) {
@@ -70,7 +70,7 @@ export default function PropertyStatistics({
           <Card variant="outlined">
             <CardContent sx={{ textAlign: "center" }}>
               <Typography variant="h4" color="success.main">
-                {formatCurrency(totalRent)}
+                {totalRent.toFixed(2)}
               </Typography>
               <Typography variant="body2" color="text.secondary">
                 Monthly Revenue

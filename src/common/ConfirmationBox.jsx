@@ -11,7 +11,6 @@ import {
 import AButton from "common/AButton";
 
 // DefaultConfirmationBoxProps ...
-// default confirmation box props
 export const DefaultConfirmationBoxProps = {
   value: false,
   updateKey: null,

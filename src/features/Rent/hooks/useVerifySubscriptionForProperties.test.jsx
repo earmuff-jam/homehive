@@ -1,9 +1,9 @@
-import { Role } from "features/Auth/AuthHelper";
 import {
   PROFESSIONAL_PLAN_PRODUCT_NAME,
   STARTER_PLAN_PRODUCT_NAME,
 } from "features/Rent/constants";
 import { useVerifySubscriptionForProperties } from "features/Rent/hooks/useVerifySubscriptionForProperties";
+import { Role } from "src/constants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockUser = {

@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
-import { Role } from "features/Auth/AuthHelper";
-import { DefaultRentXPropertiesLimit } from "features/Rent/constants";
+import { AUTHORIZED_MAX_PROPERTIES_LIMIT } from "features/Rent/constants";
+import { Role } from "src/constants";
 
 // useVerifySubscriptionForProperties ...
 // defines a function that verifies the subscription details for the logged in user.
@@ -39,7 +39,7 @@ export const useVerifySubscriptionForProperties = (
     }
 
     const allowedPropertiesLimit =
-      DefaultRentXPropertiesLimit[selectedSubscription?.productName] || 0;
+      AUTHORIZED_MAX_PROPERTIES_LIMIT[selectedSubscription?.productName] || 0;
 
     return {
       canAddProperty: activePropertiesCount < allowedPropertiesLimit,

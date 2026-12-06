@@ -10,7 +10,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
-import { PropertiesRouteUri, PropertyRouteUri } from "common/utils";
+import { PropertiesRouteUri, PropertyRouteUri } from "src/constants";
 
 const NavigationGroup = ({
   label,

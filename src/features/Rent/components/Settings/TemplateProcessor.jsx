@@ -1,19 +1,11 @@
 import dayjs from "dayjs";
 
-import {
-  EditInvoiceRouteUri,
-  fetchLoggedInUser,
-  isSelectedFeatureEnabled,
-} from "common/utils";
 import { processTemplate } from "features/Rent/components/Settings/common";
-import {
-  CreateInvoiceEnumValue,
-  OneTimePaymentRequest,
-  PaymentReminderEnumValue,
-  RenewLeaseNoticeEnumValue,
-  SendDefaultInvoiceEnumValue,
-  stripHTMLForEmailMessages,
-} from "features/Rent/utils";
+import { QUICK_ACTIONS_MENU_OPTIONS } from "features/Rent/constants";
+import { getFormattedEmailMsg } from "features/Rent/utils/getFormattedEmailMsg";
+import { EditInvoiceRouteUri, FEATURE_FLAG_CONSTANTS } from "src/constants";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export const handleQuickConnectAction = (
   action,
@@ -28,7 +20,7 @@ export const handleQuickConnectAction = (
   setOnetimeCharge,
 ) => {
   const today = dayjs();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const unit = primaryTenant?.term.endsWith("y") ? "year" : "month";
   const leaseEndDate = dayjs(primaryTenant?.startDate)
@@ -56,17 +48,17 @@ export const handleQuickConnectAction = (
   };
 
   switch (action) {
-    case CreateInvoiceEnumValue: {
+    case QUICK_ACTIONS_MENU_OPTIONS.CreateInvoice: {
       redirectTo(EditInvoiceRouteUri);
       break;
     }
 
-    case OneTimePaymentRequest: {
+    case QUICK_ACTIONS_MENU_OPTIONS.OnetimePayment: {
       setOnetimeCharge(true);
       break;
     }
 
-    case SendDefaultInvoiceEnumValue: {
+    case QUICK_ACTIONS_MENU_OPTIONS.SendDefaultInvoice: {
       const invoiceSubject = processTemplate(
         templates.invoice.subject,
         templateVariables,
@@ -93,7 +85,7 @@ export const handleQuickConnectAction = (
       break;
     }
 
-    case PaymentReminderEnumValue: {
+    case QUICK_ACTIONS_MENU_OPTIONS.PaymentReminder: {
       const reminderSubject = processTemplate(
         templates.reminder.subject,
         templateVariables,
@@ -120,7 +112,7 @@ export const handleQuickConnectAction = (
       break;
     }
 
-    case RenewLeaseNoticeEnumValue: {
+    case QUICK_ACTIONS_MENU_OPTIONS.RenewLease: {
       const reminderSubject = processTemplate(
         templates.noticeOfLeaseRenewal.subject,
         templateVariables,
@@ -150,20 +142,21 @@ export const handleQuickConnectAction = (
 };
 
 // formatEmail ...
-// defines a function that is used to send email notification
 const formatEmail = ({ to, subject, body, html }, sendEmail) => {
-  const isEmailEnabled = isSelectedFeatureEnabled("sendEmail");
+  const isEmailEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.EmailService,
+  );
 
-  // if client has ability to send email, use that else just use whatever is available
   if (isEmailEnabled) {
     sendEmail({
       to: to,
       subject: subject,
-      text: stripHTMLForEmailMessages(body),
+      text: getFormattedEmailMsg(body),
       html: html,
     });
   } else {
-    const plainTextBody = stripHTMLForEmailMessages(body);
+    // user option if email flag is off
+    const plainTextBody = getFormattedEmailMsg(body);
     const mailtoLink = `mailto:${to}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(plainTextBody)}`;

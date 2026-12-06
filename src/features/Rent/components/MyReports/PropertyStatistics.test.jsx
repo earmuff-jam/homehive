@@ -40,7 +40,7 @@ describe("PropertyStatistics", () => {
     });
 
     it("renders correctly and matches snapshot", () => {
-      vi.setSystemTime(new Date("2026-08-13"));
+      vi.setSystemTime(new Date("2026-08-13T12:00:00.000Z"));
 
       const { asFragment } = render(
         <PropertyStatistics

@@ -9,10 +9,6 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
   useGetSubscriptionOptionsQuery: vi.fn(),
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  formatCurrency: vi.fn((val) => val),
-}));
-
 describe("Pricing tests", () => {
   const mockSetSelectedSubscription = vi.fn();
 

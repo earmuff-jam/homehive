@@ -10,23 +10,26 @@ import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { EditInvoiceRouteUri, isSelectedFeatureEnabled } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useGetInvoiceListQuery } from "features/Api/invoiceApi";
 import InvoiceSelector from "features/Invoice/components/InvoiceSelector/InvoiceSelector";
 import ReportTable from "features/Invoice/components/PdfViewer/ReportTable";
 import Salutation from "features/Invoice/components/UserInfo/Salutation";
 import { DefaultInvoiceStatusIcons } from "features/Invoice/constants";
+import { getInvoiceHtml } from "features/Invoice/utils/getInvoiceHtml";
 import withDialog from "features/Invoice/withDialog";
-import { generateInvoiceHTML } from "features/Layout/utils";
 import { useAppTitle } from "hooks/useAppTitle";
+import { EditInvoiceRouteUri, FEATURE_FLAG_CONSTANTS } from "src/constants";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
 const PdfViewer = ({ setDialog, showWatermark = false }) => {
   useAppTitle("View Invoice");
 
   const navigate = useNavigate();
   const [, setOpenDrawer] = useOutletContext();
-  const isEmailEnabled = isSelectedFeatureEnabled("sendEmail");
+  const isEmailEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.EmailService,
+  );
 
   const { data: invoiceList, isLoading: isInvoiceListLoading } =
     useGetInvoiceListQuery();
@@ -81,11 +84,7 @@ const PdfViewer = ({ setDialog, showWatermark = false }) => {
         ? `Invoice Details - ${invoiceHeader}`
         : "Invoice Details",
       text: "Please view your attached invoice.",
-      html: generateInvoiceHTML(
-        receiverDetail,
-        invoiceDetail,
-        invoiceStatusLabel,
-      ),
+      html: getInvoiceHtml(receiverDetail, invoiceDetail, invoiceStatusLabel),
     });
   };
 

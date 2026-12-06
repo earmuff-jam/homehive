@@ -9,7 +9,7 @@ import {
 } from "@mui/icons-material";
 import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import AButton from "common/AButton";
-import { MaxSizeInMB } from "features/Rent/constants";
+import { FILE_MAX_SIZE_MB } from "features/Rent/constants";
 
 const ImagePicker = ({ uploadToCloud }) => {
   const fileInputRef = useRef(null);
@@ -23,7 +23,7 @@ const ImagePicker = ({ uploadToCloud }) => {
     const imageType = file.type.startsWith("image/");
     const sizeInMB = file.size / (1024 * 1024);
 
-    if (sizeInMB > MaxSizeInMB || !imageType) {
+    if (sizeInMB > FILE_MAX_SIZE_MB || !imageType) {
       setSelectedImage(null);
       event.target.value = "";
     } else {

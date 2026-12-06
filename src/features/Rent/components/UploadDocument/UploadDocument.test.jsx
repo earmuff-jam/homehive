@@ -9,13 +9,6 @@ vi.mock("features/Rent/components/UploadDocument/FileDetails", () => ({
   default: () => <div data-testid="file-details" />,
 }));
 
-vi.mock("common/utils", () => ({
-  __esModule: true,
-  fetchLoggedInUser: () => ({
-    uid: "test-user",
-  }),
-}));
-
 describe("UploadDocument Snapshot Tests", () => {
   it("matches snapshot", () => {
     const { asFragment } = render(

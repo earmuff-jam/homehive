@@ -3,6 +3,7 @@ import React from "react";
 import PropertyOwnerInfoCard from "./PropertyOwnerInfoCard";
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { PAYMENT_STATUS, PAYMENT_TYPE } from "features/Rent/constants";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { mockCreateRentRecord, mockUpdateUser } = vi.hoisted(() => ({
@@ -10,33 +11,17 @@ const { mockCreateRentRecord, mockUpdateUser } = vi.hoisted(() => ({
   mockUpdateUser: vi.fn(),
 }));
 
-vi.mock("common/utils", () => ({
-  fetchLoggedInUser: () => ({
+vi.mock("src/utils/getLoggedInUser", () => ({
+  getLoggedInUser: () => ({
     uid: "user-1",
     email: "tenant@test.com",
   }),
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  CashAppRentPaymentEnumValue: "CASH_APP",
-  StripeRentPaymentEnumValue: "STRIPE",
-  CompleteRentStatusEnumValue: "COMPLETE",
-  PaidRentStatusEnumValue: "PAID",
-  ManualRentStatusEnumValue: "MANUAL",
-  RentIntentStatusEnumValue: "INTENT",
-  formatCurrency: (value) => value,
+vi.mock("features/Rent/utils/getNumberOfDaysPastDue", () => ({
   getNumberOfDaysPastDue: () => ({ count: 0 }),
 }));
 
-vi.mock("features/Rent/constants", async (importOriginal) => {
-  const actual = await importOriginal();
-
-  return {
-    ...actual,
-  };
-});
-
-// RTK Query hooks
 vi.mock("features/Api/firebaseUserApi", () => ({
   useUpdateUserByUidMutation: () => [mockUpdateUser, {}],
   useGetUserDataByIdQuery: () => ({
@@ -53,7 +38,14 @@ vi.mock("features/Api/firebaseUserApi", () => ({
 
 vi.mock("features/Api/tenantsApi", () => ({
   useGetTenantByPropertyIdQuery: () => ({
-    data: [],
+    data: [
+      {
+        initialLateFee: 0,
+        dailyLateFee: 0,
+        startDate: "2026-12-01",
+        gracePeriod: 0,
+      },
+    ],
   }),
 }));
 
@@ -94,7 +86,6 @@ vi.mock("features/Rent/components/Settings/common", () => ({
   getStripeFailureReasons: () => [],
 }));
 
-// Payment components
 vi.mock("features/Rent/common/PayRentButtonGroup", () => ({
   default: ({ handleCashAppClick, handleStripeClick }) => (
     <>
@@ -178,12 +169,16 @@ describe("PropertyOwnerInfoCard", () => {
     await waitFor(() => {
       expect(mockCreateRentRecord).toHaveBeenCalledWith(
         expect.objectContaining({
-          paymentMethod: "CASH_APP",
-          status: "INTENT",
+          paymentMethod: PAYMENT_TYPE.CashApp.method,
+          status: PAYMENT_STATUS.Intent,
           propertyId: "property-1",
           propertyOwnerId: "owner-1",
           tenantId: "user-1",
           tenantEmail: "tenant@test.com",
+          rentAmount: "1200.00",
+          additionalCharges: "0.00",
+          initialLateFee: "0.00",
+          dailyLateFee: 0,
         }),
       );
     });
@@ -192,7 +187,7 @@ describe("PropertyOwnerInfoCard", () => {
       expect(mockUpdateUser).toHaveBeenCalledWith({
         uid: "user-1",
         newData: {
-          preferredMethodOfRentPayment: "CASH_APP",
+          preferredMethodOfRentPayment: PAYMENT_TYPE.CashApp.method,
         },
       });
     });

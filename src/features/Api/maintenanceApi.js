@@ -11,7 +11,6 @@ import {
 import { authenticatorFirestore as db } from "src/config";
 
 // MaintenanceApiTagTypes ...
-// used to define the tag types for maintenance api
 const MaintenanceApiTagTypes = {
   getMaintenanceRecord: "property/getMaintenanceRecord",
   getMaintenanceRecords: "property/getMaintenanceRecords",
@@ -98,7 +97,7 @@ export const maintenanceApi = createApi({
       ],
     }),
     // updateMaintenanceData ...
-    // update maintenance record
+    // defines a function that updates maintenance record
     updateMaintenanceData: builder.mutation({
       async queryFn(maintenanceData) {
         try {

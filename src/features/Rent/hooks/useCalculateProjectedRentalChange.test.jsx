@@ -1,12 +1,6 @@
 // useCalculateProjectedRentalChange.test.js
 import { useCalculateProjectedRentalChange } from "./useCalculateProjectedRentalChange";
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("features/Rent/utils", () => ({
-  ManualRentStatusEnumValue: "manual",
-  CompleteRentStatusEnumValue: "complete",
-  PaidRentStatusEnumValue: "paid",
-}));
+import { describe, expect, it } from "vitest";
 
 describe("useCalculateProjectedRentalChange", () => {
   it("returns projected rental change", () => {

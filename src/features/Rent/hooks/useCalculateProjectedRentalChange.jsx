@@ -1,13 +1,7 @@
 import dayjs from "dayjs";
 
-import {
-  CompleteRentStatusEnumValue,
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-} from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 
-// useCalculateProjectedRentalChange ...
-// defines a function that calculates projected rental change
 export const useCalculateProjectedRentalChange = (
   rents = [],
   projectRentIncrease = 0,
@@ -16,9 +10,9 @@ export const useCalculateProjectedRentalChange = (
   const sortedRentalPayments = rents
     ?.filter((rent) =>
       [
-        ManualRentStatusEnumValue,
-        CompleteRentStatusEnumValue,
-        PaidRentStatusEnumValue,
+        PAYMENT_STATUS.Complete,
+        PAYMENT_STATUS.Manual,
+        PAYMENT_STATUS.Paid,
       ].includes(rent.status),
     )
     .sort((a, b) => dayjs(a?.createdOn) - dayjs(b.createdOn));

@@ -4,18 +4,19 @@ import { useLocation } from "react-router-dom";
 
 import Banner from "./Banner";
 import { render, screen } from "@testing-library/react";
-import { isBasePlanUser } from "common/utils";
+import { getIsBasePlanUser } from "src/utils/getIsBasePlanUser";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// mock react-router
 vi.mock("react-router-dom", () => ({
   useLocation: vi.fn(),
 }));
 
-// mock util
-vi.mock("common/utils", () => ({
-  isBasePlanUser: vi.fn(),
-  fetchLoggedInUser: vi.fn(),
+vi.mock("src/utils/getLoggedInUser", () => ({
+  getLoggedInUser: vi.fn(),
+}));
+
+vi.mock("src/utils/getIsBasePlanUser", () => ({
+  getIsBasePlanUser: vi.fn(),
 }));
 
 vi.mock("features/Api/firebaseUserApi", () => ({
@@ -36,7 +37,7 @@ describe("Banner Tests", () => {
 
     it("renders banner when isBasePlanUser returns true", () => {
       useLocation.mockReturnValue({ pathname: "/dashboard" });
-      isBasePlanUser.mockReturnValue(true);
+      getIsBasePlanUser.mockReturnValue(true);
 
       render(<Banner />);
 
@@ -49,7 +50,7 @@ describe("Banner Tests", () => {
 
     it("does not render banner when isBasePlanUser returns false", () => {
       useLocation.mockReturnValue({ pathname: "/dashboard" });
-      isBasePlanUser.mockReturnValue(false);
+      getIsBasePlanUser.mockReturnValue(false);
 
       render(<Banner />);
 

@@ -5,12 +5,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@emotion/react";
 import { CssBaseline } from "@mui/material";
 import { TourProvider } from "@reactour/tour";
-import { buildAppRoutes } from "common/ApplicationConfig";
 import ScrollTopProvider from "common/ScrollTop/ScrollTopProvider";
-import { GeneratedTourSteps } from "common/TourSteps";
 import Layout from "features/Layout/Layout";
+import { getGeneratedTourSteps } from "features/Tour/utils/getGeneratedTourSteps";
 import { MainAppRoutes } from "src/Routes";
 import { darkTheme, lightTheme } from "src/Theme";
+import { getRoutes } from "src/utils/getRoutes";
 
 function App() {
   const [currentThemeIdx, setCurrentThemeIdx] = useState(
@@ -22,7 +22,7 @@ function App() {
       theme={Number(currentThemeIdx) === 0 ? lightTheme : darkTheme}
     >
       <CssBaseline />
-      <TourProvider steps={GeneratedTourSteps}>
+      <TourProvider steps={getGeneratedTourSteps}>
         <ScrollTopProvider>
           <BrowserRouter>
             <Routes>
@@ -36,7 +36,7 @@ function App() {
                   />
                 }
               >
-                {buildAppRoutes(MainAppRoutes)}
+                {getRoutes(MainAppRoutes)}
               </Route>
             </Routes>
           </BrowserRouter>

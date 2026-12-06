@@ -15,23 +15,21 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import {
-  authorizedServerLevelFeatureFlags,
-  filterAuthorizedRoutesForNavBar,
-  isValidFeatureFlagsForRoutes,
-} from "common/ApplicationConfig";
+import { EsignAppRoutes } from "features/Esign/Routes";
+import { InvoiceAppRoutes } from "features/Invoice/Routes";
+import NavigationGroup from "features/Layout/components/NavBar/NavigationGroup";
+import { getNavBarRoutes } from "features/Layout/utils/getNavBarRoutes";
+import { RentalAppRoutes } from "features/Rent/Routes";
+import { MainAppRoutes } from "src/Routes";
 import {
   MainEsignAppRouteUri,
   MainInvoiceAppRouteUri,
   MainRentAppRouteUri,
-  fetchLoggedInUser,
-} from "common/utils";
-import { EsignAppRoutes } from "features/Esign/Routes";
-import { InvoiceAppRoutes } from "features/Invoice/Routes";
-import NavigationGroup from "features/Layout/components/NavBar/NavigationGroup";
-import { buildChildrenRoutes } from "features/Layout/utils";
-import { RentalAppRoutes } from "features/Rent/Routes";
-import { MainAppRoutes } from "src/Routes";
+} from "src/constants";
+import { getAuthorizedFeatureFlags } from "src/utils/getAuthorizedFeatureFlags";
+import { getAuthorizedRoutesForNavBar } from "src/utils/getAuthorizedRoutesForNavBar";
+import { getIsValidFeatureFlagsForRoutes } from "src/utils/getIsValidFeatureFlagsForRoutes";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function NavBar({
   openDrawer,
@@ -42,7 +40,7 @@ export default function NavBar({
   const theme = useTheme();
   const navigate = useNavigate();
 
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const { pathname } = useLocation();
 
   // the timeout allows to close the drawer first before navigation occurs.
@@ -116,8 +114,8 @@ export default function NavBar({
         >
           {MainAppRoutes.map(
             ({ id, label, icon, path, requiredFlags, config }) => {
-              const isRouteValid = isValidFeatureFlagsForRoutes(
-                authorizedServerLevelFeatureFlags(),
+              const isRouteValid = getIsValidFeatureFlagsForRoutes(
+                getAuthorizedFeatureFlags(),
                 requiredFlags,
               );
               if (!isRouteValid) return null;
@@ -131,11 +129,11 @@ export default function NavBar({
 
               let childRoutes = [];
               if (path.startsWith(MainInvoiceAppRouteUri)) {
-                childRoutes = buildChildrenRoutes(InvoiceAppRoutes, user);
+                childRoutes = getNavBarRoutes(InvoiceAppRoutes, user);
               } else if (path.startsWith(MainRentAppRouteUri)) {
-                childRoutes = buildChildrenRoutes(RentalAppRoutes, user);
+                childRoutes = getNavBarRoutes(RentalAppRoutes, user);
               } else if (path.startsWith(MainEsignAppRouteUri)) {
-                childRoutes = buildChildrenRoutes(EsignAppRoutes, user);
+                childRoutes = getNavBarRoutes(EsignAppRoutes, user);
               }
 
               if (childRoutes.length > 0) {
@@ -147,9 +145,7 @@ export default function NavBar({
                     pathname={pathname}
                     theme={theme}
                     navigate={handleMenuItemClick}
-                    childrenRoutes={filterAuthorizedRoutesForNavBar(
-                      childRoutes,
-                    )}
+                    childrenRoutes={getAuthorizedRoutesForNavBar(childRoutes)}
                   />
                 );
               }

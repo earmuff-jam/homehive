@@ -3,10 +3,11 @@ import React from "react";
 import { ArticleRounded, QuestionAnswerRounded } from "@mui/icons-material";
 import {
   EsignAppFaqRouteUri,
+  FEATURE_FLAG_CONSTANTS,
   FaqRoutePath,
   ViewEsignRoutePath,
   ViewEsignRouteUri,
-} from "common/utils";
+} from "src/constants";
 
 const PdfEditor = React.lazy(
   () => import("features/Esign/components/Esign/PdfEditor"),
@@ -22,7 +23,7 @@ export const EsignAppRoutes = [
     routeUri: ViewEsignRouteUri,
     element: <PdfEditor />,
     icon: <ArticleRounded fontSize="small" />,
-    requiredFlags: ["esign"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Esign],
     config: {
       breadcrumb: {
         value: "Esign",
@@ -42,7 +43,7 @@ export const EsignAppRoutes = [
     routeUri: EsignAppFaqRouteUri,
     element: <Faq />,
     icon: <QuestionAnswerRounded fontSize="small" />,
-    requiredFlags: ["esign"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Esign],
     config: {
       breadcrumb: {
         value: "Esign App Help Center",

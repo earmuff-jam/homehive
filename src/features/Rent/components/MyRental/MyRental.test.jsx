@@ -13,13 +13,6 @@ import {
 import { renderWithTheme } from "src/vitestUtils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("common/utils", () => ({
-  __esModule: true,
-  fetchLoggedInUser: () => ({
-    email: "test@test.com",
-  }),
-}));
-
 vi.mock("features/Api/tenantsApi", () => ({
   __esModule: true,
   useGetActiveTenantsByEmailAddressQuery: vi.fn(),
@@ -106,15 +99,26 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
   }),
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  __esModule: true,
-  AddMaintenanceRecordEnumValue: "Create Maintenance",
-  appendDisclaimer: (msg) => msg,
-  getOccupancyRate: vi.fn(),
-  formatCurrency: vi.fn(),
-  emailMessageBuilder: () => "email-body",
-  formatAndSendNotification: vi.fn(),
-}));
+vi.mock(
+  "features/Rent/utils/getSendEmailNotification",
+  async (importOriginal) => {
+    const actual = await importOriginal();
+
+    return {
+      ...actual,
+      getSendEmailNotification: vi.fn(),
+    };
+  },
+);
+
+vi.mock("features/Rent/utils/getAppendDisclaimer", async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return {
+    ...actual,
+    getAppendDisclaimer: (m) => m,
+  };
+});
 
 const resetMocks = () => {
   useGetActiveTenantsByEmailAddressQuery.mockReset();
@@ -176,7 +180,7 @@ describe("MyRental snapshot tests", () => {
   });
 
   it("should match snapshot when property exists", () => {
-    vi.setSystemTime(new Date(2026, 5, 10, 12));
+    vi.setSystemTime(new Date("2026-06-10T12:00:00.000Z"));
 
     useGetActiveTenantsByEmailAddressQuery.mockReturnValue({
       data: {

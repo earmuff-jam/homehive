@@ -1,12 +1,6 @@
 // useCalculateTotalCollectedRents.test.js
 import { useCalculateTotalCollectedRents } from "./useCalculateTotalCollectedRents";
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("features/Rent/utils", () => ({
-  ManualRentStatusEnumValue: "manual",
-  CompleteRentStatusEnumValue: "complete",
-  PaidRentStatusEnumValue: "paid",
-}));
+import { describe, expect, it } from "vitest";
 
 describe("useCalculateTotalCollectedRents", () => {
   it("calculates total collected rents by property", () => {

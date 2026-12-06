@@ -2,10 +2,10 @@ import React from "react";
 
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { buildAppRoutes } from "common/ApplicationConfig";
+import { getRoutes } from "src/utils/getRoutes";
 
 const SubAppRouter = ({ routes, fallbackPath = "/" }) => {
-  const builtRoutes = buildAppRoutes(routes);
+  const builtRoutes = getRoutes(routes);
 
   return (
     <Routes>

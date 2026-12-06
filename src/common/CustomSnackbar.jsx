@@ -30,8 +30,7 @@ function CustomSnackbar({
           paddingLeft="0.2rem"
           sx={{ cursor: "pointer", textDecoration: "underline" }}
           onClick={(e) => {
-            // prevent bubbling to parent, so that snackbar does not navigate
-            // if close button is pressed
+            // prevent navigation when closed
             e.stopPropagation();
             onClick?.();
           }}

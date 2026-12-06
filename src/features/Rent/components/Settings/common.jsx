@@ -1,20 +1,11 @@
 import React from "react";
 
 import { Box } from "@mui/material";
-import { appendDisclaimer } from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 
-/**
- * Types of stripe accounts allowed in the system. This matches
- * the role of the user.
- */
 export const TenantStripeAccountType = "Tenant";
 export const PropertyOwnerStripeAccountType = "Owner";
 
-/**
- * StripeUserStatusEnums
- *
- * enums objects for user status
- */
 export const StripeUserStatusEnums = {
   SUCCESS: {
     type: "success",
@@ -27,12 +18,6 @@ export const StripeUserStatusEnums = {
     msg: "Stripe account setup is incomplete.",
   },
 };
-
-/**
- * StripeUserFailureEnums ...
- *
- * used for reasons for stripe user failures
- */
 
 export const StripeUserFailureEnums = {
   MISSING_BUSINESS_DETAILS:
@@ -47,14 +32,6 @@ export const StripeUserFailureEnums = {
     "Your Stripe account setup is incomplete. Please finish onboarding.",
 };
 
-/**
- * getStripeFailureReasons ...
- *
- * fn used to get the stripe failure reasons.
- *
- * @param {Object} account - the account details of the user
- * @returns
- */
 export const getStripeFailureReasons = (account) => {
   const reasons = [];
 
@@ -102,17 +79,6 @@ export const getStripeFailureReasons = (account) => {
   return reasons;
 };
 
-/**
- * processTemplate ...
- *
- * utility file used to process templates with built in variable replacement tool. html body uses userEmail to prefil the email address field. Used generally to allow users to report suspicious activities.
- *
- * @param {Object} userEmail - userEmail, not required by default
- * @param {Object} template - the template literal object
- * @param {Object} variables - the object representation of the variables that can be altered
- *
- * @returns formattedTemplate object
- */
 export const processTemplate = (template, variables, userEmail = "") => {
   if (typeof template !== "string") {
     console.debug("Template must be a string. Received:", template);
@@ -126,11 +92,7 @@ export const processTemplate = (template, variables, userEmail = "") => {
     processedTemplate = processedTemplate.replace(regex, value || "");
   });
 
-  // disclaimers
-  if (userEmail) {
-    appendDisclaimer(processedTemplate, userEmail);
-  }
-
+  userEmail && getAppendDisclaimer(processedTemplate, userEmail);
   return processedTemplate;
 };
 

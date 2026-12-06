@@ -135,6 +135,7 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
               <h4
                 class="MuiTypography-root MuiTypography-h4 css-19tx7bo-MuiTypography-root"
               >
+                100
                 %
               </h4>
               <p
@@ -156,7 +157,9 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
             >
               <h4
                 class="MuiTypography-root MuiTypography-h4 css-19tx7bo-MuiTypography-root"
-              />
+              >
+                0.00
+              </h4>
               <p
                 class="MuiTypography-root MuiTypography-body2 css-1ldd3vr-MuiTypography-root"
               >
@@ -211,6 +214,7 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
                     class="MuiTypography-root MuiTypography-subtitle2 css-1gpz75-MuiTypography-root"
                   >
                     $
+                    0.00
                     <span
                       class="MuiTypography-root MuiTypography-caption css-1r9hdyc-MuiTypography-root"
                     >
@@ -230,6 +234,7 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
                     class="MuiTypography-root MuiTypography-subtitle2 css-1gpz75-MuiTypography-root"
                   >
                     $
+                    0.00
                     <span
                       class="MuiTypography-root MuiTypography-caption css-1r9hdyc-MuiTypography-root"
                     >
@@ -502,7 +507,7 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
                 role="group"
               >
                 <button>
-                  Pay with Card
+                  Card Payment
                 </button>
                 <button
                   aria-haspopup="menu"

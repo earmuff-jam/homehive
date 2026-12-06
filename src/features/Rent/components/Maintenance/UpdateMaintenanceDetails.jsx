@@ -21,7 +21,6 @@ import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser, isSelectedFeatureEnabled } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useViewMaintenanceImagesQuery } from "features/Api/firebaseStorageApi";
 import {
@@ -30,19 +29,18 @@ import {
 } from "features/Api/maintenanceApi";
 import DisplayImages from "features/Rent/components/Image/DisplayImages";
 import {
-  DefaultMaintenanceCategoryTypes,
-  DefaultMaintenanceIssueResolutionTypes,
-  MaintenanceRecordEnumValues,
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
+  MAINTENANCE_CATEGORIES,
+  MAINTENANCE_RESOLUTIONS,
 } from "features/Rent/constants";
-import {
-  UpdateMaintenanceRecordEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultValuesUpdateMaintenanceItem ...
-// default values for updating a maintenance item
 const DefaultValuesUpdateMaintenanceItem = {
   tenantFirstName: "",
   tenantLastName: "",
@@ -63,8 +61,10 @@ const UpdateMaintenanceDetails = ({
   isPropertyOwner,
   primaryTenantEmail,
 }) => {
-  const user = fetchLoggedInUser();
-  const isS3StorageEnabled = isSelectedFeatureEnabled("cloudService");
+  const user = getLoggedInUser();
+  const isS3StorageEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.CloudService,
+  );
 
   const {
     data: maintenanceRecord,
@@ -108,7 +108,7 @@ const UpdateMaintenanceDetails = ({
 
   const maintenanceStatus = watch("status");
   const shouldDisplayPriceOption =
-    maintenanceStatus === MaintenanceRecordEnumValues.Completed;
+    maintenanceStatus === MAINTENANCE_RESOLUTIONS.Completed.action;
 
   const onSubmit = (data) => {
     updateMaintenanceRecord({
@@ -124,14 +124,17 @@ const UpdateMaintenanceDetails = ({
       closeDialog();
       setShowSnackbar(true);
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(UpdateMaintenanceRecordEnumValue, property?.name),
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.UpdateNotice,
+          property?.name,
+        ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: primaryTenantEmail,
-        subject: `${UpdateMaintenanceRecordEnumValue} - ${property?.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.UpdateNotice} - ${property?.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,
@@ -234,7 +237,7 @@ const UpdateMaintenanceDetails = ({
                     label="Maintenance type"
                     disabled={isComplete || !isPropertyOwner}
                   >
-                    {DefaultMaintenanceCategoryTypes.map((item) => (
+                    {MAINTENANCE_CATEGORIES.map((item) => (
                       <MenuItem key={item.id} value={item.label}>
                         {item.label}
                       </MenuItem>
@@ -286,7 +289,7 @@ const UpdateMaintenanceDetails = ({
                     value={field.value ?? ""}
                     disabled={isComplete || !isPropertyOwner}
                   >
-                    {DefaultMaintenanceIssueResolutionTypes.map((item) => (
+                    {Object.values(MAINTENANCE_RESOLUTIONS).map((item) => (
                       <MenuItem key={item.id} value={item.action}>
                         {item.label}
                       </MenuItem>

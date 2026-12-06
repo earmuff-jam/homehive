@@ -32,7 +32,6 @@ const PropertyMap = ({
   disabled = false,
   editMode = false,
   address = "",
-  propertyName = "",
   propertyLocation = { lat: 0, lon: 0 },
   amenities = [],
 }) => {
@@ -227,7 +226,6 @@ const PropertyMap = ({
           }}
         >
           <MapPopupDetails
-            propertyName={propertyName}
             propertyLocation={propertyLocation}
             selectedAmenity={selectedAmenity}
           />
