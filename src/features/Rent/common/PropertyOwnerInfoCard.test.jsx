@@ -10,8 +10,8 @@ const { mockCreateRentRecord, mockUpdateUser } = vi.hoisted(() => ({
   mockUpdateUser: vi.fn(),
 }));
 
-vi.mock("common/utils", () => ({
-  fetchLoggedInUser: () => ({
+vi.mock("src/utils/getLoggedInUser", () => ({
+  getLoggedInUser: () => ({
     uid: "user-1",
     email: "tenant@test.com",
   }),

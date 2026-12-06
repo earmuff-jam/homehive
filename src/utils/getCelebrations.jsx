@@ -1,9 +1,6 @@
 import confetti from "canvas-confetti";
 
-// celebrations ...
-//
-// defines a util handler to populate confetti based on user selection
-export const celebrations = {
+export const getCelebrations = {
   commonConfetti: () => {
     confetti({
       particleCount: 150,

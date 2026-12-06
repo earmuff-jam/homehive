@@ -20,7 +20,6 @@ import {
 } from "@mui/material";
 import AButton from "common/AButton";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser, isSelectedFeatureEnabled } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useUploadMultipleImagesMutation } from "features/Api/firebaseStorageApi";
 import { useGetUserByEmailAddressQuery } from "features/Api/firebaseUserApi";
@@ -41,10 +40,11 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultValuesCreateMaintenanceItem ...
-// default values for creating a maintenance item
 const DefaultValuesCreateMaintenanceItem = {
   tenantFirstName: "",
   tenantLastName: "",
@@ -62,8 +62,8 @@ const AddMaintenanceDetails = ({
   setShowSnackbar,
   closeDialog,
 }) => {
-  const user = fetchLoggedInUser();
-  const isS3StorageEnabled = isSelectedFeatureEnabled("cloudService");
+  const user = getLoggedInUser();
+  const isS3StorageEnabled = getIsSelectedFeatureEnabled("cloudService");
 
   const { data: maintenanceRecords = [] } = useGetMaintenanceRecordsQuery(
     { propertyId: property?.id },
@@ -166,7 +166,7 @@ const AddMaintenanceDetails = ({
 
       closeDialog();
       setShowSnackbar(true);
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isMaintenanceRecordLoading]);
 

@@ -1,5 +1,4 @@
 import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
-import { Role } from "features/Auth/AuthHelper";
 import {
   collection,
   doc,
@@ -9,15 +8,16 @@ import {
   where,
 } from "firebase/firestore";
 import { authenticatorFirestore as db } from "src/config";
+import { Role } from "src/constants";
 
 export const tenantsApi = createApi({
   reducerPath: "tenantsApi",
   baseQuery: fakeBaseQuery(),
   tagTypes: ["tenants"],
   endpoints: (builder) => ({
+    // getTenantList ...
+    // defines a function that retrieves isActive tenants by default. pass boolean value to retrieve inactive tenants
     getTenantList: builder.query({
-      // fetch isActive tenants by default
-      // pass boolean value to retrieve inactive tenants
       async queryFn(isActive = true) {
         try {
           const uniqueTenants = [];
@@ -88,7 +88,8 @@ export const tenantsApi = createApi({
       },
       providesTags: ["tenants"],
     }),
-    // fetch matching tenants by email who are also active
+    // getActiveTenantsByEmailAddress ...
+    // defines a function that retrieves matching tenants by email who are also active
     getActiveTenantsByEmailAddress: builder.query({
       async queryFn(email) {
         try {
@@ -120,7 +121,8 @@ export const tenantsApi = createApi({
       },
       providesTags: ["tenants"],
     }),
-    // fetch tenants where createdBy matches the passed in userId from tenants db
+    // getTenantsByUserId ...
+    // defines a function that retrieves tenants where createdBy matches the passed in userId from tenants db
     getTenantsByUserId: builder.query({
       async queryFn(userId) {
         try {
@@ -145,8 +147,8 @@ export const tenantsApi = createApi({
       },
       providesTags: ["tenants"],
     }),
-    // fetch tenants where propertyId matches the passed in propertyId from tenants db
-    // only retrieves active tenants
+    // getTenantByPropertyId ...
+    // defines a function that retrieves tenants where propertyId matches the passed in propertyId from tenants db; only retrieves active tenants
     getTenantByPropertyId: builder.query({
       async queryFn(propertyId) {
         try {
@@ -176,7 +178,8 @@ export const tenantsApi = createApi({
       },
       providesTags: ["tenants"],
     }),
-    // create tenant in tenants db
+    // createTenant ...
+    // defines a function that creates tenant in tenants db
     createTenant: builder.mutation({
       async queryFn(tenant) {
         try {
@@ -194,7 +197,8 @@ export const tenantsApi = createApi({
       },
       invalidatesTags: ["tenants"],
     }),
-    // update tenant in tenants db
+    // updateTenantById ...
+    // defines a function that updates tenant in tenants db
     updateTenantById: builder.mutation({
       async queryFn({ id, newData }) {
         try {
@@ -212,8 +216,8 @@ export const tenantsApi = createApi({
       },
       invalidatesTags: ["tenants"],
     }),
-    // associate tenant workflow
-    // populates tenants, updates property && updates tenant role
+    // associateTenant ...
+    // defines a function that associates tenant workflow; populates tenants, updates property && updates tenant role
     associateTenant: builder.mutation({
       async queryFn({ draftData, property }) {
         try {
@@ -258,7 +262,7 @@ export const tenantsApi = createApi({
       invalidatesTags: ["tenants", "properties"],
     }),
     // removeTenantAssociation
-    // removes selected tenant, updates property
+    // defines a function that removes selected tenant, updates property
     removeTenantAssociation: builder.mutation({
       async queryFn({ tenantId, propertyId, rentees, updatedBy, updatedOn }) {
         try {

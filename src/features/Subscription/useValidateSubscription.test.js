@@ -2,8 +2,8 @@ import dayjs from "dayjs";
 
 // adjust import
 import { useValidateSubscription } from "./useValidateSubscription";
-import { Role } from "features/Auth/AuthHelper";
 import { StripePaymentStatusCompleted } from "features/Subscription/constants";
+import { Role } from "src/constants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("useValidateSubscription", () => {

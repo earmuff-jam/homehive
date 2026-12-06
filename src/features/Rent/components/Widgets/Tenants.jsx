@@ -28,7 +28,6 @@ import ConfirmationBox, {
   DefaultConfirmationBoxProps,
 } from "common/ConfirmationBox";
 import CustomSnackbar from "common/CustomSnackbar";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useLazyGetRentsByPropertyIdWithFiltersQuery } from "features/Api/rentApi";
 import { useRemoveTenantAssociationMutation } from "features/Api/tenantsApi";
@@ -40,6 +39,7 @@ import {
   formatAndSendNotification,
   formatCurrency,
 } from "features/Rent/utils";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function Tenants({
   tenants = [],
@@ -47,7 +47,7 @@ export default function Tenants({
   refetchGetProperty,
 }) {
   const theme = useTheme();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const [triggerGetRents, getRentsResult] =
     useLazyGetRentsByPropertyIdWithFiltersQuery();

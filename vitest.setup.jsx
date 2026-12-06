@@ -74,9 +74,9 @@ vi.mock("react-secure-storage", () => ({
 vi.mock("chartjs-adapter-dayjs-4", () => ({}));
 
 // mock feature flags
-vi.mock("common/ApplicationConfig", () => ({
+vi.mock("src/utils/getAuthorizedFeatureFlags", () => ({
   __esModule: true,
-  authorizedServerLevelFeatureFlags: () =>
+  getAuthorizedFeatureFlags: () =>
     new Map([
       ["analytics", true],
       ["invoicer", true],

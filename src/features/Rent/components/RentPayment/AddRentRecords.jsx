@@ -12,7 +12,6 @@ import { LocalizationProvider, MobileDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AButton from "common/AButton";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserByEmailAddressQuery,
@@ -31,7 +30,8 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function AddRentRecords({
   property,
@@ -39,8 +39,7 @@ export default function AddRentRecords({
   setShowSnackbar,
   closeDialog,
 }) {
-  const user = fetchLoggedInUser();
-
+  const user = getLoggedInUser();
   const [sendEmail] = useSendEmailMutation();
 
   const [
@@ -138,7 +137,7 @@ export default function AddRentRecords({
 
       closeDialog();
       setShowSnackbar(true);
-      celebrations?.commonConfetti();
+      getCelebrations?.commonConfetti();
     }
   }, [isCreateRentRecordLoading]);
 

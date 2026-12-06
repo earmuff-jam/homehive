@@ -10,7 +10,6 @@ import { LocalizationProvider, MobileDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AButton from "common/AButton";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import {
@@ -25,6 +24,7 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DEFAULT_RENT_RECORD_FORM_VALUES ...
 // defines the rent record form values
@@ -43,7 +43,7 @@ const DEFAULT_RENT_RECORD_FORM_VALUES = {
 };
 
 const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const {
     data: rentRecord,

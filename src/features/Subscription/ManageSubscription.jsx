@@ -16,33 +16,35 @@ import {
   Typography,
 } from "@mui/material";
 import AButton from "common/AButton";
-import { fetchLoggedInUser } from "common/utils";
 import {
   useCreateStripeCustomerLinkMutation,
   useGetSubscriptionOptionsQuery,
 } from "features/Api/externalIntegrationsApi";
 import { useLogoutMutation } from "features/Api/firebaseUserApi";
 import Pricing from "features/Layout/components/Pricing/Pricing";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function ManageSubscription() {
   const location = useLocation();
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const {
     data: subscriptionOptions = [],
     isLoading: isSubscriptionOptionsLoading,
   } = useGetSubscriptionOptionsQuery();
 
-  const [createStripeCustomerLink, createStripeCustomerLinkResult] =
-    useCreateStripeCustomerLinkMutation();
+  const [
+    createStripeCustomerLink,
+    {
+      isLoading: isCreateStripeCustomerLinkLoading,
+      isSuccess: isCreateStripeCustomerLinkSuccess,
+      data: createStripeCustomerLinkData,
+    },
+  ] = useCreateStripeCustomerLinkMutation();
 
   const [logout, { isSuccess: isLogoutSuccess, isLoading: isLogoutLoading }] =
     useLogoutMutation();
-
-  const [selectedSubscription, setSelectedSubscription] = useState(
-    subscriptionOptions[1],
-  );
 
   const [alert, setAlert] = useState({
     label: "",
@@ -50,6 +52,10 @@ export default function ManageSubscription() {
     severity: "info",
     value: false,
   });
+
+  const [selectedSubscription, setSelectedSubscription] = useState(
+    subscriptionOptions[1],
+  );
 
   const handleCreateStripeCustomerLink = () => {
     const draftStripeCustomerLink = {
@@ -86,14 +92,14 @@ export default function ManageSubscription() {
 
   useEffect(() => {
     if (
-      createStripeCustomerLinkResult.isSuccess &&
-      !createStripeCustomerLinkResult.isLoading
+      isCreateStripeCustomerLinkSuccess &&
+      !isCreateStripeCustomerLinkLoading
     ) {
-      const secureURL = createStripeCustomerLinkResult?.data?.url;
+      const secureURL = createStripeCustomerLinkData?.url;
       window.open(secureURL, "_blank", "noopener,noreferrer");
       return;
     }
-  }, [createStripeCustomerLinkResult.isLoading]);
+  }, [isCreateStripeCustomerLinkLoading]);
 
   return (
     <Dialog open maxWidth="md" fullWidth>

@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
-import { Role } from "features/Auth/AuthHelper";
 import { StripePaymentStatusCompleted } from "features/Subscription/constants";
+import { Role } from "src/constants";
 
 // useValidateSubscription ...
 // defines a function that is used to validate an existing subscription

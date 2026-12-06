@@ -3,17 +3,14 @@ import React from "react";
 import { Navigate } from "react-router-dom";
 
 import { Skeleton } from "@mui/material";
-import {
-  HomeRouteUri,
-  SettingsRouteUri,
-  fetchLoggedInUser,
-} from "common/utils";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import { useValidateSubscription } from "features/Subscription/useValidateSubscription";
+import { HomeRouteUri, SettingsRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function SubscriptionGuard({ children }) {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: userDetails, isFetching: isUserDetailsLoading } =
     useGetUserDataByIdQuery(user?.uid, {

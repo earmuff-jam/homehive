@@ -6,7 +6,7 @@ import {
   FaqRoutePath,
   ViewEsignRoutePath,
   ViewEsignRouteUri,
-} from "common/utils";
+} from "src/constants";
 
 const PdfEditor = React.lazy(
   () => import("features/Esign/components/Esign/PdfEditor"),

@@ -7,9 +7,9 @@ import {
   BubbleChartOutlined,
   PaidRounded,
 } from "@mui/icons-material";
-import { isSelectedFeatureEnabled } from "common/utils";
 import { DefaultLeaseTermOptions } from "features/Rent/constants";
 import { produce } from "immer";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
 export const PaidRentStatusEnumValue = "paid";
 export const RentIntentStatusEnumValue = "intent";
@@ -115,8 +115,8 @@ export const formatAndSendNotification = ({
   bccEmailIds = [],
   sendEmail,
 }) => {
-  const isDevEnv = isSelectedFeatureEnabled("devEnv");
-  const isEmailEnabled = isSelectedFeatureEnabled("sendEmail");
+  const isDevEnv = getIsSelectedFeatureEnabled("devEnv");
+  const isEmailEnabled = getIsSelectedFeatureEnabled("sendEmail");
 
   if (isEmailEnabled) {
     switch (isDevEnv) {

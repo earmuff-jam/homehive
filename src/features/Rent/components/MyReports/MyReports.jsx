@@ -4,7 +4,6 @@ import { Skeleton, Stack } from "@mui/material";
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetPropertiesByUserIdQuery } from "features/Api/propertiesApi";
 import { useLazyGetRentsByPropertiesQuery } from "features/Api/rentApi";
 import { useLazyGetTenantsByPropertiesArrQuery } from "features/Api/tenantsApi";
@@ -12,11 +11,12 @@ import IncomeProjectionWidget from "features/Rent/components/MyReports/IncomePro
 import ReportOverview from "features/Rent/components/MyReports/ReportOverview";
 import StatisticsWidget from "features/Rent/components/MyReports/StatisticsWidget";
 import { useAppTitle } from "hooks/useAppTitle";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const MyReports = () => {
   useAppTitle("Analytics and Reporting");
 
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const {
     data: properties = [],

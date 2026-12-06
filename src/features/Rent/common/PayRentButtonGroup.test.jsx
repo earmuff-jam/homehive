@@ -15,8 +15,8 @@ const {
   mockHandleCashAppClick: vi.fn(),
 }));
 
-vi.mock("common/utils", () => ({
-  fetchLoggedInUser: () => ({ uid: "user-1" }),
+vi.mock("src/utils/getLoggedInUser", () => ({
+  getLoggedInUser: () => ({ uid: "user-1" }),
 }));
 
 vi.mock("features/Api/firebaseUserApi", () => ({

@@ -16,7 +16,6 @@ import {
 import AButton from "common/AButton";
 import AIconButton from "common/AIconButton";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetMaintenanceRecordsQuery } from "features/Api/maintenanceApi";
 import { useGetPropertiesByPropertyIdQuery } from "features/Api/propertiesApi";
 import { useGetRentsByPropertyIdQuery } from "features/Api/rentApi";
@@ -32,10 +31,11 @@ import FinancialOverview from "features/Rent/components/Widgets/FinancialOvervie
 import QuickActions from "features/Rent/components/Widgets/QuickActions";
 import TenantsOverview from "features/Rent/components/Widgets/TenantsOverview";
 import { useAppTitle } from "hooks/useAppTitle";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const Property = () => {
   const params = useParams();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const {
     data: property,

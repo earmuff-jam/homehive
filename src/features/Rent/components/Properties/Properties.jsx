@@ -34,7 +34,6 @@ import ConfirmationBox, {
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetSubscriptionOptionsQuery } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
@@ -57,7 +56,8 @@ import {
 import { useVerifySubscriptionForProperties } from "features/Rent/hooks/useVerifySubscriptionForProperties";
 import { sanitizeApiFields } from "features/Rent/utils";
 import { useAppTitle } from "hooks/useAppTitle";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const defaultDialog = {
   title: "",
@@ -69,7 +69,7 @@ const Properties = () => {
   useAppTitle("View Properties");
 
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const [updateUser] = useUpdateUserByUidMutation();
 
@@ -238,7 +238,7 @@ const Properties = () => {
       const allocatedBadge = PROPERTIES_BADGES[properties?.length + 1]?.value;
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isCreatePropertyLoading, isDeletePropertyLoading]);
 

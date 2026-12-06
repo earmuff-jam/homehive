@@ -12,14 +12,17 @@ import {
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("common/utils", () => ({
+vi.mock("src/utils/getPluralizedValue", () => ({
   __esModule: true,
-  pluralize: vi.fn(),
-  fetchLoggedInUser: () => ({
+  getPluralizedValue: vi.fn(),
+}));
+
+vi.mock("src/utils/getLoggedInUser", () => ({
+  __esModule: true,
+  getLoggedInUser: vi.fn(() => ({
     uid: "user-1",
-    email: "test@test.com",
-    role: "tenant",
-  }),
+    email: "owner@test.com",
+  })),
 }));
 
 vi.mock("features/Api/firebaseUserApi", () => ({

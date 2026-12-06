@@ -22,10 +22,8 @@ export const rentApi = createApi({
   baseQuery: fakeBaseQuery(),
   tagTypes: Object.values(RentApiTagTypes),
   endpoints: (builder) => ({
-    // fetches rents by property id and currentUserEmail
-    // currentUserEmail must either be a tenant or a property owner to view data
-    // if currentUserEmail is tenant, only returns that data.
-    // if currentUserEmail is propertyOwner, returns all data for all rental period for that property.
+    // getRentsByPropertyId ...
+    // defines a function that fetches rents by property id and currentUserEmail. currentUserEmail must either be a tenant or a property owner to view data. if currentUserEmail is tenant, only returns that data. if currentUserEmail is propertyOwner, returns all data for all rental period for that property.
     getRentsByPropertyId: builder.query({
       async queryFn({ propertyId, currentUserEmail }) {
         try {
@@ -130,8 +128,8 @@ export const rentApi = createApi({
       },
       providesTags: [RentApiTagTypes.RentByProperties],
     }),
-    // Get rent records by property ID, tenant list, and current rent month.
-    // all filters are required by default
+    // getRentsByPropertyIdWithFilters ...
+    // defines a function that retrieves rent records by property ID, tenant list, and current rent month. all filters are required by default
     getRentsByPropertyIdWithFilters: builder.query({
       async queryFn({ propertyId, tenantEmails = [], rentMonth }) {
         try {
@@ -173,7 +171,8 @@ export const rentApi = createApi({
       },
       providesTags: [RentApiTagTypes.RentByProperties],
     }),
-    // get rental information by property id for a specific month
+    // getRentByMonth ...
+    // defines a function that retrieves rental information by property id for a specific month
     getRentByMonth: builder.query({
       async queryFn({ propertyId, rentMonth }) {
         try {
@@ -229,8 +228,7 @@ export const rentApi = createApi({
       providesTags: [RentApiTagTypes.RentById],
     }),
     // createRentRecord ...
-    // defines a function to create rent record for a property
-    // occurs when user initiates stripe checkout session
+    // defines a function to create rent record for a property when user initiates stripe checkout session
     createRentRecord: builder.mutation({
       async queryFn(rentData) {
         try {

@@ -22,7 +22,7 @@ import {
   SenderInforamtionRouteUri,
   ViewInvoiceRoutePath,
   ViewInvoiceRouteUri,
-} from "common/utils";
+} from "src/constants";
 
 const Dashboard = React.lazy(
   () => import("features/Invoice/components/Dashboard/Dashboard"),

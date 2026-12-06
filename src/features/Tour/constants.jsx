@@ -1,33 +1,4 @@
-import React from "react";
-
-import { Box, Typography } from "@mui/material";
-import {
-  EditInvoiceRouteUri,
-  EsignAppFaqRouteUri,
-  InvoiceAppFaqRouteUri,
-  InvoiceDashboardRouteUri,
-  MainEsignAppRouteUri,
-  MainInvoiceAppRouteUri,
-  MainRentAppRouteUri,
-  PropertiesReportingRouteUri,
-  PropertiesRouteUri,
-  PropertyRouteUri,
-  ReceiverInforamtionRouteUri,
-  RentAppFaqRouteUri,
-  RentalRouteUri,
-  SenderInforamtionRouteUri,
-  SettingsRouteUri,
-  ViewEsignRouteUri,
-  ViewInvoiceRouteUri,
-  createHelperSentences,
-} from "common/utils";
-
-/**
- * ViewPdfHelpSteps
- *
- * User helpful steps in the view pdf page.
- */
-const ViewPdfHelpSteps = [
+export const ViewPdfHelpSteps = [
   {
     element:
       "View created pdf from here. If you do not have any pdf to print, navigate to 'Edit Invoice' to create new invoices.",
@@ -39,12 +10,7 @@ const ViewPdfHelpSteps = [
   },
 ];
 
-/**
- * EditPdfHelpSteps
- *
- * User helpful steps in the edit invoice / pdf page. This is where the users can create new invoices or update existing invoices.
- */
-const EditPdfHelpSteps = [
+export const EditPdfHelpSteps = [
   {
     element:
       "Create or update a selected invoice. Invoices created are temporarily stored in the device so users can retrieve it easily.",
@@ -90,13 +56,7 @@ const EditPdfHelpSteps = [
   },
 ];
 
-/**
- * SenderInfoHelpSteps
- *
- * User helpful steps in the sender info page. This is where you can upload information about the sender of the invoice. Leaving this empty
- * should render no salutation in the view page.
- */
-const SenderInfoHelpSteps = [
+export const SenderInfoHelpSteps = [
   {
     element:
       "Sender biographic information. Sender is the person who is requesting to send the invoice. Select an invoice to proceed next.",
@@ -105,13 +65,7 @@ const SenderInfoHelpSteps = [
   { element: "Edit the sender demographic fields" },
 ];
 
-/**
- * ReceiverInfoHelpSteps
- *
- * User helpful steps in the reciever info page. This is where you can upload information about the reciever of the invoice. Leaving this
- * empty should render no salutation in the view page.
- */
-const ReceiverInfoHelpSteps = [
+export const ReceiverInfoHelpSteps = [
   {
     element:
       "Receiver biographic information. Receiver is the person who will be recieving this invoice. Select an invoice to proceed next.",
@@ -120,13 +74,7 @@ const ReceiverInfoHelpSteps = [
   { element: "Edit the receiver demographic fields" },
 ];
 
-/**
- * DashboardHelpSteps
- *
- * User helpful steps in the dashboard page. This is where users can view a breakdown of how their invoice performed with a help of couple
- * of widgets.
- */
-const DashboardHelpSteps = [
+export const DashboardHelpSteps = [
   {
     element:
       "This is your standard dashboard view. Your most recent invoice data characteristics are displayed here.",
@@ -164,12 +112,7 @@ const DashboardHelpSteps = [
   },
 ];
 
-/**
- * MyPropertiesListHelpSteps
- *
- * User helpful steps for the properties list page.
- */
-const MyPropertiesListHelpSteps = [
+export const MyPropertiesListHelpSteps = [
   {
     element:
       "View a list of properties that are managed / owned by you. If you don't have a property 'Add Property' to begin.",
@@ -193,12 +136,7 @@ const MyPropertiesListHelpSteps = [
   },
 ];
 
-/**
- * MyPropertyHelpSteps
- *
- * User helpful steps for viewing a single property page.
- */
-const MyPropertyHelpSteps = [
+export const MyPropertyHelpSteps = [
   {
     element: "View more details about your property.",
   },
@@ -227,12 +165,7 @@ const MyPropertyHelpSteps = [
   },
 ];
 
-/**
- * SettingsHelpSteps
- *
- * User helpful steps for viewing user settings
- */
-const SettingsHelpSteps = [
+export const SettingsHelpSteps = [
   {
     element: "View your account related information here.",
   },
@@ -249,12 +182,7 @@ const SettingsHelpSteps = [
   },
 ];
 
-/**
- * RentalHelpSteps
- *
- * User helpful steps for viewing rental page
- */
-const RentalHelpSteps = [
+export const RentalHelpSteps = [
   {
     element: "View more details about the current property you rent.",
   },
@@ -285,12 +213,7 @@ const RentalHelpSteps = [
   },
 ];
 
-/**
- * EsignHelpSteps
- *
- * User helpful steps for viewing esign page
- */
-const EsignHelpSteps = [
+export const EsignHelpSteps = [
   {
     element:
       "Welcome to Electronic Signatures. Here you can learn how to create valid and functional electronic signatures that come packaged with a audit trails for document security. Before we continue, please understand Landlord - tenant laws may vary by city, state, and property type. This platform provides document automation tools, not legal services. You are fully responsible for reviewing, approving, and ensuring the legality and enforceability of any document you create, upload, send, or sign through the service.",
@@ -325,7 +248,7 @@ const EsignHelpSteps = [
   },
 ];
 
-const ReportingAndStatisticsSteps = [
+export const ReportingAndStatisticsSteps = [
   {
     element:
       "View details about your all active properties. You can also find your total monthly rental income across all properties, average cost per sq ft, and total security deposits collected across all properties.",
@@ -362,349 +285,4 @@ const ReportingAndStatisticsSteps = [
     element:
       "View the top maintenance issues related to the selected property.",
   },
-];
-
-/**
- * derieveTourSteps
- *
- * used to build the necessary object from the steps to render the tour correctly.
- * @param {Array} staticSteps - an array of steps
- * @param {String} prefix - the prefix string to attach to the selector. Used to associate with certain page.
- * @returns Array of steps with combined values of id, selector and content to build the tour properly.
- */
-const derieveTourSteps = (staticSteps, prefix) => {
-  return staticSteps.map(({ element }, index) => ({
-    id: index,
-    selector: `[data-tour="${prefix}-${index}"]`,
-    content: (
-      <Typography
-        variant="subtitle2"
-        sx={{ padding: "0.2rem" }}
-        padding="0.2rem"
-      >
-        {element}
-      </Typography>
-    ),
-  }));
-};
-
-/**
- * DisplaySubHelperSection
- *
- * used to populate the faq and what's new section for the invoicer
- */
-const DisplaySubHelperSection = () => {
-  const handleClick = (to = "") => {
-    if (to) {
-      window.location.href = to;
-      return;
-    } else {
-      const existingLocation = window.location.href;
-      if (existingLocation.includes(MainRentAppRouteUri)) {
-        window.location.href = RentAppFaqRouteUri;
-        return;
-      } else if (existingLocation.includes(MainInvoiceAppRouteUri)) {
-        window.location.href = InvoiceAppFaqRouteUri;
-        return;
-      } else if (existingLocation.includes(MainEsignAppRouteUri)) {
-        window.location.href = EsignAppFaqRouteUri;
-        return;
-      } else {
-        return;
-      }
-    }
-  };
-
-  return (
-    <Typography variant="caption">
-      &nbsp;View&nbsp;
-      <Box
-        component="span"
-        onClick={() => handleClick("/notes")}
-        sx={{
-          color: "primary.main",
-          cursor: "pointer",
-          textDecoration: "underline",
-        }}
-        role="link"
-        tabIndex={0}
-      >
-        Release Notes&nbsp;
-      </Box>
-      to stay up to date with all the latest features. Stuck in a problem?
-      Visit&nbsp;
-      <Box
-        component="span"
-        onClick={() => handleClick()}
-        sx={{
-          color: "primary.main",
-          cursor: "pointer",
-          textDecoration: "underline",
-        }}
-        role="link"
-        tabIndex={0}
-      >
-        FAQ&nbsp;
-      </Box>
-      to view our frequently asked questions.
-    </Typography>
-  );
-};
-
-/**
- * DefaultTourStepsMapperObj
- *
- * Mapper object to build out the tour. This tool creates start and end pages for tour based on
- * routes of the application. Based on where the user is within the app, the tour steps are created / updated
- * and are displayed for the user.
- */
-export const DefaultTourStepsMapperObj = {
-  [ViewInvoiceRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("view / print", "invoices")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start: 0,
-    end: ViewPdfHelpSteps.length,
-  },
-  [EditInvoiceRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("edit / update", "invoices")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start: ViewPdfHelpSteps.length,
-    end: ViewPdfHelpSteps.length + EditPdfHelpSteps.length,
-  },
-  [SenderInforamtionRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("edit / update", "sender information")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start: ViewPdfHelpSteps.length + EditPdfHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length,
-  },
-  [ReceiverInforamtionRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("edit / update ", "reciever information")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length,
-  },
-  [InvoiceDashboardRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("interpret", "the dashboard")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length,
-  },
-  [SettingsRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences(
-          "edit / update",
-          "your information and email templates",
-        )}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length,
-  },
-  [RentalRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("view", "your rental property details")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length,
-  },
-  [PropertyRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("view", "your property details")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length,
-  },
-  [PropertiesRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("view", "your property details")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length +
-      MyPropertiesListHelpSteps.length,
-  },
-  [ViewEsignRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("edit or send", "electronic signature")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length +
-      MyPropertiesListHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length +
-      MyPropertiesListHelpSteps.length +
-      EsignHelpSteps.length,
-  },
-  [PropertiesReportingRouteUri]: {
-    element: (
-      <>
-        {createHelperSentences("view", "reports about your active properties")}
-        {DisplaySubHelperSection()}
-      </>
-    ),
-    start:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length +
-      MyPropertiesListHelpSteps.length +
-      EsignHelpSteps.length,
-    end:
-      ViewPdfHelpSteps.length +
-      EditPdfHelpSteps.length +
-      SenderInfoHelpSteps.length +
-      ReceiverInfoHelpSteps.length +
-      DashboardHelpSteps.length +
-      SettingsHelpSteps.length +
-      RentalHelpSteps.length +
-      MyPropertyHelpSteps.length +
-      MyPropertiesListHelpSteps.length +
-      EsignHelpSteps.length +
-      ReportingAndStatisticsSteps.length,
-  },
-};
-
-/**
- * GeneratedTourSteps
- *
- * Generates tour steps based on router pathname and its criteria. Prefix the page with the associated
- * prefix string below and co-ordinate with data-tour options and props in each component.
- */
-export const GeneratedTourSteps = [
-  ...derieveTourSteps(ViewPdfHelpSteps, "view-pdf"),
-  ...derieveTourSteps(EditPdfHelpSteps, "edit-pdf"),
-  ...derieveTourSteps(SenderInfoHelpSteps, "sender"),
-  ...derieveTourSteps(ReceiverInfoHelpSteps, "reciever"),
-  ...derieveTourSteps(DashboardHelpSteps, "dashboard"),
-  ...derieveTourSteps(SettingsHelpSteps, "settings"),
-  ...derieveTourSteps(RentalHelpSteps, "rental"),
-  ...derieveTourSteps(MyPropertyHelpSteps, "property"),
-  ...derieveTourSteps(MyPropertiesListHelpSteps, "properties"),
-  ...derieveTourSteps(EsignHelpSteps, "esign"),
-  ...derieveTourSteps(ReportingAndStatisticsSteps, "report-stats"),
 ];

@@ -9,7 +9,6 @@ import dayjs from "dayjs";
 import { Container, Stack, Typography } from "@mui/material";
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
-import { ViewInvoiceRouteUri } from "common/utils";
 import {
   useGetInvoiceListQuery,
   useGetReceiverInfoQuery,
@@ -18,6 +17,7 @@ import {
 import InvoiceSelector from "features/Invoice/components/InvoiceSelector/InvoiceSelector";
 import UserInfoViewer from "features/Invoice/components/UserInfo/UserInfoViewer";
 import { useAppTitle } from "hooks/useAppTitle";
+import { ViewInvoiceRouteUri } from "src/constants";
 
 // DefaultReceiverInfo ...
 // defines the default values for the receiever info

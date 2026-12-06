@@ -34,7 +34,6 @@ import ConfirmationBox, {
 } from "common/ConfirmationBox";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import { useCheckStripeAccountStatusQuery } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
@@ -67,9 +66,9 @@ import {
   formatCurrency,
   getNumberOfDaysPastDue,
 } from "features/Rent/utils";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultDialogProps ...
-// defines the default props for dialog component
 const DefaultDialogProps = {
   title: "",
   type: "",
@@ -82,7 +81,7 @@ export default function PropertyOwnerInfoCard({
   property,
   dataTour,
 }) {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: owner = {}, isLoading } = useGetUserDataByIdQuery(
     property?.createdBy,

@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
-import { Role } from "features/Auth/AuthHelper";
 import { DefaultRentXPropertiesLimit } from "features/Rent/constants";
+import { Role } from "src/constants";
 
 // useVerifySubscriptionForProperties ...
 // defines a function that verifies the subscription details for the logged in user.

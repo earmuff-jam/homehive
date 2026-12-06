@@ -12,12 +12,12 @@ import {
   Popper,
 } from "@mui/material";
 import AButton from "common/AButton";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import {
   DefaultRentPaymentOptions,
   STRIPE_PAYMENT_VALUE,
 } from "features/Rent/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const PayRentButtonGroup = ({
   isStripeStatusLoading,
@@ -27,19 +27,18 @@ const PayRentButtonGroup = ({
   handleCashAppClick,
   isRentPaymentSuccessForCurrentMonth,
 }) => {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: userDetails } = useGetUserDataByIdQuery(user?.uid, {
     skip: !user?.uid,
   });
 
-  const anchorRef = useRef(null);
-  const [open, setOpen] = useState(false);
-
   const preferredMethodOfRentPaymentOption = DefaultRentPaymentOptions?.find(
     (opt) => opt.value === userDetails?.preferredMethodOfRentPayment,
   );
 
+  const anchorRef = useRef(null);
+  const [open, setOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
     preferredMethodOfRentPaymentOption || DefaultRentPaymentOptions[0],
   );

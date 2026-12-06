@@ -13,20 +13,20 @@ import {
 } from "@mui/material";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetNearbyAmenitiesQuery } from "features/Api/mapAmenitiesApi";
 import {
   useFetchAdditionalAmenitiesQuery,
   useSaveAmenitiesForPropertyMutation,
 } from "features/Api/propertiesApi";
 import PropertyMap from "features/Rent/components/PropertyMap/PropertyMap";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function PropertyDetails({
   dataTour,
   property,
   isPropertyLoading,
 }) {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const { data = {}, isLoading: isPropertiesAmenitiesLoading } =
     useFetchAdditionalAmenitiesQuery(property?.id, {
       skip: !property?.id,

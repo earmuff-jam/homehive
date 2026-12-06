@@ -10,12 +10,13 @@ import {
   Typography,
 } from "@mui/material";
 import EmptyComponent from "common/EmptyComponent";
-import { fetchLoggedInUser, pluralize } from "common/utils";
 import { useGetUserOwnedBadgesQuery } from "features/Api/firebaseUserApi";
 import { BADGES_LIST } from "features/Rent/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
+import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
 const ViewOwnedBadges = () => {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const { data: ownedBadges = [], isLoading } = useGetUserOwnedBadgesQuery(
     user?.uid,
     {
@@ -48,7 +49,7 @@ const ViewOwnedBadges = () => {
         <Stack direction="row" alignItems="center" spacing={1} mb={2}>
           <EmojiEventsOutlined color="warning" />
           <Typography variant="body2" color="text.secondary">
-            {`${displayBadgesWithIcon.length} ${pluralize(displayBadgesWithIcon.length, "badge")} earned`}
+            {`${displayBadgesWithIcon.length} ${getPluralizedValue(displayBadgesWithIcon.length, "badge")} earned`}
           </Typography>
         </Stack>
       </Stack>

@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-// useReveal ...
-// hook used to display content at a staggered pace
 export function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);

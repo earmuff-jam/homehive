@@ -6,7 +6,6 @@ import { Card, CardContent, Skeleton, Stack, Typography } from "@mui/material";
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { SettingsRouteUri, fetchLoggedInUser } from "common/utils";
 import {
   useCreateEsignFromTemplateMutation,
   useGetEsignTemplatesQuery,
@@ -15,12 +14,13 @@ import {
   useGetUserByEmailAddressQuery,
   useGetUserDataByIdQuery,
 } from "features/Api/firebaseUserApi";
-import { Role } from "features/Auth/AuthHelper";
 import EsignTemplateDetails from "features/Rent/components/EsignConnect/EsignTemplateDetails";
 import {
   sanitizeEsignFieldsForLeaseExtension,
   sanitizeEsignFieldsForNewLease,
 } from "features/Rent/utils";
+import { Role, SettingsRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function DocumentsOverview({
   property,
@@ -31,7 +31,7 @@ export default function DocumentsOverview({
   isViewingRental = false,
 }) {
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const tenantEmail = property?.rentees?.find((email) => email);
 

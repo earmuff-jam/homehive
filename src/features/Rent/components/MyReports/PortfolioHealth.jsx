@@ -1,10 +1,8 @@
 import React from "react";
 
 import { Box, Stack, Typography } from "@mui/material";
-import { pluralize } from "common/utils";
+import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
-// PortfolioHealthBlock ...
-// defines a function that calculates portfolio health
 const PortfolioHealthBlock = ({ data, label = "" }) => {
   return (
     <Box
@@ -33,11 +31,11 @@ const PortfolioHealth = ({ portfolioHealth }) => {
     >
       <PortfolioHealthBlock
         data={portfolioHealth?.totalProperties || 0}
-        label={`Total ${pluralize(portfolioHealth?.totalProperties, "property")}`}
+        label={`Total ${getPluralizedValue(portfolioHealth?.totalProperties, "property")}`}
       />
       <PortfolioHealthBlock
         data={portfolioHealth?.vacantProperties || 0}
-        label={`Vacant ${pluralize(portfolioHealth?.vacantProperties, "property")}`}
+        label={`Vacant ${getPluralizedValue(portfolioHealth?.vacantProperties, "property")}`}
       />
     </Stack>
   );

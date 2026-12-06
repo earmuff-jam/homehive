@@ -29,7 +29,6 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import {
   useLazyGetBadgeValidationByBadgeKeysQuery,
@@ -48,7 +47,8 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function AssociateTenantPopup({
   closeDialog,
@@ -56,8 +56,7 @@ export default function AssociateTenantPopup({
   tenants,
   refetchGetProperty,
 }) {
-  const user = fetchLoggedInUser();
-
+  const user = getLoggedInUser();
   const [
     associateTenant,
     {
@@ -191,7 +190,7 @@ export default function AssociateTenantPopup({
       reset();
       closeDialog();
       refetchGetProperty();
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isAssociateTenantLoading]);
 

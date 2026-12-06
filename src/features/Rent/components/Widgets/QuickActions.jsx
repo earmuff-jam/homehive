@@ -21,7 +21,6 @@ import AButton from "common/AButton";
 import AIconButton from "common/AIconButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
-import { SettingsRouteUri, fetchLoggedInUser } from "common/utils";
 import {
   useLazyGetBadgeValidationByBadgeKeysQuery,
   useUpdateUserByUidMutation,
@@ -39,6 +38,8 @@ import {
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
 import { sanitizeApiFields } from "features/Rent/utils";
+import { SettingsRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const defaultDialog = {
   title: "",
@@ -48,7 +49,7 @@ const defaultDialog = {
 
 export default function QuickActions({ property }) {
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: rentList = [] } = useGetRentsByPropertyIdQuery(
     { propertyId: property?.id, currentUserEmail: user?.email },

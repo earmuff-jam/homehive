@@ -9,7 +9,6 @@ import {
 } from "@mui/icons-material";
 import { Box, Card, Grid, Skeleton } from "@mui/material";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import {
   useCheckStripeAccountStatusQuery,
   useCreateSecureStripeLoginLinkMutation,
@@ -33,6 +32,7 @@ import ConnectionButton from "features/Rent/components/StripeConnect/ConnectionB
 import ConnectionStatus from "features/Rent/components/StripeConnect/ConnectionStatus";
 import PaymentPricingInfo from "features/Rent/components/StripeConnect/PaymentPricingInfo";
 import RecentTransactions from "features/Rent/components/StripeConnect/RecentTransactions";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // stripeConnectOptions ...
 // defines constant stripe connect options
@@ -72,7 +72,7 @@ const stripeConnectOptions = [
 ];
 
 export default function StripeConnect() {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const { data: userData, isLoading: isUserDataFromDbLoading } =
     useGetUserDataByIdQuery(user?.uid, {
       skip: !user?.uid,

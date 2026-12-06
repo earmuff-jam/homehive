@@ -32,7 +32,6 @@ import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { SettingsRouteUri, fetchLoggedInUser } from "common/utils";
 import {
   useAddressOneTimePaymentMutation,
   useSendEmailMutation,
@@ -49,9 +48,10 @@ import {
   RentIntentStatusEnumValue,
   getColorAndLabelForCurrentMonth,
 } from "features/Rent/utils";
+import { SettingsRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultOneTimePaymentValues ...
-// defines the default values for one time payment form
 const DefaultOneTimePaymentValues = {
   note: "",
   amount: "",
@@ -64,7 +64,7 @@ const ViewPropertyAccordionDetails = ({
   isRentDetailsLoading,
 }) => {
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const redirectTo = (path) => navigate(path);
 
   const { data: tenants = [], isLoading: isGetTenantsLoading } =
@@ -186,7 +186,6 @@ const ViewPropertyAccordionDetails = ({
           flexWrap: "wrap",
         }}
       >
-        {/* LEFT SECTION */}
         <Stack direction="row" spacing={2} flex={1}>
           <Avatar sx={{ bgcolor: "primary.main", mt: 0.5 }}>
             {primaryTenant?.firstName ||
@@ -263,7 +262,6 @@ const ViewPropertyAccordionDetails = ({
           </Stack>
         </Stack>
 
-        {/* RIGHT SECTION */}
         <Box
           display="flex"
           alignItems="center"

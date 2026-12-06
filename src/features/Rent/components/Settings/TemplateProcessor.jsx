@@ -1,10 +1,5 @@
 import dayjs from "dayjs";
 
-import {
-  EditInvoiceRouteUri,
-  fetchLoggedInUser,
-  isSelectedFeatureEnabled,
-} from "common/utils";
 import { processTemplate } from "features/Rent/components/Settings/common";
 import {
   CreateInvoiceEnumValue,
@@ -14,6 +9,9 @@ import {
   SendDefaultInvoiceEnumValue,
   stripHTMLForEmailMessages,
 } from "features/Rent/utils";
+import { EditInvoiceRouteUri } from "src/constants";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export const handleQuickConnectAction = (
   action,
@@ -28,7 +26,7 @@ export const handleQuickConnectAction = (
   setOnetimeCharge,
 ) => {
   const today = dayjs();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const unit = primaryTenant?.term.endsWith("y") ? "year" : "month";
   const leaseEndDate = dayjs(primaryTenant?.startDate)
@@ -150,11 +148,9 @@ export const handleQuickConnectAction = (
 };
 
 // formatEmail ...
-// defines a function that is used to send email notification
 const formatEmail = ({ to, subject, body, html }, sendEmail) => {
-  const isEmailEnabled = isSelectedFeatureEnabled("sendEmail");
+  const isEmailEnabled = getIsSelectedFeatureEnabled("sendEmail");
 
-  // if client has ability to send email, use that else just use whatever is available
   if (isEmailEnabled) {
     sendEmail({
       to: to,
@@ -163,6 +159,7 @@ const formatEmail = ({ to, subject, body, html }, sendEmail) => {
       html: html,
     });
   } else {
+    // user option if email flag is off
     const plainTextBody = stripHTMLForEmailMessages(body);
     const mailtoLink = `mailto:${to}?subject=${encodeURIComponent(
       subject,

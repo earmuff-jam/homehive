@@ -5,7 +5,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Alert, Grid, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import AButton from "common/AButton";
 import EmptyComponent from "common/EmptyComponent";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import { useGetMaintenanceRecordsQuery } from "features/Api/maintenanceApi";
 import { useGetPropertiesByPropertyIdQuery } from "features/Api/propertiesApi";
@@ -22,11 +21,12 @@ import MaintenanceRecords from "features/Rent/components/Maintenance/Maintenance
 import PaymentsOverview from "features/Rent/components/RentPayment/PaymentsOverview";
 import FinancialOverview from "features/Rent/components/Widgets/FinancialOverview";
 import { useAppTitle } from "hooks/useAppTitle";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const MyRental = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: renter, isLoading } = useGetActiveTenantsByEmailAddressQuery(
     user?.email,
