@@ -25,11 +25,11 @@ import PropertyHeader from "features/Rent/common/PropertyHeader";
 import PropertyOwnerInfoCard from "features/Rent/common/PropertyOwnerInfoCard";
 import PropertyStatistics from "features/Rent/common/PropertyStatistics";
 import AssociateTenantPopup from "features/Rent/components/AssociateTenantPopup/AssociateTenantPopup";
+import FinancialOverview from "features/Rent/components/FinancialOverview/FinancialOverview";
 import MaintenanceRecords from "features/Rent/components/Maintenance/MaintenanceRecords";
-import PaymentsOverview from "features/Rent/components/RentPayment/PaymentsOverview";
-import FinancialOverview from "features/Rent/components/Widgets/FinancialOverview";
-import QuickActions from "features/Rent/components/Widgets/QuickActions";
-import TenantsOverview from "features/Rent/components/Widgets/TenantsOverview";
+import PaymentsOverview from "features/Rent/components/PaymentsOverview/PaymentsOverview";
+import QuickActions from "features/Rent/components/Property/QuickActions";
+import TenantsOverview from "features/Rent/components/TenantsOverview/TenantsOverview";
 import { useAppTitle } from "hooks/useAppTitle";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 

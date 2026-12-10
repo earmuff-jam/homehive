@@ -8,10 +8,13 @@ import dayjs from "dayjs";
 import { useGetCurrentIPAddressQuery } from "features/Api/analyticsApi";
 import { addDoc, collection } from "firebase/firestore";
 import { analyticsFirestore } from "src/config";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
 const NavigationContext = createContext();
-const analyticsEnabled = getIsSelectedFeatureEnabled("analytics");
+const analyticsEnabled = getIsSelectedFeatureEnabled(
+  FEATURE_FLAG_CONSTANTS.Analytics,
+);
 
 export const NavigationProvider = ({ children }) => {
   const { pathname } = useLocation();

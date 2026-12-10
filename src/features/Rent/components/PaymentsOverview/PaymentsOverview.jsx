@@ -2,7 +2,7 @@ import React from "react";
 
 import { Card, CardContent, Skeleton, Stack } from "@mui/material";
 import RowHeader from "common/RowHeader";
-import PaymentsTable from "features/Rent/components/RentPayment/PaymentsTable";
+import PaymentsTable from "features/Rent/components/PaymentsOverview/PaymentsTable";
 
 export default function PaymentsOverview({
   isPropertyOwner = false,

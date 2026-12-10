@@ -43,6 +43,15 @@ export const Role = {
   Tenant: "TENANT",
 };
 
+export const FEATURE_FLAG_CONSTANTS = {
+  Invoicer: "invoicer",
+  Esign: "esign",
+  DevelopmentEnv: "devEnv",
+  Analytics: "analytics",
+  EmailService: "emailService",
+  CloudService: "cloudService",
+};
+
 export const FIREBASE_ANALYTICS_CONFIG = {
   apiKey: import.meta.env.VITE_ANALYTICS_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_ANALYTICS_FIREBASE_AUTH_DOMAIN,

@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-import { StripePaymentStatusCompleted } from "features/Subscription/constants";
+import { StripePaymentStatusCompleted } from "features/Rent/components/Subscription/constants";
 import { Role } from "src/constants";
 
 // useValidateSubscription ...

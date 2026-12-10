@@ -19,7 +19,7 @@ import { DefaultInvoiceStatusIcons } from "features/Invoice/constants";
 import { getInvoiceHtml } from "features/Invoice/utils/getInvoiceHtml";
 import withDialog from "features/Invoice/withDialog";
 import { useAppTitle } from "hooks/useAppTitle";
-import { EditInvoiceRouteUri } from "src/constants";
+import { EditInvoiceRouteUri, FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
 const PdfViewer = ({ setDialog, showWatermark = false }) => {
@@ -27,7 +27,9 @@ const PdfViewer = ({ setDialog, showWatermark = false }) => {
 
   const navigate = useNavigate();
   const [, setOpenDrawer] = useOutletContext();
-  const isEmailEnabled = getIsSelectedFeatureEnabled("sendEmail");
+  const isEmailEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.EmailService,
+  );
 
   const { data: invoiceList, isLoading: isInvoiceListLoading } =
     useGetInvoiceListQuery();

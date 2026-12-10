@@ -26,8 +26,8 @@ import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionA
 import ExternalIntegrations from "features/Rent/components/ExternalIntegrations/ExternalIntegrations";
 import ProfileDetails from "features/Rent/components/ProfileDetails/ProfileDetails";
 import { TabPanel } from "features/Rent/components/Settings/common";
+import ManageSubscription from "features/Rent/components/Subscription/ManageSubscription";
 import Templates from "features/Rent/components/Templates/Templates";
-import ManageSubscription from "features/Subscription/ManageSubscription";
 import { useValidateSubscription } from "features/Subscription/useValidateSubscription";
 import { useAppTitle } from "hooks/useAppTitle";
 import { Role } from "src/constants";

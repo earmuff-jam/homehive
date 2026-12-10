@@ -39,6 +39,7 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -64,7 +65,9 @@ const UpdateMaintenanceDetails = ({
   primaryTenantEmail,
 }) => {
   const user = getLoggedInUser();
-  const isS3StorageEnabled = getIsSelectedFeatureEnabled("cloudService");
+  const isS3StorageEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.CloudService,
+  );
 
   const {
     data: maintenanceRecord,

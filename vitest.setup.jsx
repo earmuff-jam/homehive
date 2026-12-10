@@ -81,7 +81,7 @@ vi.mock("src/utils/getAuthorizedFeatureFlags", () => ({
       ["analytics", true],
       ["invoicer", true],
       ["esign", true],
-      ["sendEmail", true],
+      ["emailService", true],
     ]),
 }));
 

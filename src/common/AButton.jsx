@@ -4,10 +4,13 @@ import { useLocation } from "react-router-dom";
 
 import { Button } from "@mui/material";
 import { useButtonAnalytics } from "hooks/useButtonAnalytics";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsBasePlanUser } from "src/utils/getIsBasePlanUser";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
-const analyticsEnabled = getIsSelectedFeatureEnabled("analytics");
+const analyticsEnabled = getIsSelectedFeatureEnabled(
+  FEATURE_FLAG_CONSTANTS.Analytics,
+);
 
 const AButton = forwardRef(function AButton(
   { label, onClick = () => {}, loading = false, disabled = false, ...rest },

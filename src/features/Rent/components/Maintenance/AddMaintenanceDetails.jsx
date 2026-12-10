@@ -40,6 +40,7 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -63,7 +64,9 @@ const AddMaintenanceDetails = ({
   closeDialog,
 }) => {
   const user = getLoggedInUser();
-  const isS3StorageEnabled = getIsSelectedFeatureEnabled("cloudService");
+  const isS3StorageEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.CloudService,
+  );
 
   const { data: maintenanceRecords = [] } = useGetMaintenanceRecordsQuery(
     { propertyId: property?.id },

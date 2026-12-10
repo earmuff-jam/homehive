@@ -17,9 +17,9 @@ import PropertyDetails from "features/Rent/common/PropertyDetails";
 import PropertyHeader from "features/Rent/common/PropertyHeader";
 import PropertyOwnerInfoCard from "features/Rent/common/PropertyOwnerInfoCard";
 import PropertyStatistics from "features/Rent/common/PropertyStatistics";
+import FinancialOverview from "features/Rent/components/FinancialOverview/FinancialOverview";
 import MaintenanceRecords from "features/Rent/components/Maintenance/MaintenanceRecords";
-import PaymentsOverview from "features/Rent/components/RentPayment/PaymentsOverview";
-import FinancialOverview from "features/Rent/components/Widgets/FinancialOverview";
+import PaymentsOverview from "features/Rent/components/PaymentsOverview/PaymentsOverview";
 import { useAppTitle } from "hooks/useAppTitle";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 

@@ -1,3 +1,5 @@
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
+
 export function getAuthorizedFeatureFlags() {
   const devEnvFeatureFlag = import.meta.env.VITE_ENABLE_DEV_ENV;
   const analyticsFeatureFlag = import.meta.env.VITE_ENABLE_ANALYTICS;
@@ -7,11 +9,11 @@ export function getAuthorizedFeatureFlags() {
   const cloudServiceFeatureFlag = import.meta.env.VITE_ENABLE_CLOUD_SERVICE;
 
   return new Map([
-    ["devEnv", devEnvFeatureFlag === "true"],
-    ["analytics", analyticsFeatureFlag === "true"],
-    ["invoicer", invoicerFeatureFlag === "true"],
-    ["esign", esignFeatureFlag === "true"],
-    ["sendEmail", emailServiceFeatureFlag === "true"],
-    ["cloudService", cloudServiceFeatureFlag === "true"],
+    [FEATURE_FLAG_CONSTANTS.DevelopmentEnv, devEnvFeatureFlag === "true"],
+    [FEATURE_FLAG_CONSTANTS.Analytics, analyticsFeatureFlag === "true"],
+    [FEATURE_FLAG_CONSTANTS.Invoicer, invoicerFeatureFlag === "true"],
+    [FEATURE_FLAG_CONSTANTS.Esign, esignFeatureFlag === "true"],
+    [FEATURE_FLAG_CONSTANTS.EmailService, emailServiceFeatureFlag === "true"],
+    [FEATURE_FLAG_CONSTANTS.CloudService, cloudServiceFeatureFlag === "true"],
   ]);
 }

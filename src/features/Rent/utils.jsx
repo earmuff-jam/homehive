@@ -9,6 +9,7 @@ import {
 } from "@mui/icons-material";
 import { DefaultLeaseTermOptions } from "features/Rent/constants";
 import { produce } from "immer";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
 export const PaidRentStatusEnumValue = "paid";
@@ -115,8 +116,13 @@ export const formatAndSendNotification = ({
   bccEmailIds = [],
   sendEmail,
 }) => {
-  const isDevEnv = getIsSelectedFeatureEnabled("devEnv");
-  const isEmailEnabled = getIsSelectedFeatureEnabled("sendEmail");
+  const isDevEnv = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.DevelopmentEnv,
+  );
+
+  const isEmailEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.EmailService,
+  );
 
   if (isEmailEnabled) {
     switch (isDevEnv) {

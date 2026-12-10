@@ -9,7 +9,7 @@ import {
   SendDefaultInvoiceEnumValue,
   stripHTMLForEmailMessages,
 } from "features/Rent/utils";
-import { EditInvoiceRouteUri } from "src/constants";
+import { EditInvoiceRouteUri, FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -149,7 +149,9 @@ export const handleQuickConnectAction = (
 
 // formatEmail ...
 const formatEmail = ({ to, subject, body, html }, sendEmail) => {
-  const isEmailEnabled = getIsSelectedFeatureEnabled("sendEmail");
+  const isEmailEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.EmailService,
+  );
 
   if (isEmailEnabled) {
     sendEmail({

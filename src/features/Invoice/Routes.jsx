@@ -12,6 +12,7 @@ import {
 import {
   EditInvoiceRoutePath,
   EditInvoiceRouteUri,
+  FEATURE_FLAG_CONSTANTS,
   FaqRoutePath,
   InvoiceAppFaqRouteUri,
   InvoiceDashboardRoutePath,
@@ -50,7 +51,7 @@ export const InvoiceAppRoutes = [
     routeUri: InvoiceDashboardRouteUri,
     element: <Dashboard />,
     icon: <DashboardCustomizeRounded fontSize="small" />,
-    requiredFlags: ["invoicer"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Invoicer],
     config: {
       breadcrumb: {
         value: "View Dashboard",
@@ -69,7 +70,7 @@ export const InvoiceAppRoutes = [
     routeUri: ViewInvoiceRouteUri,
     element: <PdfViewer />,
     icon: <PictureAsPdfRounded fontSize="small" />,
-    requiredFlags: ["invoicer"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Invoicer],
     config: {
       breadcrumb: {
         value: "View Invoice",
@@ -88,7 +89,7 @@ export const InvoiceAppRoutes = [
     routeUri: EditInvoiceRouteUri,
     element: <EditPdf />,
     icon: <EditRounded fontSize="small" />,
-    requiredFlags: ["invoicer"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Invoicer],
     config: {
       breadcrumb: {
         value: "Edit Invoice",
@@ -107,7 +108,7 @@ export const InvoiceAppRoutes = [
     routeUri: SenderInforamtionRouteUri,
     element: <SenderInfo />,
     icon: <Person2Rounded fontSize="small" />,
-    requiredFlags: ["invoicer"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Invoicer],
     config: {
       breadcrumb: {
         value: "Sender Information",
@@ -126,7 +127,7 @@ export const InvoiceAppRoutes = [
     routeUri: ReceiverInforamtionRouteUri,
     element: <ReceiverInfo />,
     icon: <Person2Rounded fontSize="small" />,
-    requiredFlags: ["invoicer"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Invoicer],
     config: {
       breadcrumb: {
         value: "Receiver Information",
@@ -145,7 +146,7 @@ export const InvoiceAppRoutes = [
     routeUri: InvoiceAppFaqRouteUri,
     element: <Faq />,
     icon: <QuestionAnswerRounded fontSize="small" />,
-    requiredFlags: ["invoicer"],
+    requiredFlags: [FEATURE_FLAG_CONSTANTS.Invoicer],
     config: {
       breadcrumb: {
         value: "Invoice App Help Center",
