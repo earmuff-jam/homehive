@@ -1,10 +1,8 @@
 import dayjs from "dayjs";
 
-import { StripePaymentStatusCompleted } from "features/Rent/components/Subscription/constants";
+import { PaidRentStatusEnumValue } from "features/Rent/utils";
 import { Role } from "src/constants";
 
-// useValidateSubscription ...
-// defines a function that is used to validate an existing subscription
 export const useValidateSubscription = (
   selectedSubscription = {},
   role = "",
@@ -30,7 +28,7 @@ export const useValidateSubscription = (
     const isValid =
       withinTrial ||
       role !== Role.Owner ||
-      selectedSubscription?.subscriptionStatus === StripePaymentStatusCompleted;
+      selectedSubscription?.subscriptionStatus === PaidRentStatusEnumValue;
     return isValid;
   } else {
     return true;

@@ -34,7 +34,7 @@ import {
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import ViewOwnedBadges from "features/Rent/components/Badges/ViewOwnedBadges";
 import { ProfileSubscriptionTooltip } from "features/Rent/components/ProfileDetails/ProfileSubscriptionTooltip";
-import { StripePaymentStatusCompleted } from "features/Subscription/constants";
+import { PaidRentStatusEnumValue } from "features/Rent/utils";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -174,7 +174,7 @@ export default function ProfileDetails() {
             {user?.role}
           </Typography>
           {latestSubscription?.subscriptionStatus ===
-            StripePaymentStatusCompleted && (
+            PaidRentStatusEnumValue && (
             <Tooltip
               title={
                 <ProfileSubscriptionTooltip
@@ -200,7 +200,7 @@ export default function ProfileDetails() {
             </Tooltip>
           )}
           {latestSubscription?.subscriptionStatus ===
-            StripePaymentStatusCompleted && (
+            PaidRentStatusEnumValue && (
             <CardActions sx={{ justifyContent: "flex-end" }}>
               <AButton
                 label="Manage"

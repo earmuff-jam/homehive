@@ -64,8 +64,8 @@ import {
   RentIntentStatusEnumValue,
   StripeRentPaymentEnumValue,
   formatCurrency,
-  getNumberOfDaysPastDue,
 } from "features/Rent/utils";
+import { getNumberOfDaysPastDue } from "features/Rent/utils/getNumberOfDaysPastDue";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultDialogProps ...

@@ -28,10 +28,10 @@ import ProfileDetails from "features/Rent/components/ProfileDetails/ProfileDetai
 import { TabPanel } from "features/Rent/components/Settings/common";
 import ManageSubscription from "features/Rent/components/Subscription/ManageSubscription";
 import Templates from "features/Rent/components/Templates/Templates";
-import { useValidateSubscription } from "features/Subscription/useValidateSubscription";
 import { useAppTitle } from "hooks/useAppTitle";
 import { Role } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
+import { useValidateSubscription } from "src/utils/useValidateSubscription";
 
 dayjs.extend(relativeTime);
 

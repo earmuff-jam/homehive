@@ -54,7 +54,7 @@ import {
   PROPERTIES_BADGES,
 } from "features/Rent/constants";
 import { useVerifySubscriptionForProperties } from "features/Rent/hooks/useVerifySubscriptionForProperties";
-import { sanitizeApiFields } from "features/Rent/utils";
+import { getSanitizedApiFields } from "features/Rent/utils/getSanitizedApiFields";
 import { useAppTitle } from "hooks/useAppTitle";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -219,7 +219,7 @@ const Properties = () => {
       updatedOn: dayjs().toISOString(),
     };
 
-    const sanitizedPayload = sanitizeApiFields(result);
+    const sanitizedPayload = getSanitizedApiFields(result);
     createProperty(sanitizedPayload);
     closeDialog();
   };

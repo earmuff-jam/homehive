@@ -3,7 +3,7 @@ import React from "react";
 import { Route } from "react-router-dom";
 
 import AuthenticationGuard from "features/Auth/AuthenticationGuard";
-import SubscriptionGuard from "features/Subscription/SubscriptionGuard";
+import SubscriptionGuard from "features/Rent/components/Subscription/SubscriptionGuard";
 import { getAuthorizedFeatureFlags } from "src/utils/getAuthorizedFeatureFlags";
 import { getIsValidFeatureFlagsForRoutes } from "src/utils/getIsValidFeatureFlagsForRoutes";
 

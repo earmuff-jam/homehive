@@ -44,7 +44,7 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
 
 vi.mock("features/Subscription/SubscriptionGuard", () => ({
   __esModule: true,
-  StripePaymentStatusCompleted: "completed",
+  PaidRentStatusEnumValue: "completed",
 }));
 
 vi.mock(

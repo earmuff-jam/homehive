@@ -1,8 +1,7 @@
 import dayjs from "dayjs";
 
-// adjust import
 import { useValidateSubscription } from "./useValidateSubscription";
-import { StripePaymentStatusCompleted } from "features/Rent/components/Subscription/constants";
+import { PaidRentStatusEnumValue } from "features/Rent/utils";
 import { Role } from "src/constants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -10,7 +9,7 @@ describe("useValidateSubscription", () => {
   const subscription = {
     id: "test_user_id",
     stripeEventType: "test.stripe_event_type",
-    subscriptionStatus: StripePaymentStatusCompleted,
+    subscriptionStatus: PaidRentStatusEnumValue,
     stripeSubscriptionId: "test_subscription_identifier",
     stripeInvoiceId: "test_stripe_invoice_identifier",
     updatedOn: "2019-03-13T03:13:57.882Z",

@@ -5,9 +5,9 @@ import { Navigate } from "react-router-dom";
 import { Skeleton } from "@mui/material";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
-import { useValidateSubscription } from "features/Subscription/useValidateSubscription";
 import { HomeRouteUri, SettingsRouteUri } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
+import { useValidateSubscription } from "src/utils/useValidateSubscription";
 
 export default function SubscriptionGuard({ children }) {
   const user = getLoggedInUser();

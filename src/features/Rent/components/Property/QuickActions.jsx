@@ -37,9 +37,9 @@ import {
   AddRentRecordsTextString,
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
-import { sanitizeApiFields } from "features/Rent/utils";
 import { SettingsRouteUri } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
+import { getSanitizedApiFields } from "features/Rent/utils/getSanitizedApiFields";
 
 const defaultDialog = {
   title: "",
@@ -151,7 +151,7 @@ export default function QuickActions({ property }) {
       updatedOn: dayjs().toISOString(),
     };
 
-    const sanitizedPayload = sanitizeApiFields(result);
+    const sanitizedPayload = getSanitizedApiFields(result);
     updateProperty(sanitizedPayload);
   };
 
