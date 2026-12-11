@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 
 import { DateRangeRounded, Payment } from "@mui/icons-material";
 import { Box, Divider, Skeleton, Stack, Typography } from "@mui/material";
-import { PaidRentStatusEnumValue } from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 
 export const ProfileSubscriptionTooltip = ({ data, isLoading }) => {
   const capitalizedSubscriptionStatus =
@@ -20,7 +20,7 @@ export const ProfileSubscriptionTooltip = ({ data, isLoading }) => {
         padding: 2,
       }}
     >
-      {data?.subscriptionStatus === PaidRentStatusEnumValue ? (
+      {data?.subscriptionStatus === PAYMENT_STATUS.Paid ? (
         <Stack>
           <Typography variant="caption" fontWeight="bold">
             Subscription details

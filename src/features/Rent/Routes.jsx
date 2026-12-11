@@ -45,7 +45,6 @@ const MyReports = React.lazy(
 
 const Faq = React.lazy(() => import("features/Rent/components/Faq/Faq"));
 
-// RentalAppRoutes ...
 export const RentalAppRoutes = [
   {
     id: 1,

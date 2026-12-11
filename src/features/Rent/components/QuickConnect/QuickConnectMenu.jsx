@@ -72,7 +72,7 @@ export default function QuickConnectMenu({
       id: "additional-charge",
       label: "Send one time payment request",
       icon: <PaymentsRounded fontSize="small" />,
-      action: OneTimePaymentRequest,
+      action: QUICK_ACTIONS_MENU_OPTIONS.OnetimePayment,
     });
   }
 

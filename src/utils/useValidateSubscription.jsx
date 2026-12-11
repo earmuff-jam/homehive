@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-import { PaidRentStatusEnumValue } from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { Role } from "src/constants";
 
 export const useValidateSubscription = (
@@ -28,7 +28,7 @@ export const useValidateSubscription = (
     const isValid =
       withinTrial ||
       role !== Role.Owner ||
-      selectedSubscription?.subscriptionStatus === PaidRentStatusEnumValue;
+      selectedSubscription?.subscriptionStatus === PAYMENT_STATUS.Paid;
     return isValid;
   } else {
     return true;

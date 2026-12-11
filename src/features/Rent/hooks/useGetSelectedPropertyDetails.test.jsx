@@ -1,5 +1,5 @@
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
-import { ManualRentStatusEnumValue } from "features/Rent/utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("for useGetSelectedPropertyDetailsHook tests", () => {
@@ -40,7 +40,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
 
     const mockCurrentMonthRent = {
       rentMonth: "April",
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
     };
 
     it("should return correct values when current month is paid", () => {
@@ -94,7 +94,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
 
     const mockPreviousMonthRent = {
       rentMonth: "March",
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
     };
 
     it("should return correct values when rental payment intent is not complete", () => {
@@ -126,7 +126,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
 
     const mockPreviousMonthRent = {
       rentMonth: "March",
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
     };
 
     it("should return correct values when rental payment intent is not complete", () => {

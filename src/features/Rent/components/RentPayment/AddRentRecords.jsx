@@ -24,9 +24,9 @@ import {
 import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import {
   EMAIL_SERVICE_NOTIFICATION_TYPE,
+  PAYMENT_STATUS,
   RENT_INCOME_BADGES,
 } from "features/Rent/constants";
-import { ManualRentStatusEnumValue } from "features/Rent/utils";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
 import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
@@ -108,7 +108,7 @@ export default function AddRentRecords({
 
     createRentRecord({
       ...draftData,
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
       createdBy: user?.uid,
       createdOn: dayjs().toISOString(),
       updatedBy: user?.uid,

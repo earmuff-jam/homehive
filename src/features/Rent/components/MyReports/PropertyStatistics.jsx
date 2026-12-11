@@ -9,7 +9,7 @@ import PropertyHealthAccordion from "features/Rent/components/MyReports/Property
 import RentCollectionAccordion from "features/Rent/components/MyReports/RentCollectionAccordion";
 import {
   DefaultAccordionOptions,
-  DefaultMaintenanceCategoryTypes,
+  MAINTENANCE_CATEGORIES,
 } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 
@@ -46,7 +46,7 @@ const PropertyStatistics = ({
       return acc;
     }, {});
 
-    return DefaultMaintenanceCategoryTypes.map((category) => ({
+    return MAINTENANCE_CATEGORIES.map((category) => ({
       ...category,
       value: categoryCounts[category.label] || 0,
     }));

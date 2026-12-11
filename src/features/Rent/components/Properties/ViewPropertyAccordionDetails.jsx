@@ -44,7 +44,6 @@ import { handleQuickConnectAction } from "features/Rent/components/Settings/Temp
 import { DefaultRentalAppEmailTemplates } from "features/Rent/components/Templates/constants";
 import { PAYMENT_STATUS } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
-import { ManualRentStatusEnumValue } from "features/Rent/utils";
 import { getLabelColorCurrentMonth } from "features/Rent/utils/getLabelColorCurrentMonth";
 import { SettingsRouteUri } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -139,7 +138,7 @@ const ViewPropertyAccordionDetails = ({
       rentAmount: formData?.amount,
       paymentMethod: formData?.paymentMethod || "card",
       rentMonth: dayjs().format("MMMM"),
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
       tenantEmail: primaryTenant?.email,
       tenantId: primaryTenant?.id,
       note: formData.note,

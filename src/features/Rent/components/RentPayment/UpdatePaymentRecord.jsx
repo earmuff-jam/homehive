@@ -18,9 +18,9 @@ import {
 } from "features/Api/rentApi";
 import {
   EMAIL_SERVICE_NOTIFICATION_TYPE,
+  PAYMENT_STATUS,
   RentalPaymentEnumValues,
 } from "features/Rent/constants";
-import { ManualRentStatusEnumValue } from "features/Rent/utils";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
 import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
@@ -99,7 +99,7 @@ const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
     updateRentRecord({
       ...data,
       id: rentId,
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
       updatedBy: user?.uid,
       updatedOn: dayjs().toISOString(),
     });

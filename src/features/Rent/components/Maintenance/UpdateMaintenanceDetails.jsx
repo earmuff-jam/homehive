@@ -29,10 +29,9 @@ import {
 } from "features/Api/maintenanceApi";
 import DisplayImages from "features/Rent/components/Image/DisplayImages";
 import {
-  DefaultMaintenanceCategoryTypes,
-  DefaultMaintenanceIssueResolutionTypes,
   EMAIL_SERVICE_NOTIFICATION_TYPE,
-  MaintenanceRecordEnumValues,
+  MAINTENANCE_CATEGORIES,
+  MAINTENANCE_RESOLUTIONS,
 } from "features/Rent/constants";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
@@ -109,7 +108,7 @@ const UpdateMaintenanceDetails = ({
 
   const maintenanceStatus = watch("status");
   const shouldDisplayPriceOption =
-    maintenanceStatus === MaintenanceRecordEnumValues.Completed;
+    maintenanceStatus === MAINTENANCE_RESOLUTIONS.Completed.action;
 
   const onSubmit = (data) => {
     updateMaintenanceRecord({
@@ -238,7 +237,7 @@ const UpdateMaintenanceDetails = ({
                     label="Maintenance type"
                     disabled={isComplete || !isPropertyOwner}
                   >
-                    {DefaultMaintenanceCategoryTypes.map((item) => (
+                    {MAINTENANCE_CATEGORIES.map((item) => (
                       <MenuItem key={item.id} value={item.label}>
                         {item.label}
                       </MenuItem>
@@ -290,7 +289,7 @@ const UpdateMaintenanceDetails = ({
                     value={field.value ?? ""}
                     disabled={isComplete || !isPropertyOwner}
                   >
-                    {DefaultMaintenanceIssueResolutionTypes.map((item) => (
+                    {Object.values(MAINTENANCE_RESOLUTIONS).map((item) => (
                       <MenuItem key={item.id} value={item.action}>
                         {item.label}
                       </MenuItem>

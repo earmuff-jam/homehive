@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 
 import { useCalculateMaintenanceDetails } from "./useCalculateMaintenanceDetails";
 import { renderHook } from "@testing-library/react";
-import { MaintenanceRecordEnumValues } from "features/Rent/constants";
+import { MAINTENANCE_RESOLUTIONS } from "features/Rent/constants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("useCalculateMaintenanceDetails", () => {
@@ -20,7 +20,7 @@ describe("useCalculateMaintenanceDetails", () => {
       {
         createdOn: dayjs().toISOString(),
         updatedOn: dayjs().add(2, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: 100,
       },
     ];
@@ -37,13 +37,13 @@ describe("useCalculateMaintenanceDetails", () => {
       {
         createdOn: dayjs().toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: 200,
       },
       {
         createdOn: dayjs().subtract(2, "year").toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: 999,
       },
     ];
@@ -60,13 +60,13 @@ describe("useCalculateMaintenanceDetails", () => {
       {
         createdOn: dayjs().subtract(1, "year").toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: 300,
       },
       {
         createdOn: dayjs().toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: 100,
       },
     ];
@@ -85,19 +85,19 @@ describe("useCalculateMaintenanceDetails", () => {
       {
         createdOn: lastYear.toISOString(),
         updatedOn: dayjs().toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: "150",
       },
       {
         createdOn: lastYear.toISOString(),
         updatedOn: dayjs().toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: undefined,
       },
       {
         createdOn: lastYear.toISOString(),
         updatedOn: dayjs().toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: "invalid",
       },
     ];
@@ -115,12 +115,12 @@ describe("useCalculateMaintenanceDetails", () => {
       {
         createdOn: dayjs().subtract(2, "day").toISOString(),
         updatedOn: dayjs().toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
       },
       {
         createdOn: dayjs().subtract(4, "day").toISOString(),
         updatedOn: dayjs().subtract(2, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
       },
     ];
 
@@ -135,10 +135,10 @@ describe("useCalculateMaintenanceDetails", () => {
   it("should return open maintenance records only", () => {
     const data = [
       {
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
       },
       {
-        status: MaintenanceRecordEnumValues.Pending,
+        status: MAINTENANCE_RESOLUTIONS.Pending.action,
       },
     ];
 
@@ -153,7 +153,7 @@ describe("useCalculateMaintenanceDetails", () => {
     const data = [
       {
         createdOn: dayjs().subtract(3, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Pending,
+        status: MAINTENANCE_RESOLUTIONS.Pending.action,
       },
     ];
 
@@ -169,19 +169,19 @@ describe("useCalculateMaintenanceDetails", () => {
       {
         createdOn: dayjs().toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: "100",
       },
       {
         createdOn: dayjs().toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: undefined,
       },
       {
         createdOn: dayjs().toISOString(),
         updatedOn: dayjs().add(1, "day").toISOString(),
-        status: MaintenanceRecordEnumValues.Completed,
+        status: MAINTENANCE_RESOLUTIONS.Completed.action,
         cost: "invalid",
       },
     ];

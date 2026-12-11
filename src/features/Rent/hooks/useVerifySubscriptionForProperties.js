@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 
-import { DefaultRentXPropertiesLimit } from "features/Rent/constants";
+import { AUTHORIZED_MAX_PROPERTIES_LIMIT } from "features/Rent/constants";
 import { Role } from "src/constants";
 
 // useVerifySubscriptionForProperties ...
@@ -39,7 +39,7 @@ export const useVerifySubscriptionForProperties = (
     }
 
     const allowedPropertiesLimit =
-      DefaultRentXPropertiesLimit[selectedSubscription?.productName] || 0;
+      AUTHORIZED_MAX_PROPERTIES_LIMIT[selectedSubscription?.productName] || 0;
 
     return {
       canAddProperty: activePropertiesCount < allowedPropertiesLimit,

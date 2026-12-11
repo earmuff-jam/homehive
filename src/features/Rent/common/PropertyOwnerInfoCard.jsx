@@ -58,10 +58,6 @@ import {
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
 import { useGenerateStripeCheckoutSession } from "features/Rent/hooks/useGenerateStripeCheckoutSession";
-import {
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-} from "features/Rent/utils";
 import { getNumberOfDaysPastDue } from "features/Rent/utils/getNumberOfDaysPastDue";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 

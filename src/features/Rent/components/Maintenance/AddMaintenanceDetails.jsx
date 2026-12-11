@@ -31,9 +31,9 @@ import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import MultipleImagePicker from "features/Rent/components/Image/MultipleImagePicker";
 import {
   COMPLETED_MAINTENANCE_BADGES,
-  DefaultMaintenanceCategoryTypes,
   EMAIL_SERVICE_NOTIFICATION_TYPE,
-  MaintenanceRecordEnumValues,
+  MAINTENANCE_CATEGORIES,
+  MAINTENANCE_RESOLUTIONS,
 } from "features/Rent/constants";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
@@ -120,7 +120,7 @@ const AddMaintenanceDetails = ({
       propertyId: property?.id,
       propertyOwnerId: property?.createdBy,
       tenantId: primaryTenant?.id || "",
-      status: MaintenanceRecordEnumValues?.Created,
+      status: MAINTENANCE_RESOLUTIONS?.Created.action,
       createdBy: user?.uid,
       createdOn: dayjs().toISOString(),
       updatedBy: user?.uid,
@@ -143,7 +143,7 @@ const AddMaintenanceDetails = ({
       uploadMultipleImages(populatedImages);
 
       const completedMaintenanceList = maintenanceRecords?.filter(
-        (record) => record.status === MaintenanceRecordEnumValues.Completed,
+        (record) => record.status === MAINTENANCE_RESOLUTIONS.Completed.action,
       );
 
       const allocatedBadge =
@@ -258,7 +258,7 @@ const AddMaintenanceDetails = ({
                   id="maintenanceCategory"
                   label="Maintenance type"
                 >
-                  {DefaultMaintenanceCategoryTypes.map((item) => (
+                  {MAINTENANCE_CATEGORIES.map((item) => (
                     <MenuItem key={item.id} value={item.label}>
                       {item.label}
                     </MenuItem>

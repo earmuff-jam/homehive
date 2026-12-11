@@ -11,9 +11,16 @@ import {
 } from "@mui/material";
 import EmptyComponent from "common/EmptyComponent";
 import { useGetUserOwnedBadgesQuery } from "features/Api/firebaseUserApi";
-import { BADGES_LIST } from "features/Rent/constants";
+import {
+  ASSOCIATED_TENANT_BADGES,
+  COMPLETED_MAINTENANCE_BADGES,
+  PROPERTIES_BADGES,
+  RENT_INCOME_BADGES,
+} from "features/Rent/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 import { getPluralizedValue } from "src/utils/getPluralizedValue";
+
+const retrieveBadgesInList = (badgeObj) => Object.values(badgeObj);
 
 const ViewOwnedBadges = () => {
   const user = getLoggedInUser();
@@ -24,7 +31,14 @@ const ViewOwnedBadges = () => {
     },
   );
 
-  const displayBadgesWithIcon = BADGES_LIST?.filter((badge) =>
+  const badgeLists = [
+    ...retrieveBadgesInList(PROPERTIES_BADGES),
+    ...retrieveBadgesInList(RENT_INCOME_BADGES),
+    ...retrieveBadgesInList(ASSOCIATED_TENANT_BADGES),
+    ...retrieveBadgesInList(COMPLETED_MAINTENANCE_BADGES),
+  ];
+
+  const displayBadgesWithIcon = badgeLists?.filter((badge) =>
     ownedBadges?.includes(badge?.value),
   );
 

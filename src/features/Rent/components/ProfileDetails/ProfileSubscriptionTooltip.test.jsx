@@ -3,7 +3,7 @@ import React from "react";
 import { ProfileSubscriptionTooltip } from "./ProfileSubscriptionTooltip";
 import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
-import { PaidRentStatusEnumValue } from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("dayjs", () => ({
@@ -17,11 +17,6 @@ vi.mock("@mui/icons-material", () => ({
   __esModule: true,
   Payment: (props) => <div data-testid="payment-icon" {...props} />,
   DateRangeRounded: (props) => <div data-testid="date-icon" {...props} />,
-}));
-
-vi.mock("features/Subscription/SubscriptionGuard", () => ({
-  __esModule: true,
-  PaidRentStatusEnumValue: PaidRentStatusEnumValue,
 }));
 
 describe("ProfileSubscriptionTooltip", () => {

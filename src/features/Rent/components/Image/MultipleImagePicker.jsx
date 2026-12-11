@@ -22,13 +22,7 @@ import {
 } from "@mui/material";
 import AButton from "common/AButton";
 import AIconButton from "common/AIconButton";
-import {
-  FileUploadFailedStatusStr,
-  FileUploadUploadedStatusStr,
-  FileUploadUploadingStatusStr,
-  FileUploadWaitingStatusStr,
-  MaxSizeInMB,
-} from "features/Rent/constants";
+import { FILE_UPLOAD_STATUS, FILE_MAX_SIZE_MB } from "features/Rent/constants";
 import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
 const MultipleImagePicker = ({
@@ -46,7 +40,7 @@ const MultipleImagePicker = ({
         .slice(0, limit) // to limit images
         .filter((file) => {
           const isImage = file.type.startsWith("image/");
-          const validSize = file.size / (1024 * 1024) <= MaxSizeInMB;
+          const validSize = file.size / (1024 * 1024) <= FILE_MAX_SIZE_MB;
 
           return isImage && validSize;
         })
@@ -54,7 +48,7 @@ const MultipleImagePicker = ({
           id: uuidv4(),
           file,
           preview: URL.createObjectURL(file),
-          status: FileUploadWaitingStatusStr,
+          status: FILE_UPLOAD_STATUS.Waiting,
         }));
 
       onChange([...value, ...validFiles]);
@@ -118,7 +112,7 @@ const MultipleImagePicker = ({
     <Stack spacing={2}>
       <Stack direction="row" alignItems="center" spacing={0.5}>
         <Tooltip
-          title={`Images must be under ${MaxSizeInMB}MB and of a valid format.`}
+          title={`Images must be under ${FILE_MAX_SIZE_MB}MB and of a valid format.`}
         >
           <InfoRounded
             sx={{
@@ -257,23 +251,23 @@ const MultipleImagePicker = ({
                     </Typography>
                   </Box>
 
-                  {image.status === FileUploadWaitingStatusStr && (
+                  {image.status === FILE_UPLOAD_STATUS.Waiting && (
                     <Typography variant="caption" color="text.secondary">
                       Waiting
                     </Typography>
                   )}
 
-                  {image.status === FileUploadUploadingStatusStr && (
+                  {image.status === FILE_UPLOAD_STATUS.Uploading && (
                     <Typography variant="caption" color="primary.main">
                       Uploading...
                     </Typography>
                   )}
 
-                  {image.status === FileUploadUploadedStatusStr && (
+                  {image.status === FILE_UPLOAD_STATUS.Uploaded && (
                     <CheckCircleRounded color="success" />
                   )}
 
-                  {image.status === FileUploadFailedStatusStr && (
+                  {image.status === FILE_UPLOAD_STATUS.Failed && (
                     <ErrorRounded color="error" />
                   )}
 

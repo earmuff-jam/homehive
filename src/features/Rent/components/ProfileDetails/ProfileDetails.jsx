@@ -34,7 +34,7 @@ import {
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import ViewOwnedBadges from "features/Rent/components/Badges/ViewOwnedBadges";
 import { ProfileSubscriptionTooltip } from "features/Rent/components/ProfileDetails/ProfileSubscriptionTooltip";
-import { PaidRentStatusEnumValue } from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -173,8 +173,7 @@ export default function ProfileDetails() {
           <Typography variant="body2" color="text.secondary">
             {user?.role}
           </Typography>
-          {latestSubscription?.subscriptionStatus ===
-            PaidRentStatusEnumValue && (
+          {latestSubscription?.subscriptionStatus === PAYMENT_STATUS.Paid && (
             <Tooltip
               title={
                 <ProfileSubscriptionTooltip
@@ -199,8 +198,7 @@ export default function ProfileDetails() {
               </Box>
             </Tooltip>
           )}
-          {latestSubscription?.subscriptionStatus ===
-            PaidRentStatusEnumValue && (
+          {latestSubscription?.subscriptionStatus === PAYMENT_STATUS.Paid && (
             <CardActions sx={{ justifyContent: "flex-end" }}>
               <AButton
                 label="Manage"

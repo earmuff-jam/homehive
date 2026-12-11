@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
 import duration from "dayjs/plugin/duration";
-import { MaintenanceRecordEnumValues } from "features/Rent/constants";
+import { MAINTENANCE_RESOLUTIONS } from "features/Rent/constants";
 
 dayjs.extend(duration);
 
@@ -35,13 +35,13 @@ export const useCalculateMaintenanceDetails = (
   totalRentalIncomeForYr = 0,
 ) => {
   const openMaintenanceRecords = data?.filter(
-    (record) => record.status !== MaintenanceRecordEnumValues.Completed,
+    (record) => record.status !== MAINTENANCE_RESOLUTIONS.Completed.action,
   );
 
   const isRecentRecord = data?.some(
     (record) =>
       dayjs().diff(dayjs(record.createdOn), "day") <= 7 &&
-      record.status !== MaintenanceRecordEnumValues.Completed,
+      record.status !== MAINTENANCE_RESOLUTIONS.Completed.action,
   );
 
   const oldestMaintenanceRecord =
@@ -58,7 +58,7 @@ export const useCalculateMaintenanceDetails = (
   const totalSpentCurrentYear = data?.reduce((acc, el) => {
     const issueCreatedThisYr = dayjs(el?.createdOn).isSame(dayjs(), "year");
     if (
-      el?.status === MaintenanceRecordEnumValues.Completed &&
+      el?.status === MAINTENANCE_RESOLUTIONS.Completed.action &&
       issueCreatedThisYr
     ) {
       acc += Number(el?.cost) || 0;
@@ -73,7 +73,7 @@ export const useCalculateMaintenanceDetails = (
       "year",
     );
     if (
-      el?.status === MaintenanceRecordEnumValues.Completed &&
+      el?.status === MAINTENANCE_RESOLUTIONS.Completed.action &&
       issueCreatedPastYr
     ) {
       acc += Number(el?.cost) || 0;
@@ -83,7 +83,7 @@ export const useCalculateMaintenanceDetails = (
   }, 0);
 
   const combinedResolutionTime = data?.reduce((acc, el) => {
-    if (el?.status === MaintenanceRecordEnumValues.Completed) {
+    if (el?.status === MAINTENANCE_RESOLUTIONS.Completed.action) {
       const totalTimeTaken = dayjs(el?.updatedOn).diff(el?.createdOn);
       acc += totalTimeTaken;
     }
@@ -94,7 +94,7 @@ export const useCalculateMaintenanceDetails = (
   const costRentRatio = totalSpentCurrentYear / totalRentalIncomeForYr;
 
   const completedMaintenanceTasks = data?.filter(
-    (record) => record.status === MaintenanceRecordEnumValues.Completed,
+    (record) => record.status === MAINTENANCE_RESOLUTIONS.Completed.action,
   );
 
   const averageResolutionTime =
