@@ -13,10 +13,7 @@ import {
 } from "@mui/material";
 import AButton from "common/AButton";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
-import {
-  DefaultRentPaymentOptions,
-  STRIPE_PAYMENT_VALUE,
-} from "features/Rent/constants";
+import { PAYMENT_TYPE, STRIPE_PAYMENT_VALUE } from "features/Rent/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const PayRentButtonGroup = ({
@@ -33,18 +30,18 @@ const PayRentButtonGroup = ({
     skip: !user?.uid,
   });
 
-  const preferredMethodOfRentPaymentOption = DefaultRentPaymentOptions?.find(
-    (opt) => opt.value === userDetails?.preferredMethodOfRentPayment,
+  const preferredOption = Object.values(PAYMENT_TYPE)?.find(
+    (opt) => opt?.value === userDetails?.preferredMethodOfRentPayment,
   );
 
   const anchorRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
-    preferredMethodOfRentPaymentOption || DefaultRentPaymentOptions[0],
+    preferredOption || Object.values(PAYMENT_TYPE)[0],
   );
 
   const handleMenuItemClick = (option) => {
-    const selectedOption = DefaultRentPaymentOptions?.find(
+    const selectedOption = Object.values(PAYMENT_TYPE)?.find(
       (opt) => opt.value === option,
     );
     setSelectedOption(selectedOption);
@@ -117,13 +114,13 @@ const PayRentButtonGroup = ({
             <Paper>
               <ClickAwayListener onClickAway={handleClose}>
                 <MenuList id="split-button-menu" autoFocusItem>
-                  {DefaultRentPaymentOptions.map((option) => (
+                  {Object.values(PAYMENT_TYPE)?.map((option) => (
                     <MenuItem
                       key={option?.id}
                       selected={selectedOption?.value === option?.value}
                       onClick={() => handleMenuItemClick(option?.value)}
                     >
-                      {option?.label}
+                      {option?.buttonLabel}
                     </MenuItem>
                   ))}
                 </MenuList>

@@ -33,7 +33,7 @@ describe("ProfileSubscriptionTooltip", () => {
       <ProfileSubscriptionTooltip
         isLoading={false}
         data={{
-          subscriptionStatus: PaidRentStatusEnumValue,
+          subscriptionStatus: PAYMENT_STATUS.Paid,
           updatedOn: "2026-01-01T00:00:00.000Z",
         }}
       />,

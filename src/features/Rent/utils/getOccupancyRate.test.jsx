@@ -1,4 +1,5 @@
 import { getOccupancyRate } from "features/Rent/utils/getOccupancyRate";
+import { describe, expect, it } from "vitest";
 
 describe("test getOccupancyRate function", () => {
   it("calculates occupancy for SoR", () => {

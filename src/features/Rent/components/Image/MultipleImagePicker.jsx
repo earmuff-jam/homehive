@@ -22,7 +22,7 @@ import {
 } from "@mui/material";
 import AButton from "common/AButton";
 import AIconButton from "common/AIconButton";
-import { FILE_UPLOAD_STATUS, FILE_MAX_SIZE_MB } from "features/Rent/constants";
+import { FILE_MAX_SIZE_MB, FILE_UPLOAD_STATUS } from "features/Rent/constants";
 import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
 const MultipleImagePicker = ({

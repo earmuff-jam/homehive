@@ -7,10 +7,7 @@ import LeaseHealthAccordion from "features/Rent/components/MyReports/LeaseHealth
 import MaintenanceHealthAccordion from "features/Rent/components/MyReports/MaintenanceHealthAccordion";
 import PropertyHealthAccordion from "features/Rent/components/MyReports/PropertyHealthAccordion";
 import RentCollectionAccordion from "features/Rent/components/MyReports/RentCollectionAccordion";
-import {
-  DefaultAccordionOptions,
-  MAINTENANCE_CATEGORIES,
-} from "features/Rent/constants";
+import { MAINTENANCE_CATEGORIES } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 
 const PropertyStatistics = ({
@@ -61,21 +58,21 @@ const PropertyStatistics = ({
         <>
           <PropertyHealthAccordion
             dataTour="report-stats-4"
-            label={DefaultAccordionOptions[0].label}
+            label="Vacancy & Occupancy"
             selected={selected}
             properties={properties}
             existingTenants={existingTenants}
           />
           <LeaseHealthAccordion
             dataTour="report-stats-5"
-            label={DefaultAccordionOptions[1].label}
+            label="Lease Health"
             selected={selected}
             properties={properties}
             existingTenants={existingTenants}
           />
           <RentCollectionAccordion
             dataTour="report-stats-6"
-            label={DefaultAccordionOptions[2].label}
+            label="Rent Collection"
             selected={selected}
             properties={properties}
             existingRents={existingRents}
@@ -83,7 +80,7 @@ const PropertyStatistics = ({
           />
           <MaintenanceHealthAccordion
             dataTour="report-stats-7"
-            label={DefaultAccordionOptions[3].label}
+            label="Maintenance"
             maintenanceRecords={maintenanceRecords}
             totalRentalIncomeForYr={totalRent * 12}
             formattedMaintenanceCategoryOptions={

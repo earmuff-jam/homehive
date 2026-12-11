@@ -20,12 +20,13 @@ import {
   WorkspacePremiumRounded,
 } from "@mui/icons-material";
 
-// Enum Constants ...
-export const AddPropertyTextString = "ADD_PROPERTY";
-export const AddRentRecordsTextString = "ADD_RENT_RECORDS";
-export const AddMaintenanceRecordTextString = "ADD_MAINTENANCE_RECORD";
-
 export const FILE_MAX_SIZE_MB = 5;
+export const CASH_APP_BASE_URL = "https://cash.app/";
+
+export const ADD_RENT = "Add rent record";
+export const ADD_PROPERTY = "Add property record";
+export const ADD_MAINTENANCE = "Add maintenance record";
+
 export const FILE_UPLOAD_STATUS = {
   Waiting: "waiting",
   Uploading: "uploading",
@@ -33,22 +34,27 @@ export const FILE_UPLOAD_STATUS = {
   Failed: "failed",
 };
 
-export const STRIPE_PAYMENT_VALUE = "card_payment";
 export const CASH_APP_PAYMENT_VALUE = "cash_app";
+export const STRIPE_PAYMENT_VALUE = "card_payment";
 
-export const CASH_APP_BASE_URL = "https://cash.app/";
+export const PAYMENT_TYPE_LABELS = {
+  [CASH_APP_PAYMENT_VALUE]: "Cash App",
+  [STRIPE_PAYMENT_VALUE]: "Card Payment",
+};
 
 export const PAYMENT_TYPE = {
   Stripe: {
     id: 1,
     method: "stripe",
-    value: "card_payment",
+    value: STRIPE_PAYMENT_VALUE,
+    label: "Card Payment",
     buttonLabel: "Pay with Card",
   },
   CashApp: {
     id: 2,
-    value: "cash_app",
-    method: "cash_app",
+    value: CASH_APP_PAYMENT_VALUE,
+    method: CASH_APP_PAYMENT_VALUE,
+    label: "Cash App",
     buttonLabel: "Pay with Cashapp",
   },
 };
@@ -70,17 +76,17 @@ export const QUICK_ACTIONS_MENU_OPTIONS = {
 
 export const EMAIL_SERVICE_NOTIFICATION_TYPE = {
   User: {
-    AddNotice: "Add Notice",
-    UpdateNotice: "Update Notice",
-    RemoveNotice: "Remove Notice",
+    AddNotice: "User Add Notice",
+    UpdateNotice: "User Update Notice",
+    RemoveNotice: "User Remove Notice",
   },
   Payment: {
-    AddNotice: "Add Notice",
-    UpdateNotice: "Update Notice",
+    AddNotice: "Payment Add Notice",
+    UpdateNotice: "Payment Update Notice",
   },
   Maintenance: {
-    AddNotice: "Add Notice",
-    UpdateNotice: "Update Notice",
+    AddNotice: "Maintenance Add Notice",
+    UpdateNotice: "Maintenance Update Notice",
   },
 };
 
@@ -90,30 +96,7 @@ export const MODES_OF_TRANSPORT = {
   cityDriving: 40,
 };
 
-// RentalPaymentEnumValues ...
-// rental payment enum values for created records
-export const RentalPaymentEnumValues = {
-  [CASH_APP_PAYMENT_VALUE]: "Cash App",
-  [STRIPE_PAYMENT_VALUE]: "Card Payment",
-};
-
-// DefaultRentPaymentOptions ...
-// defines the default payment options
-export const DefaultRentPaymentOptions = [
-  {
-    id: 1,
-    label: "Pay with Card",
-    value: STRIPE_PAYMENT_VALUE,
-  },
-  {
-    id: 2,
-    label: "Pay with Cashapp",
-    value: CASH_APP_PAYMENT_VALUE,
-  },
-];
-
-// DefaultLeaseTermOptions ...
-export const DefaultLeaseTermOptions = [
+export const ASSOCIATE_TENANT_LEASE_OPTIONS = [
   {
     id: 1,
     value: "1m",
@@ -149,27 +132,6 @@ export const DefaultLeaseTermOptions = [
     value: "2y",
     amount: 24,
     label: "2 years",
-  },
-];
-
-// DefaultAccordionOptions ...
-// defines the default accordion options
-export const DefaultAccordionOptions = [
-  {
-    id: 1,
-    label: "Vacancy & Occupancy",
-  },
-  {
-    id: 2,
-    label: "Lease Health",
-  },
-  {
-    id: 3,
-    label: "Rent Collection",
-  },
-  {
-    id: 4,
-    label: "Maintenance",
   },
 ];
 

@@ -1,5 +1,7 @@
 import dayjs from "dayjs";
 
+import { PAYMENT_STATUS } from "features/Rent/constants";
+
 // useSelectedPropertyDetails ...
 // defines a function that returns details about a specific property
 // does not take gracePeriod into consideration to reduce confusion

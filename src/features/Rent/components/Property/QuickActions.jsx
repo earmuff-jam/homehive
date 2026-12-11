@@ -32,14 +32,14 @@ import AddProperty from "features/Rent/components/AddProperty/AddProperty";
 import AddMaintenanceDetails from "features/Rent/components/Maintenance/AddMaintenanceDetails";
 import AddRentRecords from "features/Rent/components/RentPayment/AddRentRecords";
 import {
-  AddMaintenanceRecordTextString,
-  AddPropertyTextString,
-  AddRentRecordsTextString,
+  ADD_MAINTENANCE,
+  ADD_PROPERTY,
+  ADD_RENT,
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
+import { getSanitizedApiFields } from "features/Rent/utils/getSanitizedApiFields";
 import { SettingsRouteUri } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
-import { getSanitizedApiFields } from "features/Rent/utils/getSanitizedApiFields";
 
 const defaultDialog = {
   title: "",
@@ -250,7 +250,7 @@ export default function QuickActions({ property }) {
                 onClick={() =>
                   setDialog({
                     title: "Edit property",
-                    type: AddPropertyTextString,
+                    type: ADD_PROPERTY,
                     display: true,
                   })
                 }
@@ -271,7 +271,7 @@ export default function QuickActions({ property }) {
             onClick={() =>
               setDialog({
                 title: "Add maintenance record",
-                type: AddMaintenanceRecordTextString,
+                type: ADD_MAINTENANCE,
                 display: true,
               })
             }
@@ -283,7 +283,7 @@ export default function QuickActions({ property }) {
             onClick={() =>
               setDialog({
                 title: "Update rent records manually",
-                type: AddRentRecordsTextString,
+                type: ADD_RENT,
                 display: true,
               })
             }
@@ -296,7 +296,7 @@ export default function QuickActions({ property }) {
             aria-describedby="alert-dialog-slide-description"
           >
             <DialogTitle>
-              {dialog.type === AddPropertyTextString && (
+              {dialog.type === ADD_PROPERTY && (
                 <Stack direction="row" justifyContent="space-between">
                   <RowHeader
                     title="Edit property"
@@ -315,7 +315,7 @@ export default function QuickActions({ property }) {
                   </Box>
                 </Stack>
               )}
-              {dialog.type === AddRentRecordsTextString && (
+              {dialog.type === ADD_RENT && (
                 <Stack spacing={1}>
                   <Stack
                     direction="row"
@@ -347,7 +347,7 @@ export default function QuickActions({ property }) {
                   ) : null}
                 </Stack>
               )}
-              {dialog.type === AddMaintenanceRecordTextString && (
+              {dialog.type === ADD_MAINTENANCE && (
                 <Stack spacing={1}>
                   <Stack
                     direction="row"
@@ -380,7 +380,7 @@ export default function QuickActions({ property }) {
               )}
             </DialogTitle>
             <DialogContent>
-              {dialog.type === AddPropertyTextString && (
+              {dialog.type === ADD_PROPERTY && (
                 <AddProperty
                   isEditing
                   register={register}
@@ -394,7 +394,7 @@ export default function QuickActions({ property }) {
                   isDisabled={!isValid || isUpdatePropertyLoading}
                 />
               )}
-              {dialog.type === AddRentRecordsTextString && (
+              {dialog.type === ADD_RENT && (
                 <AddRentRecords
                   property={property}
                   closeDialog={closeDialog}
@@ -402,7 +402,7 @@ export default function QuickActions({ property }) {
                   setShowSnackbar={setShowSnackbar}
                 />
               )}
-              {dialog.type === AddMaintenanceRecordTextString && (
+              {dialog.type === ADD_MAINTENANCE && (
                 <AddMaintenanceDetails
                   property={property}
                   closeDialog={closeDialog}

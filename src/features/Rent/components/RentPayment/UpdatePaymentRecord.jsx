@@ -19,7 +19,7 @@ import {
 import {
   EMAIL_SERVICE_NOTIFICATION_TYPE,
   PAYMENT_STATUS,
-  RentalPaymentEnumValues,
+  PAYMENT_TYPE_LABELS,
 } from "features/Rent/constants";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
@@ -265,7 +265,7 @@ const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
           <TextFieldWithLabel
             label="Payment Method *"
             id="paymentMethod"
-            value={RentalPaymentEnumValues[watch("paymentMethod")] || ""}
+            value={PAYMENT_TYPE_LABELS[watch("paymentMethod")] || ""}
             placeholder="Payment Method"
             errorMsg={errors.paymentMethod?.message}
             inputProps={{

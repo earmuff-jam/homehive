@@ -24,7 +24,7 @@ import UpdateRentRecord from "features/Rent/components/RentPayment/UpdatePayment
 import {
   CASH_APP_PAYMENT_VALUE,
   PAYMENT_STATUS,
-  RentalPaymentEnumValues,
+  PAYMENT_TYPE_LABELS,
 } from "features/Rent/constants";
 import {
   MaterialReactTable,
@@ -139,7 +139,7 @@ const PaymentsTable = ({
         Cell: ({ cell }) =>
           (
             <Typography textTransform="capitalize" variant="subtitle2">
-              {RentalPaymentEnumValues[cell.getValue()] || cell.getValue()}
+              {PAYMENT_TYPE_LABELS[cell.getValue()] || cell.getValue()}
             </Typography>
           ) || "-",
       },

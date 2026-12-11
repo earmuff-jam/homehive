@@ -1,6 +1,6 @@
 // useCalculateTotalCollectedRents.test.js
 import { useCalculateTotalCollectedRents } from "./useCalculateTotalCollectedRents";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 describe("useCalculateTotalCollectedRents", () => {
   it("calculates total collected rents by property", () => {

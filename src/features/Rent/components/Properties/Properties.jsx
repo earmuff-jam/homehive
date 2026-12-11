@@ -49,10 +49,7 @@ import { useLazyGetRentsByPropertyIdWithFiltersQuery } from "features/Api/rentAp
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import AddProperty from "features/Rent/components/AddProperty/AddProperty";
 import ViewPropertyAccordionDetails from "features/Rent/components/Properties/ViewPropertyAccordionDetails";
-import {
-  AddPropertyTextString,
-  PROPERTIES_BADGES,
-} from "features/Rent/constants";
+import { ADD_PROPERTY, PROPERTIES_BADGES } from "features/Rent/constants";
 import { useVerifySubscriptionForProperties } from "features/Rent/hooks/useVerifySubscriptionForProperties";
 import { getSanitizedApiFields } from "features/Rent/utils/getSanitizedApiFields";
 import { useAppTitle } from "hooks/useAppTitle";
@@ -202,7 +199,7 @@ const Properties = () => {
   const toggleAddPropertyPopup = () => {
     setDialog({
       title: "Add Property",
-      type: AddPropertyTextString,
+      type: ADD_PROPERTY,
       display: true,
     });
   };
@@ -414,7 +411,7 @@ const Properties = () => {
       >
         <DialogTitle>{dialog.title}</DialogTitle>
         <DialogContent>
-          {dialog.type === AddPropertyTextString && (
+          {dialog.type === ADD_PROPERTY && (
             <AddProperty
               register={register}
               control={control}

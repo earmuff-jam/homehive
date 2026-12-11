@@ -38,7 +38,7 @@ import { useAssociateTenantMutation } from "features/Api/tenantsApi";
 import TenantEmailAutocomplete from "features/Rent/components/AssociateTenantPopup/TenantEmailAutocomplete";
 import {
   ASSOCIATED_TENANT_BADGES,
-  DefaultLeaseTermOptions,
+  ASSOCIATE_TENANT_LEASE_OPTIONS,
   EMAIL_SERVICE_NOTIFICATION_TYPE,
 } from "features/Rent/constants";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
@@ -93,7 +93,7 @@ export default function AssociateTenantPopup({
     defaultValues: {
       email: "",
       startDate: dayjs().toISOString(),
-      term: DefaultLeaseTermOptions.find(
+      term: ASSOCIATE_TENANT_LEASE_OPTIONS.find(
         (leaseOption) => leaseOption.amount === 12,
       ).value,
       taxRate: 1,
@@ -267,7 +267,7 @@ export default function AssociateTenantPopup({
                 <MenuItem value="" disabled>
                   <em>Select Lease Term</em>
                 </MenuItem>
-                {DefaultLeaseTermOptions.map((option) => (
+                {ASSOCIATE_TENANT_LEASE_OPTIONS.map((option) => (
                   <MenuItem key={option.id} value={option?.value}>
                     {option?.label}
                   </MenuItem>

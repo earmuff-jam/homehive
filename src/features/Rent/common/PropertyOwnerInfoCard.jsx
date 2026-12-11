@@ -49,7 +49,7 @@ import PayRentButtonGroup from "features/Rent/common/PayRentButtonGroup";
 import AddMaintenanceDetails from "features/Rent/components/Maintenance/AddMaintenanceDetails";
 import { getStripeFailureReasons } from "features/Rent/components/Settings/common";
 import {
-  AddMaintenanceRecordTextString,
+  ADD_MAINTENANCE,
   CASH_APP_BASE_URL,
   CASH_APP_PAYMENT_VALUE,
   PAYMENT_STATUS,
@@ -500,7 +500,7 @@ export default function PropertyOwnerInfoCard({
                   onClick={() =>
                     setDialog({
                       title: "Create maintenance issue",
-                      type: AddMaintenanceRecordTextString,
+                      type: ADD_MAINTENANCE,
                       display: true,
                     })
                   }
@@ -519,7 +519,7 @@ export default function PropertyOwnerInfoCard({
         aria-describedby="alert-dialog-slide-description"
       >
         <DialogTitle>
-          {dialog.type === AddMaintenanceRecordTextString && (
+          {dialog.type === ADD_MAINTENANCE && (
             <Stack spacing={1}>
               <Stack
                 direction="row"
@@ -552,7 +552,7 @@ export default function PropertyOwnerInfoCard({
           )}
         </DialogTitle>
         <DialogContent>
-          {dialog.type === AddMaintenanceRecordTextString && (
+          {dialog.type === ADD_MAINTENANCE && (
             <AddMaintenanceDetails
               property={property}
               // ignore this function for tenants

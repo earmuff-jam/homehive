@@ -23,14 +23,6 @@ vi.mock("features/Api/firebaseUserApi", () => ({
   useGetUserDataByIdQuery: (...args) => mockGetUserDataByIdQuery(...args),
 }));
 
-vi.mock("features/Rent/constants", () => ({
-  STRIPE_PAYMENT_VALUE: "STRIPE",
-  DefaultRentPaymentOptions: [
-    { id: "stripe", label: "Pay with Card", value: "STRIPE" },
-    { id: "cash-app", label: "Pay with Cash App", value: "CASH_APP" },
-  ],
-}));
-
 vi.mock("common/AButton", () => ({
   default: ({ label, disabled, loading, onClick }) => (
     <button

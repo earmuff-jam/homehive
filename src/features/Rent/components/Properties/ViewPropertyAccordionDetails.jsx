@@ -42,7 +42,7 @@ import OnetimeChargeForm from "features/Rent/components/OnetimeCharge/OnetimeCha
 import QuickConnectMenu from "features/Rent/components/QuickConnect/QuickConnectMenu";
 import { handleQuickConnectAction } from "features/Rent/components/Settings/TemplateProcessor";
 import { DefaultRentalAppEmailTemplates } from "features/Rent/components/Templates/constants";
-import { PAYMENT_STATUS } from "features/Rent/constants";
+import { PAYMENT_STATUS, STRIPE_PAYMENT_VALUE } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import { getLabelColorCurrentMonth } from "features/Rent/utils/getLabelColorCurrentMonth";
 import { SettingsRouteUri } from "src/constants";
@@ -136,7 +136,7 @@ const ViewPropertyAccordionDetails = ({
       propertyOwnerId: property?.createdBy,
       stripeOwnerAccountId: propertyOwnerData?.stripeAccountId,
       rentAmount: formData?.amount,
-      paymentMethod: formData?.paymentMethod || "card",
+      paymentMethod: formData?.paymentMethod || STRIPE_PAYMENT_VALUE,
       rentMonth: dayjs().format("MMMM"),
       status: PAYMENT_STATUS.Manual,
       tenantEmail: primaryTenant?.email,
