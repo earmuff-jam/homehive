@@ -13,7 +13,7 @@ import {
 import relativeTime from "dayjs/plugin/relativeTime";
 import StatsAccordionDetailsBlock from "features/Rent/components/MyReports/StatsAccordionDetailsBlock";
 import { useCalculatePropertyStatistics } from "features/Rent/hooks/useCalculatePropertyStatistics";
-import { getOccupancyRate } from "features/Rent/utils";
+import { getOccupancyRate } from "features/Rent/utils/getOccupancyRate";
 
 dayjs.extend(relativeTime);
 

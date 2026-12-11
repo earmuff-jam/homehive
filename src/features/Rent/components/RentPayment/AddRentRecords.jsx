@@ -22,14 +22,14 @@ import {
   useGetRentsByPropertyIdQuery,
 } from "features/Api/rentApi";
 import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
-import { RENT_INCOME_BADGES } from "features/Rent/constants";
 import {
-  AddRentPaymentNotificationEnumValue,
-  ManualRentStatusEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
+  RENT_INCOME_BADGES,
+} from "features/Rent/constants";
+import { ManualRentStatusEnumValue } from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -122,14 +122,17 @@ export default function AddRentRecords({
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(AddRentPaymentNotificationEnumValue, property.name),
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.AddNotice,
+          property.name,
+        ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: createRentRecordOrginalArgs?.tenantEmail,
-        subject: `${AddRentPaymentNotificationEnumValue} - ${property.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.AddNotice} - ${property.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,

@@ -42,12 +42,10 @@ import OnetimeChargeForm from "features/Rent/components/OnetimeCharge/OnetimeCha
 import QuickConnectMenu from "features/Rent/components/QuickConnect/QuickConnectMenu";
 import { handleQuickConnectAction } from "features/Rent/components/Settings/TemplateProcessor";
 import { DefaultRentalAppEmailTemplates } from "features/Rent/components/Templates/constants";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
-import {
-  ManualRentStatusEnumValue,
-  RentIntentStatusEnumValue,
-  getColorAndLabelForCurrentMonth,
-} from "features/Rent/utils";
+import { ManualRentStatusEnumValue } from "features/Rent/utils";
+import { getLabelColorCurrentMonth } from "features/Rent/utils/getLabelColorCurrentMonth";
 import { SettingsRouteUri } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -103,7 +101,7 @@ const ViewPropertyAccordionDetails = ({
   // PaymentIntent is not considered as currentMonthRent
   const currentMonthRent = rentDetails?.find(
     (rentDetail) =>
-      rentDetail?.status !== RentIntentStatusEnumValue &&
+      rentDetail?.status !== PAYMENT_STATUS.Intent &&
       rentDetail.rentMonth === currentMonth,
   );
 
@@ -127,7 +125,7 @@ const ViewPropertyAccordionDetails = ({
     color: statusColor,
     label: statusLabel,
     icon: statusIcon,
-  } = getColorAndLabelForCurrentMonth(
+  } = getLabelColorCurrentMonth(
     primaryTenant?.startDate,
     currentMonthRent,
     Number(primaryTenant?.gracePeriod),

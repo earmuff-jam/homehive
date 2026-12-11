@@ -16,14 +16,14 @@ import {
   useGetRentRecordQuery,
   useUpdateRentRecordMutation,
 } from "features/Api/rentApi";
-import { RentalPaymentEnumValues } from "features/Rent/constants";
 import {
-  ManualRentStatusEnumValue,
-  UpdateRentPaymentNotificationEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
+  RentalPaymentEnumValues,
+} from "features/Rent/constants";
+import { ManualRentStatusEnumValue } from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DEFAULT_RENT_RECORD_FORM_VALUES ...
@@ -138,17 +138,17 @@ const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
 
   useEffect(() => {
     if (isUpdateRentRecordSuccess) {
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(
-          UpdateRentPaymentNotificationEnumValue,
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.UpdateNotice,
           propertyName,
         ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: updateRentRecordOriginalArgs?.tenantEmail,
-        subject: `${UpdateRentPaymentNotificationEnumValue} - ${propertyName}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.UpdateNotice} - ${propertyName}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,

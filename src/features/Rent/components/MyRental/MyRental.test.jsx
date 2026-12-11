@@ -106,15 +106,26 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
   }),
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  __esModule: true,
-  AddMaintenanceRecordEnumValue: "Create Maintenance",
-  appendDisclaimer: (msg) => msg,
-  getOccupancyRate: vi.fn(),
-  formatCurrency: vi.fn(),
-  emailMessageBuilder: () => "email-body",
-  formatAndSendNotification: vi.fn(),
-}));
+vi.mock(
+  "features/Rent/utils/getSendEmailNotification",
+  async (importOriginal) => {
+    const actual = await importOriginal();
+
+    return {
+      ...actual,
+      getSendEmailNotification: vi.fn(),
+    };
+  },
+);
+
+vi.mock("features/Rent/utils/getAppendDisclaimer", async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return {
+    ...actual,
+    getAppendDisclaimer: (m) => m,
+  };
+});
 
 const resetMocks = () => {
   useGetActiveTenantsByEmailAddressQuery.mockReset();

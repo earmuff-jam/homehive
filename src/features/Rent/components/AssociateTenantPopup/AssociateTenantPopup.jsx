@@ -39,14 +39,11 @@ import TenantEmailAutocomplete from "features/Rent/components/AssociateTenantPop
 import {
   ASSOCIATED_TENANT_BADGES,
   DefaultLeaseTermOptions,
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
 } from "features/Rent/constants";
-import {
-  AddNotificationEnumType,
-  AddTenantNotificationEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
@@ -171,17 +168,17 @@ export default function AssociateTenantPopup({
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(
-          AddNotificationEnumType,
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.User.AddNotice,
           associateTenantOriginalArgs?.property?.name,
         ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: associateTenantOriginalArgs?.draftData.email,
-        subject: `${AddTenantNotificationEnumValue} - ${associateTenantOriginalArgs?.property?.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.User.AddNotice} - ${associateTenantOriginalArgs?.property?.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,

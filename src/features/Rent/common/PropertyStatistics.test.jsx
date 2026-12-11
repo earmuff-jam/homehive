@@ -4,11 +4,6 @@ import PropertyStatistics from "./PropertyStatistics";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("features/Rent/utils", () => ({
-  formatCurrency: vi.fn((v) => `$${v}`),
-  getOccupancyRate: vi.fn(() => 75),
-}));
-
 vi.mock("features/Rent/hooks/useGetSelectedPropertyDetails", () => ({
   __esModule: true,
   useSelectedPropertyDetails: vi.fn(() => ({

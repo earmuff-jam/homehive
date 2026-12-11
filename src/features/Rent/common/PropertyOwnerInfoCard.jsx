@@ -52,18 +52,15 @@ import {
   AddMaintenanceRecordTextString,
   CASH_APP_BASE_URL,
   CASH_APP_PAYMENT_VALUE,
+  PAYMENT_STATUS,
+  PAYMENT_TYPE,
   STRIPE_PAYMENT_VALUE,
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
 import { useGenerateStripeCheckoutSession } from "features/Rent/hooks/useGenerateStripeCheckoutSession";
 import {
-  CashAppRentPaymentEnumValue,
-  CompleteRentStatusEnumValue,
   ManualRentStatusEnumValue,
   PaidRentStatusEnumValue,
-  RentIntentStatusEnumValue,
-  StripeRentPaymentEnumValue,
-  formatCurrency,
 } from "features/Rent/utils";
 import { getNumberOfDaysPastDue } from "features/Rent/utils/getNumberOfDaysPastDue";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -138,11 +135,12 @@ export default function PropertyOwnerInfoCard({
 
   // check if rent payment is made and is successful
   const isRentPaymentSuccessForCurrentMonth = Boolean(
-    currentMonthRentData?.some(
-      (item) =>
-        item.status === CompleteRentStatusEnumValue ||
-        item.status === PaidRentStatusEnumValue ||
-        item.status === ManualRentStatusEnumValue,
+    currentMonthRentData?.some((item) =>
+      [
+        PAYMENT_STATUS.Complete,
+        PAYMENT_STATUS.Manual,
+        PAYMENT_STATUS.Paid,
+      ].includes(item.status),
     ),
   );
 
@@ -175,8 +173,8 @@ export default function PropertyOwnerInfoCard({
 
     await createRentRecord({
       ...draftData,
-      paymentMethod: CashAppRentPaymentEnumValue,
-      status: RentIntentStatusEnumValue,
+      paymentMethod: PAYMENT_TYPE.CashApp.method,
+      status: PAYMENT_STATUS.Intent,
       createdBy: draftData?.tenantId, // tenant is the only one who can pay
       createdOn: dayjs().toISOString(),
       updatedBy: draftData?.tenantId,
@@ -186,7 +184,7 @@ export default function PropertyOwnerInfoCard({
     await updateUser({
       uid: user?.uid,
       newData: {
-        preferredMethodOfRentPayment: CashAppRentPaymentEnumValue,
+        preferredMethodOfRentPayment: PAYMENT_TYPE.CashApp.method,
       },
     }).unwrap();
 
@@ -243,8 +241,8 @@ export default function PropertyOwnerInfoCard({
 
     await createRentRecord({
       ...draftData,
-      paymentMethod: StripeRentPaymentEnumValue,
-      status: RentIntentStatusEnumValue,
+      paymentMethod: PAYMENT_TYPE.Stripe.method,
+      status: PAYMENT_STATUS.Intent,
       createdBy: tenantId, // tenant is the only one who can pay
       createdOn: dayjs().toISOString(),
       updatedBy: tenantId,
@@ -254,7 +252,7 @@ export default function PropertyOwnerInfoCard({
     await updateUser({
       uid: user?.uid,
       newData: {
-        preferredMethodOfRentPayment: StripeRentPaymentEnumValue,
+        preferredMethodOfRentPayment: PAYMENT_TYPE.Stripe.method,
       },
     }).unwrap();
 
@@ -455,20 +453,19 @@ export default function PropertyOwnerInfoCard({
                         propertyOwnerId: property?.createdBy, // the owner of the property
                         tenantId: user?.uid, // the current payee which is also a tenant
                         tenantEmail: user?.email, // the current renter
-                        rentAmount: formatCurrency(Number(property?.rent)),
-                        additionalCharges: formatCurrency(
-                          Number(property?.additionalRent),
+                        rentAmount: Number(property?.rent).toFixed(2),
+                        additionalCharges: Number(
+                          property?.additionalRent,
+                        ).toFixed(2),
+                        initialLateFee: Number(tenant?.initialLateFee).toFixed(
+                          2,
                         ),
-                        initialLateFee: formatCurrency(
-                          Number(tenant?.initialLateFee),
-                        ),
-                        dailyLateFee: formatCurrency(
+                        dailyLateFee:
                           Number(tenant?.dailyLateFee) *
-                            getNumberOfDaysPastDue(
-                              tenant?.startDate,
-                              tenant?.gracePeriod,
-                            ).count,
-                        ),
+                          getNumberOfDaysPastDue(
+                            tenant?.startDate,
+                            tenant?.gracePeriod,
+                          ).count.toFixed(2),
                       },
                     });
                   }}
@@ -483,20 +480,19 @@ export default function PropertyOwnerInfoCard({
                         propertyOwnerId: property?.createdBy, // the owner of the property
                         tenantId: user?.uid, // the current payee which is also a tenant
                         tenantEmail: user?.email, // the current renter
-                        rentAmount: formatCurrency(Number(property?.rent)),
-                        additionalCharges: formatCurrency(
-                          Number(property?.additionalRent),
+                        rentAmount: Number(property?.rent).toFixed(2),
+                        additionalCharges: Number(
+                          property?.additionalRent,
+                        ).toFixed(2),
+                        initialLateFee: Number(tenant?.initialLateFee).toFixed(
+                          2,
                         ),
-                        initialLateFee: formatCurrency(
-                          Number(tenant?.initialLateFee),
-                        ),
-                        dailyLateFee: formatCurrency(
+                        dailyLateFee:
                           Number(tenant?.dailyLateFee) *
-                            getNumberOfDaysPastDue(
-                              tenant?.startDate,
-                              tenant?.gracePeriod,
-                            ).count,
-                        ),
+                          getNumberOfDaysPastDue(
+                            tenant?.startDate,
+                            tenant?.gracePeriod,
+                          ).count.toFixed(2),
                       },
                     })
                   }

@@ -1,13 +1,11 @@
+import dayjs from "dayjs";
+
 import {
   AssignmentLateRounded,
   BubbleChartOutlined,
   PaidRounded,
 } from "@mui/icons-material";
-import {
-  CompleteRentStatusEnumValue,
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-} from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { getNumberOfDaysPastDue } from "features/Rent/utils/getNumberOfDaysPastDue";
 
 // getLabelColorCurrentMonth ...
@@ -31,10 +29,10 @@ export const getLabelColorCurrentMonth = (startDate, rent, gracePeriod = 3) => {
   );
 
   const isRentForCurrentMonthPaid = [
-    PaidRentStatusEnumValue,
-    CompleteRentStatusEnumValue,
-    ManualRentStatusEnumValue,
-  ].includes(rent?.status.toLowerCase());
+    PAYMENT_STATUS.Paid,
+    PAYMENT_STATUS.Complete,
+    PAYMENT_STATUS.Manual,
+  ].includes(rent?.status?.toLowerCase());
 
   if (isRentForCurrentMonthPaid) {
     return { color: "success", label: "Paid", icon: <PaidRounded /> };

@@ -31,14 +31,12 @@ import DisplayImages from "features/Rent/components/Image/DisplayImages";
 import {
   DefaultMaintenanceCategoryTypes,
   DefaultMaintenanceIssueResolutionTypes,
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
   MaintenanceRecordEnumValues,
 } from "features/Rent/constants";
-import {
-  UpdateMaintenanceRecordEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
 import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -127,14 +125,17 @@ const UpdateMaintenanceDetails = ({
       closeDialog();
       setShowSnackbar(true);
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(UpdateMaintenanceRecordEnumValue, property?.name),
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.UpdateNotice,
+          property?.name,
+        ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: primaryTenantEmail,
-        subject: `${UpdateMaintenanceRecordEnumValue} - ${property?.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.UpdateNotice} - ${property?.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,

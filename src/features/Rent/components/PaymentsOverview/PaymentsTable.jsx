@@ -23,9 +23,9 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import UpdateRentRecord from "features/Rent/components/RentPayment/UpdatePaymentRecord";
 import {
   CASH_APP_PAYMENT_VALUE,
+  PAYMENT_STATUS,
   RentalPaymentEnumValues,
 } from "features/Rent/constants";
-import { RentIntentStatusEnumValue, formatCurrency } from "features/Rent/utils";
 import {
   MaterialReactTable,
   useMaterialReactTable,
@@ -91,7 +91,7 @@ const PaymentsTable = ({
         id: "amountPaid",
         Cell: ({ cell }) => (
           <Typography variant="subtitle2">
-            {formatCurrency(cell.getValue())}
+            {cell.getValue().toFixed(2)}
           </Typography>
         ),
       },
@@ -104,7 +104,7 @@ const PaymentsTable = ({
 
           const cashAppPaymentAttempt =
             rentRecord?.paymentMethod === CASH_APP_PAYMENT_VALUE &&
-            rentRecord?.status === RentIntentStatusEnumValue &&
+            rentRecord?.status === PAYMENT_STATUS.Intent &&
             !rentRecord?.customEventType;
 
           return cell?.getValue() ? (

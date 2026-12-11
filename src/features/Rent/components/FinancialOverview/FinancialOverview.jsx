@@ -3,7 +3,6 @@ import React from "react";
 import { Card, CardContent, Skeleton, Stack, Typography } from "@mui/material";
 import RowHeader from "common/RowHeader";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
-import { formatCurrency } from "features/Rent/utils";
 
 export default function FinancialOverview({
   isTenantsLoading,
@@ -32,7 +31,7 @@ export default function FinancialOverview({
                   color="success"
                   sx={{ fontSize: "2rem" }}
                 >
-                  ${formatCurrency(totalRent)}
+                  ${totalRent.toFixed(2)}
                   <Typography component="span" variant="caption">
                     {` USD / m`}
                   </Typography>
@@ -47,7 +46,7 @@ export default function FinancialOverview({
                   color="success"
                   sx={{ fontSize: "2rem" }}
                 >
-                  ${formatCurrency(totalRent * 12)}
+                  ${(totalRent * 12).toFixed(2)}
                   <Typography component="span" variant="caption">
                     {` USD / yr`}
                   </Typography>

@@ -32,14 +32,12 @@ import MultipleImagePicker from "features/Rent/components/Image/MultipleImagePic
 import {
   COMPLETED_MAINTENANCE_BADGES,
   DefaultMaintenanceCategoryTypes,
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
   MaintenanceRecordEnumValues,
 } from "features/Rent/constants";
-import {
-  AddMaintenanceRecordEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
 import { FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getCelebrations } from "src/utils/getCelebrations";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
@@ -154,14 +152,17 @@ const AddMaintenanceDetails = ({
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(AddMaintenanceRecordEnumValue, property.name),
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.AddNotice,
+          property.name,
+        ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: emailAddress,
-        subject: `${AddMaintenanceRecordEnumValue} - ${property.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.AddNotice} - ${property.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,

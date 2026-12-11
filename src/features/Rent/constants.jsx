@@ -36,6 +36,46 @@ export const CASH_APP_PAYMENT_VALUE = "cash_app";
 
 export const CASH_APP_BASE_URL = "https://cash.app/";
 
+export const PAYMENT_TYPE = {
+  Stripe: {
+    method: "stripe",
+  },
+  CashApp: {
+    method: "cash_app",
+  },
+};
+
+export const PAYMENT_STATUS = {
+  Paid: "paid",
+  Intent: "intent",
+  Manual: "manual",
+  Complete: "complete",
+};
+
+export const QUICK_ACTIONS_MENU_OPTIONS = {
+  CreateInvoice: "Create Invoice",
+  PaymentReminder: "Payment Reminder",
+  OnetimePayment: "Onetime Payment",
+  SendDefaultInvoice: "Send Default Invoice",
+  RenewLease: "Renew Lease",
+};
+
+export const EMAIL_SERVICE_NOTIFICATION_TYPE = {
+  User: {
+    AddNotice: "Add Notice",
+    UpdateNotice: "Update Notice",
+    RemoveNotice: "Remove Notice",
+  },
+  Payment: {
+    AddNotice: "Add Notice",
+    UpdateNotice: "Update Notice",
+  },
+  Maintenance: {
+    AddNotice: "Add Notice",
+    UpdateNotice: "Update Notice",
+  },
+};
+
 export const MODES_OF_TRANSPORT = {
   walking: 5,
   biking: 15,

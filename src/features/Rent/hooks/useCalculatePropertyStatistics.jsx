@@ -1,14 +1,7 @@
 import dayjs from "dayjs";
 
-import {
-  CompleteRentStatusEnumValue,
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-} from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 
-// calculateRentInfo ...
-// calculates the average of on time rental payments upto 12 months and
-// also calculates the average days the primary tenant is late on payment upto 12 months
 const calculateRentInfo = (
   totalMonthsRenting,
   rentsForSelectedProperty,
@@ -44,9 +37,9 @@ const calculateRentInfo = (
       );
 
       const isRentForSelectedMonthPaid = [
-        PaidRentStatusEnumValue,
-        CompleteRentStatusEnumValue,
-        ManualRentStatusEnumValue,
+        PAYMENT_STATUS.Paid,
+        PAYMENT_STATUS.Complete,
+        PAYMENT_STATUS.Manual,
       ].includes(selectedMonthRent?.status);
 
       if (isRentForSelectedMonthPaid) {
@@ -89,9 +82,6 @@ const calculateRentInfo = (
   return populateRentDetails;
 };
 
-// useCalculatePropertyStatistics ...
-// defines a function that returns selected information against a property
-// used in the statistics a/o of the selected property
 export const useCalculatePropertyStatistics = (
   properties = [],
   selectedPropertyId,

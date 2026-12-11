@@ -17,14 +17,7 @@ vi.mock("src/utils/getLoggedInUser", () => ({
   }),
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  CashAppRentPaymentEnumValue: "CASH_APP",
-  StripeRentPaymentEnumValue: "STRIPE",
-  CompleteRentStatusEnumValue: "COMPLETE",
-  PaidRentStatusEnumValue: "PAID",
-  ManualRentStatusEnumValue: "MANUAL",
-  RentIntentStatusEnumValue: "INTENT",
-  formatCurrency: (value) => value,
+vi.mock("features/Rent/utils/getNumberOfDaysPastDue", () => ({
   getNumberOfDaysPastDue: () => ({ count: 0 }),
 }));
 

@@ -1,11 +1,5 @@
-// useCalculateTotalCollectedRents ...
-import {
-  CompleteRentStatusEnumValue,
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-} from "features/Rent/utils";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 
-// defines a function that calculates the projected yearly rent
 export const useCalculateTotalCollectedRents = (
   properties = [],
   rents = [],
@@ -16,9 +10,9 @@ export const useCalculateTotalCollectedRents = (
 
   const validRents = rents.filter((r) =>
     [
-      ManualRentStatusEnumValue,
-      CompleteRentStatusEnumValue,
-      PaidRentStatusEnumValue,
+      PAYMENT_STATUS.Complete,
+      PAYMENT_STATUS.Manual,
+      PAYMENT_STATUS.Paid,
     ].includes(r.status),
   );
 

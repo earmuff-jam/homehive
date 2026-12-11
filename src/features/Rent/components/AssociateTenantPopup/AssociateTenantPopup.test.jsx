@@ -73,14 +73,24 @@ vi.mock("features/Api/firebaseUserApi", async (importOriginal) => {
   };
 });
 
-vi.mock("features/Rent/utils", async (importOriginal) => {
+vi.mock(
+  "features/Rent/utils/getSendEmailNotification",
+  async (importOriginal) => {
+    const actual = await importOriginal();
+
+    return {
+      ...actual,
+      getSendEmailNotification: vi.fn(),
+    };
+  },
+);
+
+vi.mock("features/Rent/utils/getAppendDisclaimer", async (importOriginal) => {
   const actual = await importOriginal();
 
   return {
     ...actual,
-    appendDisclaimer: (m) => m,
-    emailMessageBuilder: () => "email-body",
-    formatAndSendNotification: vi.fn(),
+    getAppendDisclaimer: (m) => m,
   };
 });
 

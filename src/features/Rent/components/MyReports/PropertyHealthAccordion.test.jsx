@@ -4,8 +4,8 @@ import PropertyHealthAccordion from "./PropertyHealthAccordion";
 import { render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-vi.mock("features/Rent/utils", async () => {
-  const actual = await vi.importActual("features/Rent/utils");
+vi.mock("features/Rent/utils/getOccupancyRate", async () => {
+  const actual = await vi.importActual("features/Rent/utils/getOccupancyRate");
 
   return {
     ...actual,

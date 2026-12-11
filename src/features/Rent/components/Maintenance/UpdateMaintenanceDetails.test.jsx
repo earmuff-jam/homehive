@@ -45,12 +45,26 @@ vi.mock("src/utils/getIsSelectedFeatureEnabled", () => ({
   getIsSelectedFeatureEnabled: vi.fn(() => true),
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  appendDisclaimer: vi.fn((v) => v),
-  emailMessageBuilder: vi.fn(() => "message"),
-  formatAndSendNotification: vi.fn(),
-  UpdateMaintenanceRecordEnumValue: "Maintenance Updated",
-}));
+vi.mock(
+  "features/Rent/utils/getSendEmailNotification",
+  async (importOriginal) => {
+    const actual = await importOriginal();
+
+    return {
+      ...actual,
+      getSendEmailNotification: vi.fn(),
+    };
+  },
+);
+
+vi.mock("features/Rent/utils/getAppendDisclaimer", async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return {
+    ...actual,
+    getAppendDisclaimer: (m) => m,
+  };
+});
 
 const sendEmail = vi.fn();
 const updateMutation = vi.fn();

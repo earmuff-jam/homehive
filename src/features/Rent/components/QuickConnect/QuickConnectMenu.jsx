@@ -15,13 +15,7 @@ import {
 } from "@mui/material";
 import { useCheckStripeAccountStatusQuery } from "features/Api/externalIntegrationsApi";
 import { getStripeFailureReasons } from "features/Rent/components/Settings/common";
-import {
-  CreateInvoiceEnumValue,
-  OneTimePaymentRequest,
-  PaymentReminderEnumValue,
-  RenewLeaseNoticeEnumValue,
-  SendDefaultInvoiceEnumValue,
-} from "features/Rent/utils";
+import { QUICK_ACTIONS_MENU_OPTIONS } from "features/Rent/constants";
 
 export default function QuickConnectMenu({
   anchorEl,
@@ -51,25 +45,25 @@ export default function QuickConnectMenu({
       id: "invoice",
       label: "Create custom Invoice",
       icon: <ReceiptLongRounded fontSize="small" />,
-      action: CreateInvoiceEnumValue,
+      action: QUICK_ACTIONS_MENU_OPTIONS.CreateInvoice,
     },
     {
       id: "default-invoice",
       label: "Send Default Rent Invoice",
       icon: <ReceiptLongRounded fontSize="small" />,
-      action: SendDefaultInvoiceEnumValue,
+      action: QUICK_ACTIONS_MENU_OPTIONS.SendDefaultInvoice,
     },
     {
       id: "payment-reminder",
       label: "Send Rent Payment Reminder",
       icon: <NotificationsRounded fontSize="small" />,
-      action: PaymentReminderEnumValue,
+      action: QUICK_ACTIONS_MENU_OPTIONS.PaymentReminder,
     },
     {
       id: "renew-lease-notice",
       label: "Send renew Lease Reminder",
       icon: <CampaignRounded fontSize="small" />,
-      action: RenewLeaseNoticeEnumValue,
+      action: QUICK_ACTIONS_MENU_OPTIONS.RenewLease,
     },
   ];
 

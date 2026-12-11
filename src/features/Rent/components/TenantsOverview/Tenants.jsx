@@ -31,14 +31,11 @@ import CustomSnackbar from "common/CustomSnackbar";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useLazyGetRentsByPropertyIdWithFiltersQuery } from "features/Api/rentApi";
 import { useRemoveTenantAssociationMutation } from "features/Api/tenantsApi";
+import { EMAIL_SERVICE_NOTIFICATION_TYPE } from "features/Rent/constants";
 import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
-import {
-  RemoveTenantNotificationEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-  formatCurrency,
-} from "features/Rent/utils";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function Tenants({
@@ -108,17 +105,17 @@ export default function Tenants({
 
   useEffect(() => {
     if (removeTenantResult.isSuccess) {
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(
-          RemoveTenantNotificationEnumValue,
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.User.RemoveNotice,
           removeTenantResult.originalArgs.removedPropertyName,
         ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: removeTenantResult.originalArgs.removedTenantEmail,
-        subject: `${RemoveTenantNotificationEnumValue} - ${removeTenantResult.originalArgs.removedPropertyName}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.User.RemoveNotice} - ${removeTenantResult.originalArgs.removedPropertyName}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,
@@ -249,10 +246,10 @@ export default function Tenants({
                         sx={{ fontSize: "2rem" }}
                         color="textSecondary"
                       >
-                        {formatCurrency(
+                        {(
                           Number(tenant?.rent || 0) +
-                            Number(property?.additionalRent || 0),
-                        )}
+                          Number(property?.additionalRent || 0)
+                        ).toFixed(2)}
                       </Typography>
 
                       <Typography variant="subtitle2" color="textSecondary">
