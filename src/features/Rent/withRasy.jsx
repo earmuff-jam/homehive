@@ -21,7 +21,6 @@ const withRaspy = (WrappedComponent) => {
     );
   };
 
-  // support for eslint
   WithRaspy.displayName = `withRaspy(${
     WrappedComponent.displayName || WrappedComponent.name || "Component"
   })`;

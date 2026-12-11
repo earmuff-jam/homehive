@@ -5,12 +5,6 @@ import dayjs from "dayjs";
 import { addDoc, collection } from "firebase/firestore";
 import { analyticsFirestore } from "src/config";
 
-/**
- * useButtonAnalytics ...
- *
- * tracks user interactivity with existing buttons and stores it in firestore
- *
- */
 export const useButtonAnalytics = () => {
   const { pathname } = useLocation();
   const ipAddress = localStorage.getItem("ip");

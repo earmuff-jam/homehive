@@ -14,9 +14,9 @@ import {
   Typography,
 } from "@mui/material";
 import EmptyComponent from "common/EmptyComponent";
-import { pluralize } from "common/utils";
 import RaspyAIPieChart from "features/Rent/components/MyReports/ PieChart";
 import RaspyAISeriesChart from "features/Rent/components/MyReports/SeriesChart";
+import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
 export default function ResponseDetails({ data = {} }) {
   const recommendedActions = data?.recommendedActions || [];
@@ -46,11 +46,11 @@ export default function ResponseDetails({ data = {} }) {
       >
         <PortfolioHealthBlock
           data={portfolioHealth?.totalProperties || 0}
-          label={`Total ${pluralize(portfolioHealth?.totalProperties, "property")}`}
+          label={`Total ${getPluralizedValue(portfolioHealth?.totalProperties, "property")}`}
         />
         <PortfolioHealthBlock
           data={portfolioHealth?.vacantProperties || 0}
-          label={`Vacant ${pluralize(portfolioHealth?.vacantProperties, "property")}`}
+          label={`Vacant ${getPluralizedValue(portfolioHealth?.vacantProperties, "property")}`}
         />
       </Stack>
       {/* Financial health block */}

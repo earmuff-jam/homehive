@@ -227,7 +227,6 @@ const PropertyMap = ({
           }}
         >
           <MapPopupDetails
-            propertyName={propertyName}
             propertyLocation={propertyLocation}
             selectedAmenity={selectedAmenity}
           />

@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { HomeRounded } from "@mui/icons-material";
 import { Box, Breadcrumbs, Stack, Typography } from "@mui/material";
-import { HomeRouteUri } from "common/utils";
+import { HomeRouteUri } from "src/constants";
 
 export default function BreadCrumbs({ currentRoute }) {
   const location = useLocation();

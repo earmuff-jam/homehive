@@ -14,11 +14,12 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import { DefaultTourStepsMapperObj } from "common/TourSteps";
-import { HomeRouteUri, fetchLoggedInUser } from "common/utils";
 import { useLogoutMutation } from "features/Api/firebaseUserApi";
 import MenuOptions from "features/Layout/components/NavBar/MenuOptions";
-import { retrieveTourKey } from "features/Layout/utils";
+import { getTourKey } from "features/Layout/utils/getTourKey";
+import { TourStepsMapper } from "features/Tour/TourStepsMapper";
+import { HomeRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function AppToolbar({
   currentUri,
@@ -32,7 +33,7 @@ export default function AppToolbar({
   const location = useLocation();
 
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const smallFormFactor = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -49,8 +50,8 @@ export default function AppToolbar({
   const isSplashPage = currentUri === HomeRouteUri;
 
   const handleHelp = () => {
-    const key = retrieveTourKey(currentUri, "property");
-    const draftDialogTitle = DefaultTourStepsMapperObj[key]?.element;
+    const key = getTourKey(currentUri, "property");
+    const draftDialogTitle = TourStepsMapper[key]?.element;
 
     setDialog({
       title: draftDialogTitle,

@@ -8,18 +8,18 @@ import {
   ReceiptRounded,
   WhatshotRounded,
 } from "@mui/icons-material";
+import { EsignAppRoutes } from "features/Esign/Routes";
+import { InvoiceAppRoutes } from "features/Invoice/Routes";
+import SplashPage from "features/Layout/SplashPage";
+import { RentalAppRoutes } from "features/Rent/Routes";
+import SubAppRouter from "src/SubRouter";
 import {
   HomeRouteUri,
   MainEsignAppRouteUri,
   MainInvoiceAppRouteUri,
   MainRentAppRouteUri,
   NotesRouteUri,
-} from "common/utils";
-import { EsignAppRoutes } from "features/Esign/Routes";
-import { InvoiceAppRoutes } from "features/Invoice/Routes";
-import SplashPage from "features/Layout/SplashPage";
-import { RentalAppRoutes } from "features/Rent/Routes";
-import SubAppRouter from "src/SubRouter";
+} from "src/constants";
 
 const ReleaseNotes = lazy(
   () => import("features/Layout/components/HelpAndSupport/ReleaseNotes"),

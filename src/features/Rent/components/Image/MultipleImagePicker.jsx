@@ -22,7 +22,6 @@ import {
 } from "@mui/material";
 import AButton from "common/AButton";
 import AIconButton from "common/AIconButton";
-import { pluralize } from "common/utils";
 import {
   FileUploadFailedStatusStr,
   FileUploadUploadedStatusStr,
@@ -30,6 +29,7 @@ import {
   FileUploadWaitingStatusStr,
   MaxSizeInMB,
 } from "features/Rent/constants";
+import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
 const MultipleImagePicker = ({
   value,
@@ -130,7 +130,7 @@ const MultipleImagePicker = ({
 
         <Typography flexGrow={1} variant="caption">
           {value?.length
-            ? `${value.length} ${pluralize(value?.length, "image")} selected`
+            ? `${value.length} ${getPluralizedValue(value?.length, "image")} selected`
             : `Upload up to ${limit} images`}
         </Typography>
 
@@ -299,7 +299,7 @@ const MultipleImagePicker = ({
               <AButton
                 startIcon={<CloudCircleRounded />}
                 onClick={handleUpload}
-                label={`Upload ${value.length} ${pluralize(value?.length, "image")}`}
+                label={`Upload ${value.length} ${getPluralizedValue(value?.length, "image")}`}
               />
             ) : null}
           </Stack>

@@ -33,7 +33,6 @@ import ConfirmationBox, {
 } from "common/ConfirmationBox";
 import CustomSnackbar from "common/CustomSnackbar";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { ViewInvoiceRouteUri } from "common/utils";
 import {
   useGetInvoiceListQuery,
   useUpsertPdfDetailsMutation,
@@ -46,7 +45,8 @@ import {
 } from "features/Invoice/constants";
 import { useAppTitle } from "hooks/useAppTitle";
 import { produce } from "immer";
-import { celebrations } from "src/utils/celebrations";
+import { ViewInvoiceRouteUri } from "src/constants";
+import { getCelebrations } from "src/utils/getCelebrations";
 
 // DefaultInvoiceFormFields ...
 // defines the default invoice form fields
@@ -138,7 +138,7 @@ export default function EditPdf({
     });
 
     if (!invoiceList?.invoiceDetails) {
-      celebrations?.commonConfetti();
+      getCelebrations?.commonConfetti();
     }
   };
 

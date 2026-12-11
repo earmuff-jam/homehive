@@ -19,7 +19,6 @@ import ConfirmationBox, {
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import {
   useCreateEsignDocumentMutation,
   useGetEsignDocumentsByUserIdQuery,
@@ -49,14 +48,15 @@ import getSigningFields from "features/Esign/utils/getSigningFields";
 import withDisclaimer from "features/Esign/withDisclaimer";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorker from "pdfjs-dist/build/pdf.worker.min?url";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 const PdfEditor = () => {
   const theme = useTheme();
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const pageHeights = useRef({});
   const pageOffsets = useRef({});
@@ -530,7 +530,7 @@ const PdfEditor = () => {
       setShowSnackbar(true);
       setShowConfirmationBox({ value: false, updateKey: "" });
       navigate(0);
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isExecutePreparedDocumentSuccess, navigate]);
 

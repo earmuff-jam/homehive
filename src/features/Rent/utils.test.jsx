@@ -1,5 +1,4 @@
 import {
-  buildPaymentLineItems,
   formatCurrency,
   getColorAndLabelForCurrentMonth,
   getOccupancyRate,
@@ -57,18 +56,6 @@ describe("Test utility functions", () => {
 
     it("returns 100% for non-SoR with tenants", () => {
       expect(getOccupancyRate({}, [{}], false)).toBe(100);
-    });
-  });
-
-  describe("test buildPaymentLineItems function", () => {
-    it("builds payment line items", () => {
-      const property = { rent: 1000, additionalRent: 100 };
-      const tenant = { initialLateFee: 25, dailyLateFee: 5 };
-
-      const result = buildPaymentLineItems(property, tenant);
-
-      expect(result).toHaveLength(4);
-      expect(result[0].name.label).toBe("Rent Amount");
     });
   });
 

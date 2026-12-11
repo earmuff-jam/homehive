@@ -10,7 +10,8 @@ import {
 } from "@mui/icons-material";
 import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import AIconButton from "common/AIconButton";
-import { SettingsRouteUri, fetchLoggedInUser } from "common/utils";
+import { SettingsRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function MenuOptions({
   handleHelp = () => {},
@@ -19,7 +20,7 @@ export default function MenuOptions({
   showHelpAndSupport = false,
 }) {
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const [anchorEl, setAnchorEl] = useState(null);
 
   const open = Boolean(anchorEl);

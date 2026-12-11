@@ -21,7 +21,6 @@ import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser, isSelectedFeatureEnabled } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useViewMaintenanceImagesQuery } from "features/Api/firebaseStorageApi";
 import {
@@ -40,9 +39,11 @@ import {
   emailMessageBuilder,
   formatAndSendNotification,
 } from "features/Rent/utils";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultValuesUpdateMaintenanceItem ...
-// default values for updating a maintenance item
 const DefaultValuesUpdateMaintenanceItem = {
   tenantFirstName: "",
   tenantLastName: "",
@@ -63,8 +64,10 @@ const UpdateMaintenanceDetails = ({
   isPropertyOwner,
   primaryTenantEmail,
 }) => {
-  const user = fetchLoggedInUser();
-  const isS3StorageEnabled = isSelectedFeatureEnabled("cloudService");
+  const user = getLoggedInUser();
+  const isS3StorageEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.CloudService,
+  );
 
   const {
     data: maintenanceRecord,

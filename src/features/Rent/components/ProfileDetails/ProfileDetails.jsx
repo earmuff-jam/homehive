@@ -26,20 +26,20 @@ import ConfirmationBox, {
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useCreateStripeManageSubscriptionLinkMutation } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
   useUpdateUserByUidMutation,
 } from "features/Api/firebaseUserApi";
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
-import ViewOwnedBadges from "features/Badges/ViewOwnedBadges";
+import ViewOwnedBadges from "features/Rent/components/Badges/ViewOwnedBadges";
 import { ProfileSubscriptionTooltip } from "features/Rent/components/ProfileDetails/ProfileSubscriptionTooltip";
-import { StripePaymentStatusCompleted } from "features/Subscription/constants";
-import { celebrations } from "src/utils/celebrations";
+import { PaidRentStatusEnumValue } from "features/Rent/utils";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function ProfileDetails() {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: userData, isLoading: isUserDataLoading } =
     useGetUserDataByIdQuery(user?.uid, {
@@ -102,7 +102,7 @@ export default function ProfileDetails() {
       },
     });
     setShowSnackbar(true);
-    celebrations.commonConfetti();
+    getCelebrations.commonConfetti();
   };
 
   const handleSave = () => {
@@ -174,7 +174,7 @@ export default function ProfileDetails() {
             {user?.role}
           </Typography>
           {latestSubscription?.subscriptionStatus ===
-            StripePaymentStatusCompleted && (
+            PaidRentStatusEnumValue && (
             <Tooltip
               title={
                 <ProfileSubscriptionTooltip
@@ -200,7 +200,7 @@ export default function ProfileDetails() {
             </Tooltip>
           )}
           {latestSubscription?.subscriptionStatus ===
-            StripePaymentStatusCompleted && (
+            PaidRentStatusEnumValue && (
             <CardActions sx={{ justifyContent: "flex-end" }}>
               <AButton
                 label="Manage"

@@ -6,7 +6,6 @@ import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useGetInvoiceListQuery } from "features/Api/invoiceApi";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// Mock react-router-dom
 vi.mock("react-router-dom", () => ({
   useNavigate: () => vi.fn(),
   useOutletContext: () => [false, vi.fn()],
@@ -21,24 +20,13 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
   useSendEmailMutation: vi.fn(),
 }));
 
-// Mock common utilities
-vi.mock("common/utils", () => ({
-  EditInvoiceRouteUri: "/edit",
-  isSelectedFeatureEnabled: vi.fn(() => false),
+vi.mock("src/utils/getIsSelectedFeatureEnabled", () => ({
+  getIsSelectedFeatureEnabled: vi.fn(() => false),
 }));
 
 // Mock withDialog
 vi.mock("features/Invoice/withDialog", () => ({
   default: (Component) => Component,
-}));
-
-vi.mock("common/RowHeader", () => ({
-  default: ({ title, caption }) => (
-    <div data-testid="row-header">
-      <div>{title}</div>
-      <div>{caption}</div>
-    </div>
-  ),
 }));
 
 describe("PdfViewer snapshots", () => {

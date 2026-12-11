@@ -10,7 +10,6 @@ import { maintenanceApi } from "features/Api/maintenanceApi";
 import { mapAmenitiesApi } from "features/Api/mapAmenitiesApi";
 import { mapServiceApi } from "features/Api/mapServiceApi";
 import { propertiesApi } from "features/Api/propertiesApi";
-import { raspyApi } from "features/Api/raspyApi";
 import { rentApi } from "features/Api/rentApi";
 import { subscriptionApi } from "features/Api/subscriptionApi";
 import { tenantsApi } from "features/Api/tenantsApi";
@@ -28,7 +27,6 @@ export const store = configureStore({
     [subscriptionApi.reducerPath]: subscriptionApi.reducer,
     [esignApi.reducerPath]: esignApi.reducer,
     [externalIntegrationsApi.reducerPath]: externalIntegrationsApi.reducer,
-    [raspyApi.reducerPath]: raspyApi.reducer,
     [externalIntegrationMultipart.reducerPath]:
       externalIntegrationMultipart.reducer,
     [mapAmenitiesApi.reducerPath]: mapAmenitiesApi.reducer,
@@ -47,7 +45,6 @@ export const store = configureStore({
       subscriptionApi.middleware,
       esignApi.middleware,
       externalIntegrationsApi.middleware,
-      raspyApi.middleware,
       externalIntegrationMultipart.middleware,
       mapAmenitiesApi.middleware,
       firebaseStorageApi.middleware,

@@ -15,13 +15,17 @@ const {
   mockUpdateUser: vi.fn(),
 }));
 
-vi.mock("common/utils", () => ({
+vi.mock("src/utils/getLoggedInUser", () => ({
   __esModule: true,
-  fetchLoggedInUser: vi.fn(() => ({
+  getLoggedInUser: vi.fn(() => ({
     uid: "user-1",
     email: "owner@test.com",
   })),
-  isSelectedFeatureEnabled: vi.fn(() => true),
+}));
+
+vi.mock("src/utils/getIsSelectedFeatureEnabled", () => ({
+  __esModule: true,
+  getIsSelectedFeatureEnabled: vi.fn(() => true),
 }));
 
 vi.mock("features/Api/externalIntegrationsApi", () => ({

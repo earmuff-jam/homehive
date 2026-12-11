@@ -12,7 +12,6 @@ import {
 import { authenticatorFirestore as db } from "src/config";
 
 // PropertiesApiTagTypes ...
-// used to define the tag types for maintenance api
 const PropertiesApiTagTypes = {
   getProperties: "properties/getProperties",
   getPropertyAmenities: "properties/getPropertyAmenities",
@@ -92,7 +91,7 @@ export const propertiesApi = createApi({
       providesTags: [PropertiesApiTagTypes.getProperties],
     }),
     // getPropertiesByUserId ...
-    // retrieves a list of properties without filters
+    // defines a function that retrieves a list of properties without filters
     getPropertiesByUserId: builder.query({
       async queryFn(userId) {
         try {
@@ -119,8 +118,7 @@ export const propertiesApi = createApi({
       providesTags: [PropertiesApiTagTypes.getProperties],
     }),
     // creates a new property in the system
-    // uses mapServiceApi to retrieve property location
-    // and persist in the db to display in map
+    // defines a function that uses mapServiceApi to retrieve property location and persist in the db to display in map
     createProperty: builder.mutation({
       async queryFn(property, { dispatch }) {
         try {
@@ -153,8 +151,7 @@ export const propertiesApi = createApi({
       invalidatesTags: [PropertiesApiTagTypes.getProperties],
     }),
     // updates a selected property by data
-    // uses mapServiceApi to retrieve property location
-    // and persist in the db to display in map
+    // defines a function that uses mapServiceApi to retrieve property location and persist in the db to display in map
     updatePropertyById: builder.mutation({
       async queryFn(data, { dispatch }) {
         try {
@@ -192,8 +189,7 @@ export const propertiesApi = createApi({
       invalidatesTags: [PropertiesApiTagTypes.getProperties],
     }),
     // deletePropertyById ...
-    // defines a function that marks a property as deleted
-    // also marks all associated tenants are inactive
+    // defines a function that marks a property as deleted also marks all associated tenants are inactive
     deletePropertyById: builder.mutation({
       async queryFn(property) {
         try {

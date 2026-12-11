@@ -36,6 +36,12 @@ export const CASH_APP_PAYMENT_VALUE = "cash_app";
 
 export const CASH_APP_BASE_URL = "https://cash.app/";
 
+export const MODES_OF_TRANSPORT = {
+  walking: 5,
+  biking: 15,
+  cityDriving: 40,
+};
+
 // RentalPaymentEnumValues ...
 // rental payment enum values for created records
 export const RentalPaymentEnumValues = {

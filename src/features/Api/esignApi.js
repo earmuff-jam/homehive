@@ -69,7 +69,6 @@ export const esignApi = createApi({
       },
       providesTags: [EsignApiTagTypes.EsignTokenPayments],
     }),
-
     // getEsignDocumentsByUserId ...
     // get esign documents in list created by the user
     getEsignDocumentsByUserId: builder.query({
@@ -96,7 +95,6 @@ export const esignApi = createApi({
       },
       providesTags: [EsignApiTagTypes.EsignPrefilledDocument],
     }),
-
     // createEsignDocument ...
     // defines a function that uploads pdf documents to storage and saves the metadata
     createEsignDocument: builder.mutation({
@@ -171,7 +169,6 @@ export const esignApi = createApi({
       },
       providesTags: [EsignApiTagTypes.EsignPrefilledDocument],
     }),
-
     // removeEsignDocument ...
     // defines a function that removes a selected pdf document from storage and its metadata
     removeEsignDocument: builder.mutation({

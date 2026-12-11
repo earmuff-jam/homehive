@@ -13,7 +13,7 @@ vi.mock("react-router-dom", () => ({
   MemoryRouter: ({ children }) => <>{children}</>,
 }));
 
-vi.mock("common/utils", () => ({
+vi.mock("src/constants", () => ({
   HomeRouteUri: "/home",
 }));
 
