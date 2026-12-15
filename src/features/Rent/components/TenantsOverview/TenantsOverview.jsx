@@ -20,7 +20,7 @@ import Tenants from "features/Rent/components/TenantsOverview/Tenants";
 
 export default function TenantsOverview({
   property,
-  tenants = [],
+  activeTenants = [],
   isTenantsLoading,
   refetchGetProperty,
   toggleAssociateTenantsPopup,
@@ -29,7 +29,7 @@ export default function TenantsOverview({
   const theme = useTheme();
   const ltMedFormFactor = useMediaQuery(theme.breakpoints.down("md"));
   return (
-    <Card sx={{ marginBottom: 3 }} data-tour={dataTour}>
+    <Card data-tour={dataTour} elevation={0}>
       <CardContent>
         <Stack
           direction="row"
@@ -46,7 +46,7 @@ export default function TenantsOverview({
           />
           <Stack direction="row" spacing={1} alignItems="center">
             <Tooltip title="Associate tenants">
-              <Badge badgeContent={tenants.length} color="error">
+              <Badge badgeContent={activeTenants.length} color="error">
                 <Box>
                   {ltMedFormFactor ? (
                     <AIconButton
@@ -71,11 +71,11 @@ export default function TenantsOverview({
         </Stack>
         {isTenantsLoading ? (
           <Skeleton height="5rem" />
-        ) : tenants.length === 0 ? (
+        ) : activeTenants.length === 0 ? (
           <EmptyComponent caption="Associate tenants to begin." />
         ) : (
           <Tenants
-            tenants={tenants || []}
+            activeTenants={activeTenants || []}
             property={property}
             refetchGetProperty={refetchGetProperty}
           />

@@ -110,7 +110,7 @@ const Property = () => {
           />
           <TenantsOverview
             property={property}
-            tenants={tenants.filter((tenant) => tenant.isActive)}
+            activeTenants={tenants.filter((tenant) => tenant.isActive)}
             isTenantsLoading={isTenantsLoading}
             dataTour="property-7"
             refetchGetProperty={refetchGetProperty}

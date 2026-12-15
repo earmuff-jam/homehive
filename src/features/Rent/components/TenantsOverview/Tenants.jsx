@@ -39,7 +39,7 @@ import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotifi
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function Tenants({
-  tenants = [],
+  activeTenants = [],
   property,
   refetchGetProperty,
 }) {
@@ -67,7 +67,7 @@ export default function Tenants({
   const currentMonth = dayjs().format("MMMM");
   const { nextPaymentDueDate } = useSelectedPropertyDetails(
     property,
-    tenants,
+    activeTenants,
     rentsByPropertyId?.find((rent) => rent?.rentMonth === currentMonth),
   );
 
@@ -129,15 +129,15 @@ export default function Tenants({
 
   return (
     <Stack spacing={1} maxHeight="22rem" overflow="auto">
-      {sortedByPrimaryStatus(tenants)?.map((tenant) => (
+      {sortedByPrimaryStatus(activeTenants)?.map((tenant) => (
         <Stack key={tenant?.id}>
           <Card sx={{ width: "100%" }}>
-            <CardContent sx={{ padding: 1 }}>
+            <CardContent>
               <Box
                 sx={{
                   display: "flex",
                   alignItems: "flex-start",
-                  marginBottom: 2.5,
+                  marginBottom: 1
                 }}
               >
                 {gtSmallFormFactor ? (
