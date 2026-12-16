@@ -13,7 +13,7 @@ export default function FinancialOverview({
   const { totalRent } = useGetSelectedPropertyDetails(property, tenants);
 
   return (
-    <Card sx={{ mb: 3 }} data-tour={dataTour}>
+    <Card sx={{ marginBottom: 1 }} data-tour={dataTour}>
       <CardContent>
         <RowHeader
           title="Financial Overview"

@@ -13,7 +13,7 @@ export default function PropertyStatistics({
 }) {
   const { totalRent } = useGetSelectedPropertyDetails(property, tenants);
   return (
-    <Grid container spacing={3} sx={{ mt: 2 }} data-tour={dataTour}>
+    <Grid container spacing={1} marginTop={2} data-tour={dataTour}>
       <Grid size={{ xs: 12, md: 3, sm: 6 }}>
         {isPropertyLoading ? (
           <Skeleton height="5rem" />

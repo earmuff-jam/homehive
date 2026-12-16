@@ -29,7 +29,7 @@ export default function TenantsOverview({
   const theme = useTheme();
   const ltMedFormFactor = useMediaQuery(theme.breakpoints.down("md"));
   return (
-    <Card data-tour={dataTour} elevation={0}>
+    <Card sx={{ marginBottom: 1 }} data-tour={dataTour}>
       <CardContent>
         <Stack
           direction="row"

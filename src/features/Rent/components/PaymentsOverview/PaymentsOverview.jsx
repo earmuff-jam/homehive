@@ -12,7 +12,7 @@ export default function PaymentsOverview({
   dataTour,
 }) {
   return (
-    <Card sx={{ mb: 3 }} data-tour={dataTour}>
+    <Card sx={{ marginBottom: 1 }} data-tour={dataTour}>
       <CardContent>
         <RowHeader
           title="Payments Overview"

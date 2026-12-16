@@ -14,54 +14,50 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
         class="MuiStack-root css-jfdv4h-MuiStack-root"
       >
         <div
-          class="MuiStack-root css-nen11g-MuiStack-root"
+          class="MuiBox-root css-j0ozid"
         >
-          <div
-            class="MuiBox-root css-j0ozid"
+          <svg
+            aria-hidden="true"
+            class="MuiSvgIcon-root MuiSvgIcon-colorPrimary MuiSvgIcon-fontSizeMedium css-6pq8my-MuiSvgIcon-root"
+            data-testid="HomeIcon"
+            focusable="false"
+            viewBox="0 0 24 24"
           >
-            <svg
-              aria-hidden="true"
-              class="MuiSvgIcon-root MuiSvgIcon-colorPrimary MuiSvgIcon-fontSizeMedium css-6pq8my-MuiSvgIcon-root"
-              data-testid="HomeIcon"
-              focusable="false"
-              viewBox="0 0 24 24"
+            <path
+              d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"
+            />
+          </svg>
+          <div
+            class="MuiStack-root css-nen11g-MuiStack-root"
+          >
+            <h4
+              class="MuiTypography-root MuiTypography-h4 css-1jayzmt-MuiTypography-root"
             >
-              <path
-                d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"
-              />
-            </svg>
+              Charles Zanco Home
+            </h4>
             <div
-              class="MuiStack-root css-nen11g-MuiStack-root"
+              class="MuiStack-root css-5hw9o0-MuiStack-root"
             >
-              <h4
-                class="MuiTypography-root MuiTypography-h4 css-1jayzmt-MuiTypography-root"
-              >
-                Charles Zanco Home
-              </h4>
               <div
-                class="MuiStack-root css-5hw9o0-MuiStack-root"
+                class="MuiStack-root css-niqf4j-MuiStack-root"
+              />
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle2 css-i0pvuy-MuiTypography-root"
               >
-                <div
-                  class="MuiStack-root css-niqf4j-MuiStack-root"
-                />
-                <h6
-                  class="MuiTypography-root MuiTypography-subtitle2 css-i0pvuy-MuiTypography-root"
-                >
-                  , 
-                  , 
-                   
-                </h6>
-              </div>
+                , 
+                , 
+                 
+              </h6>
             </div>
           </div>
-          <div
-            class="MuiStack-root css-1o22yl8-MuiStack-root"
-          >
-            <h6
-              class="MuiTypography-root MuiTypography-subtitle2 css-io8qmp-MuiTypography-root"
-              data-mui-internal-clone-element="true"
-            />
-          </div>
+        </div>
+        <div
+          class="MuiStack-root css-1o22yl8-MuiStack-root"
+        >
+          <h6
+            class="MuiTypography-root MuiTypography-subtitle2 css-io8qmp-MuiTypography-root"
+            data-mui-internal-clone-element="true"
+          />
         </div>
         <div
           class="MuiBox-root css-0"
@@ -78,7 +74,7 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
         </div>
       </div>
       <div
-        class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-3 css-1bt52fc-MuiGrid-root"
+        class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-1xot6g-MuiGrid-root"
         data-tour="rental-1"
       >
         <div
@@ -171,13 +167,13 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
       </div>
     </div>
     <div
-      class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-3 css-1u8xl8z-MuiGrid-root"
+      class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-1yvsbrk-MuiGrid-root"
     >
       <div
         class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-md-8 css-q5srq4-MuiGrid-root"
       >
         <div
-          class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-18tx27v-MuiPaper-root-MuiCard-root"
+          class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-m4e0w4-MuiPaper-root-MuiCard-root"
           data-tour="rental-2"
           style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
         >
@@ -252,7 +248,7 @@ exports[`MyRental snapshot tests > should match snapshot when property exists 1`
           </div>
         </div>
         <div
-          class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-18tx27v-MuiPaper-root-MuiCard-root"
+          class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-m4e0w4-MuiPaper-root-MuiCard-root"
           data-tour="rental-7"
           style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
         >

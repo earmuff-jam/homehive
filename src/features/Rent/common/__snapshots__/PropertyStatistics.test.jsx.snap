@@ -3,7 +3,7 @@
 exports[`PropertyStatistics Jest tests > PropertyStatistics Snapshot tests > renders correctly and matches snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-3 css-1bt52fc-MuiGrid-root"
+    class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-1xot6g-MuiGrid-root"
   >
     <div
       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-md-3 MuiGrid-grid-sm-6 css-17hq2y0-MuiGrid-root"

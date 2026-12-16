@@ -143,7 +143,7 @@ const MyRental = () => {
         />
       </Paper>
 
-      <Grid container spacing={3}>
+      <Grid container spacing={1}>
         <Grid size={{ xs: 12, md: 8 }}>
           <FinancialOverview
             isTenantsLoading={isTenantsLoading}

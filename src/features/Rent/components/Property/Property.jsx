@@ -99,8 +99,7 @@ const Property = () => {
         )}
       </Paper>
 
-      <Grid container spacing={3}>
-        {/* Main Content */}
+      <Grid container spacing={1}>
         <Grid size={{ xs: 12, md: 8 }}>
           <FinancialOverview
             isTenantsLoading={isTenantsLoading}
@@ -131,8 +130,6 @@ const Property = () => {
             primaryTenantEmail={primaryTenant?.email}
           />
         </Grid>
-
-        {/* Sidebar */}
         <Grid size={{ xs: 12, md: 4 }}>
           <PropertyOwnerInfoCard
             dataTour="property-3"
