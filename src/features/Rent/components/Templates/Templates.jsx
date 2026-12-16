@@ -12,7 +12,7 @@ import {
 import TabPanel from "features/Rent/common/TabPanel";
 import EditTemplate from "features/Rent/components/Templates/EditTemplate";
 import ViewMissingFields from "features/Rent/components/Templates/ViewMissingFields";
-import { DefaultRentalAppEmailTemplates } from "features/Rent/components/Templates/constants";
+import { EMAIL_TEMPLATES } from "features/Rent/constants";
 import { produce } from "immer";
 import { getCelebrations } from "src/utils/getCelebrations";
 
@@ -23,44 +23,47 @@ export default function Templates() {
     isSuccess: isCustomTemplatesSuccess,
   } = useGetCustomTemplatesQuery();
 
-  const [upsertCustomTemplate, upsertCustomTemplateResult] =
-    useUpsertCustomTemplateMutation();
+  const [
+    upsertCustomTemplate,
+    {
+      isLoading: isUpsertCustomTemplateLoading,
+      isSuccess: isUpsertCustomTemplateSuccess,
+      data: upsertCustomTemplateData,
+    },
+  ] = useUpsertCustomTemplateMutation();
 
   const [showSnackbar, setShowSnackbar] = useState(false);
   const [selectedTemplateId, setSelectedTemplateId] = useState("invoice");
   const [selectedTemplate, setSelectedTemplate] = useState(
-    DefaultRentalAppEmailTemplates.invoice,
+    EMAIL_TEMPLATES.invoice,
   );
 
   const resetTemplateId = (templateId) =>
-    setSelectedTemplate(DefaultRentalAppEmailTemplates[templateId]);
+    setSelectedTemplate(EMAIL_TEMPLATES[templateId]);
   const updateSelectedTemplate = (title) => setSelectedTemplateId(title);
 
   const handleSave = (data) => {
     const updatedTemplates = produce(customTemplates, (draft) => {
       draft[data.id] = data;
-      delete draft[data.id].icon; // remove icon to support rtk query serialization
+      // remove icon to support rtk query serialization
+      delete draft[data.id].icon;
     });
     upsertCustomTemplate(updatedTemplates);
   };
 
   useEffect(() => {
-    if (
-      !upsertCustomTemplateResult.isLoading &&
-      upsertCustomTemplateResult.isSuccess
-    ) {
-      const updatedTemplate = upsertCustomTemplateResult?.data;
-      setSelectedTemplate(updatedTemplate[selectedTemplateId]);
+    if (!isUpsertCustomTemplateLoading && isUpsertCustomTemplateSuccess) {
+      setSelectedTemplate(upsertCustomTemplateData[selectedTemplateId]);
       setShowSnackbar(true);
       getCelebrations.commonConfetti();
     }
-  }, [upsertCustomTemplateResult.isLoading]);
+  }, [isUpsertCustomTemplateLoading]);
 
   useEffect(() => {
     if (!isCustomTemplatesLoading && isCustomTemplatesSuccess) {
       const draftTemplate =
         customTemplates[selectedTemplateId] ||
-        DefaultRentalAppEmailTemplates[selectedTemplateId];
+        EMAIL_TEMPLATES[selectedTemplateId];
       setSelectedTemplate(draftTemplate);
     }
   }, [isCustomTemplatesLoading, selectedTemplateId]);
@@ -69,8 +72,8 @@ export default function Templates() {
     <Stack alignItems="center" spacing={1}>
       <Stack direction="row" spacing={2}>
         <TabPanel
-          options={DefaultRentalAppEmailTemplates}
           selected={selectedTemplateId}
+          options={EMAIL_TEMPLATES}
           updateSelected={updateSelectedTemplate}
         />
       </Stack>
@@ -82,14 +85,14 @@ export default function Templates() {
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            p: 2,
+            padding: 2,
           }}
         >
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              mb: 2,
+              marginBottom: 2,
               justifyContent: "space-between",
             }}
           >

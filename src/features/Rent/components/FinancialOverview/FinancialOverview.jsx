@@ -2,7 +2,7 @@ import React from "react";
 
 import { Card, CardContent, Skeleton, Stack, Typography } from "@mui/material";
 import RowHeader from "common/RowHeader";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 
 export default function FinancialOverview({
   isTenantsLoading,
@@ -10,7 +10,7 @@ export default function FinancialOverview({
   tenants,
   dataTour,
 }) {
-  const { totalRent } = useSelectedPropertyDetails(property, tenants);
+  const { totalRent } = useGetSelectedPropertyDetails(property, tenants);
 
   return (
     <Card sx={{ mb: 3 }} data-tour={dataTour}>

@@ -3,8 +3,6 @@ import dayjs from "dayjs";
 import { AUTHORIZED_MAX_PROPERTIES_LIMIT } from "features/Rent/constants";
 import { Role } from "src/constants";
 
-// useVerifySubscriptionForProperties ...
-// defines a function that verifies the subscription details for the logged in user.
 export const useVerifySubscriptionForProperties = (
   user,
   userCreatedOn,

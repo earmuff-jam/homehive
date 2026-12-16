@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("features/Rent/hooks/useGetSelectedPropertyDetails", () => ({
   __esModule: true,
-  useSelectedPropertyDetails: vi.fn(() => ({
+  useGetSelectedPropertyDetails: vi.fn(() => ({
     totalRent: 2500,
     getOccupancyRate: 75,
     nextPaymentDueDate: "Feb 01, 2024",

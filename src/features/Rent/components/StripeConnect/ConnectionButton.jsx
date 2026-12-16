@@ -3,7 +3,7 @@ import React from "react";
 import { AccountBalanceRounded } from "@mui/icons-material";
 import { Stack, Typography } from "@mui/material";
 import AButton from "common/AButton";
-import { StripeUserStatusEnums } from "features/Rent/components/Settings/common";
+import { STRIPE_STATUS_TYPE } from "features/Rent/constants";
 
 export default function ConnectionButton({
   userData,
@@ -17,7 +17,7 @@ export default function ConnectionButton({
   if (!stripeAlert || !isUserConnectedToStripe) {
     return (
       <AButton
-        sx={{ mt: 2 }}
+        sx={{ marginTop: 2 }}
         variant="contained"
         onClick={handleCreateStripe}
         loading={isLoading}
@@ -25,11 +25,11 @@ export default function ConnectionButton({
         label="Link Stripe"
       />
     );
-  } else if (stripeAlert?.type === StripeUserStatusEnums.FAILURE.type) {
+  } else if (stripeAlert?.type === STRIPE_STATUS_TYPE.FAILURE.type) {
     return (
       <AButton
         size="medium"
-        sx={{ mt: 2 }}
+        sx={{ marginTop: 2 }}
         variant="contained"
         loading={isLoading}
         onClick={handleStripeOnboardingSetup}
@@ -39,7 +39,7 @@ export default function ConnectionButton({
     );
   } else if (
     isUserConnectedToStripe &&
-    stripeAlert.type === StripeUserStatusEnums?.SUCCESS?.type
+    stripeAlert.type === STRIPE_STATUS_TYPE?.SUCCESS?.type
   ) {
     return (
       <Stack spacing={1}>

@@ -1,5 +1,5 @@
 import { PAYMENT_STATUS } from "features/Rent/constants";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("for useGetSelectedPropertyDetailsHook tests", () => {
@@ -44,7 +44,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
     };
 
     it("should return correct values when current month is paid", () => {
-      const result = useSelectedPropertyDetails(
+      const result = useGetSelectedPropertyDetails(
         mockProperty,
         [mockPrimaryTenant, mockSecondaryTenant],
         mockCurrentMonthRent,
@@ -55,7 +55,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
     });
 
     it("should return correct values when no rental payment data is detected", () => {
-      const result = useSelectedPropertyDetails(
+      const result = useGetSelectedPropertyDetails(
         mockProperty,
         [mockPrimaryTenant, mockSecondaryTenant],
         null,
@@ -98,7 +98,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
     };
 
     it("should return correct values when rental payment intent is not complete", () => {
-      const result = useSelectedPropertyDetails(
+      const result = useGetSelectedPropertyDetails(
         mockProperty,
         [mockPrimaryTenant, mockSecondaryTenant],
         mockPreviousMonthRent,
@@ -130,7 +130,7 @@ describe("for useGetSelectedPropertyDetailsHook tests", () => {
     };
 
     it("should return correct values when rental payment intent is not complete", () => {
-      const result = useSelectedPropertyDetails(
+      const result = useGetSelectedPropertyDetails(
         mockProperty,
         [mockPrimaryTenant],
         mockPreviousMonthRent,

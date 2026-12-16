@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { StripeUserStatusEnums } from "features/Rent/components/Settings/common";
+import { STRIPE_STATUS_TYPE } from "features/Rent/constants";
 
 export default function BankAccountInformation({
   stripeAlert,
@@ -33,8 +33,7 @@ export default function BankAccountInformation({
         }}
       />
       {/* If stripe is not connected ( stripe alert inactive ) or if stripe verification has failed */}
-      {stripeAlert &&
-      stripeAlert?.type !== StripeUserStatusEnums.FAILURE.type ? (
+      {stripeAlert && stripeAlert?.type !== STRIPE_STATUS_TYPE.FAILURE.type ? (
         <>
           <Paper>
             {!isUserConnectedToStripe ? (

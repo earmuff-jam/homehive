@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import RowHeader from "common/RowHeader";
 
-const paymentPlans = [
+const PAYMENT_PLANS = [
   {
     title: "Standard",
     description:
@@ -56,7 +56,7 @@ const PaymentPricingInfo = () => {
             </Typography>
           </Alert>
         </Box>
-        {paymentPlans.map((plan, index) => (
+        {PAYMENT_PLANS.map((plan, index) => (
           <CardContent key={plan.title} sx={{ padding: 0 }}>
             <Stack spacing={2}>
               <Typography variant="h6" fontWeight={700}>
@@ -90,7 +90,7 @@ const PaymentPricingInfo = () => {
               </Box>
             </Stack>
 
-            {index !== paymentPlans.length - 1 && (
+            {index !== PAYMENT_PLANS.length - 1 && (
               <Box sx={{ mt: 2 }}>
                 <Box
                   sx={(theme) => ({

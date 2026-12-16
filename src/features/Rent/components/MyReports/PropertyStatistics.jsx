@@ -8,7 +8,7 @@ import MaintenanceHealthAccordion from "features/Rent/components/MyReports/Maint
 import PropertyHealthAccordion from "features/Rent/components/MyReports/PropertyHealthAccordion";
 import RentCollectionAccordion from "features/Rent/components/MyReports/RentCollectionAccordion";
 import { MAINTENANCE_CATEGORIES } from "features/Rent/constants";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 
 const PropertyStatistics = ({
   properties = [],
@@ -20,7 +20,7 @@ const PropertyStatistics = ({
     (property) => property?.id === selected,
   );
 
-  const { totalRent } = useSelectedPropertyDetails(
+  const { totalRent } = useGetSelectedPropertyDetails(
     selectedProperty,
     existingTenants,
   );

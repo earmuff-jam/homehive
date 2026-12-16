@@ -1,24 +1,3 @@
-import React from "react";
-
-import { Box } from "@mui/material";
-import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
-
-export const TenantStripeAccountType = "Tenant";
-export const PropertyOwnerStripeAccountType = "Owner";
-
-export const StripeUserStatusEnums = {
-  SUCCESS: {
-    type: "success",
-    label: "Success",
-    msg: "Stripe Account is connected and ready",
-  },
-  FAILURE: {
-    type: "error",
-    label: "Failed",
-    msg: "Stripe account setup is incomplete.",
-  },
-};
-
 export const StripeUserFailureEnums = {
   MISSING_BUSINESS_DETAILS:
     "Missing required business or individual information.",
@@ -78,34 +57,3 @@ export const getStripeFailureReasons = (account) => {
 
   return reasons;
 };
-
-export const processTemplate = (template, variables, userEmail = "") => {
-  if (typeof template !== "string") {
-    console.debug("Template must be a string. Received:", template);
-    return "";
-  }
-
-  let processedTemplate = template;
-
-  Object.entries(variables).forEach(([key, value]) => {
-    const regex = new RegExp(`{{${key}}}`, "g");
-    processedTemplate = processedTemplate.replace(regex, value || "");
-  });
-
-  userEmail && getAppendDisclaimer(processedTemplate, userEmail);
-  return processedTemplate;
-};
-
-export function TabPanel({ children, value, index, ...other }) {
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`settings-tabpanel-${index}`}
-      aria-labelledby={`settings-tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ py: 3 }}>{children}</Box>}
-    </div>
-  );
-}

@@ -2,10 +2,10 @@ import dayjs from "dayjs";
 
 import { PAYMENT_STATUS } from "features/Rent/constants";
 
-// useSelectedPropertyDetails ...
+// useGetSelectedPropertyDetails ...
 // defines a function that returns details about a specific property
 // does not take gracePeriod into consideration to reduce confusion
-export const useSelectedPropertyDetails = (
+export const useGetSelectedPropertyDetails = (
   property,
   tenants,
   currentMonthRent,

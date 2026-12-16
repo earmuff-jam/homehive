@@ -32,7 +32,7 @@ import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useLazyGetRentsByPropertyIdWithFiltersQuery } from "features/Api/rentApi";
 import { useRemoveTenantAssociationMutation } from "features/Api/tenantsApi";
 import { EMAIL_SERVICE_NOTIFICATION_TYPE } from "features/Rent/constants";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
 import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
 import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
@@ -65,7 +65,7 @@ export default function Tenants({
   );
 
   const currentMonth = dayjs().format("MMMM");
-  const { nextPaymentDueDate } = useSelectedPropertyDetails(
+  const { nextPaymentDueDate } = useGetSelectedPropertyDetails(
     property,
     activeTenants,
     rentsByPropertyId?.find((rent) => rent?.rentMonth === currentMonth),
@@ -137,7 +137,7 @@ export default function Tenants({
                 sx={{
                   display: "flex",
                   alignItems: "flex-start",
-                  marginBottom: 1
+                  marginBottom: 1,
                 }}
               >
                 {gtSmallFormFactor ? (

@@ -10,6 +10,7 @@ import {
   PersonRounded,
 } from "@mui/icons-material";
 import {
+  Box,
   Card,
   Skeleton,
   Stack,
@@ -25,7 +26,6 @@ import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import ExternalIntegrations from "features/Rent/components/ExternalIntegrations/ExternalIntegrations";
 import ProfileDetails from "features/Rent/components/ProfileDetails/ProfileDetails";
-import { TabPanel } from "features/Rent/components/Settings/common";
 import ManageSubscription from "features/Rent/components/Subscription/ManageSubscription";
 import Templates from "features/Rent/components/Templates/Templates";
 import { useAppTitle } from "hooks/useAppTitle";
@@ -34,6 +34,20 @@ import { getLoggedInUser } from "src/utils/getLoggedInUser";
 import { useValidateSubscription } from "src/utils/useValidateSubscription";
 
 dayjs.extend(relativeTime);
+
+const TabPanel = ({ children, value, index, ...rest }) => {
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`settings-tabpanel-${index}`}
+      aria-labelledby={`settings-tab-${index}`}
+      {...rest}
+    >
+      {value === index && <Box>{children}</Box>}
+    </div>
+  );
+};
 
 export default function Settings() {
   useAppTitle("View Settings");

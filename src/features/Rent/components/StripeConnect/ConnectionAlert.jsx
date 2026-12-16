@@ -22,7 +22,7 @@ export default function ConnectionAlert({
       <Alert severity={stripeAlert?.type}>
         {stripeAlert?.msg}
         {stripeAlert?.reasons?.length > 0 && (
-          <Stack sx={{ mt: 1 }}>
+          <Stack sx={{ marginTop: 1 }}>
             <ul style={{ margin: 0, paddingLeft: "1.2rem" }}>
               {stripeAlert?.reasons?.map((reason) => (
                 <li key={reason}>{reason}</li>

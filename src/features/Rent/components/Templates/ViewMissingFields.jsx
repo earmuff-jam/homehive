@@ -39,9 +39,9 @@ const ViewMissingFields = ({ fields = [], templateHtml }) => {
         />
       ) : null}
       <Stack marginTop={1}>
-        {fields.map((mf, idx) => (
+        {fields.map((field, idx) => (
           <MenuList
-            key={mf}
+            key={field}
             sx={{
               padding: 0,
               display: "flex",
@@ -59,8 +59,8 @@ const ViewMissingFields = ({ fields = [], templateHtml }) => {
               }}
             >
               <ListItemText
-                primary={mf}
-                secondary={`Use as {{${mf}}}`}
+                primary={field}
+                secondary={`Use as {{${field}}}`}
                 slotProps={{
                   primary: {
                     variant: "caption",
@@ -74,7 +74,7 @@ const ViewMissingFields = ({ fields = [], templateHtml }) => {
               />
             </ListItem>
             <ListItemIcon>
-              {missingFields.includes(mf) ? (
+              {missingFields?.includes(field) ? (
                 <RemoveCircleOutlineRounded fontSize="small" color="error" />
               ) : (
                 <CheckRounded fontSize="small" color="success" />

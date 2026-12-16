@@ -41,9 +41,12 @@ import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import OnetimeChargeForm from "features/Rent/components/OnetimeCharge/OnetimeChargeForm";
 import QuickConnectMenu from "features/Rent/components/QuickConnect/QuickConnectMenu";
 import { handleQuickConnectAction } from "features/Rent/components/Settings/TemplateProcessor";
-import { DefaultRentalAppEmailTemplates } from "features/Rent/components/Templates/constants";
-import { PAYMENT_STATUS, STRIPE_PAYMENT_VALUE } from "features/Rent/constants";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import {
+  EMAIL_TEMPLATES,
+  PAYMENT_STATUS,
+  STRIPE_PAYMENT_VALUE,
+} from "features/Rent/constants";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import { getLabelColorCurrentMonth } from "features/Rent/utils/getLabelColorCurrentMonth";
 import { SettingsRouteUri } from "src/constants";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -114,7 +117,7 @@ const ViewPropertyAccordionDetails = ({
   const handleCloseQuickConnect = () => setAnchorEl(null);
   const handleOpenQuickConnect = (ev) => setAnchorEl(ev.currentTarget);
 
-  const { nextPaymentDueDate, totalRent } = useSelectedPropertyDetails(
+  const { nextPaymentDueDate, totalRent } = useGetSelectedPropertyDetails(
     property,
     tenants,
     currentMonthRent,
@@ -151,7 +154,7 @@ const ViewPropertyAccordionDetails = ({
 
   const templates = useMemo(() => {
     const stored = localStorage.getItem("templates");
-    return stored ? JSON.parse(stored) : DefaultRentalAppEmailTemplates;
+    return stored ? JSON.parse(stored) : EMAIL_TEMPLATES;
   }, []);
 
   useEffect(() => {

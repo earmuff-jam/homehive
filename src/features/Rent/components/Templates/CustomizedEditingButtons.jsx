@@ -31,7 +31,7 @@ const CustomizedEditingButtons = ({ editor }) => {
         flexWrap: "wrap",
         justifyContent: "center",
         gap: 0.5,
-        p: 0.5,
+        padding: 0.5,
       }}
     >
       {/* TEXT FORMATTING */}

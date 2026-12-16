@@ -97,6 +97,7 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
     isLoading: false,
     isError: false,
   }),
+  useCreateStripeCheckoutSessionMutation: () => [vi.fn(), {}],
 }));
 
 vi.mock(

@@ -34,7 +34,10 @@ import ConfirmationBox, {
 } from "common/ConfirmationBox";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
-import { useCheckStripeAccountStatusQuery } from "features/Api/externalIntegrationsApi";
+import {
+  useCheckStripeAccountStatusQuery,
+  useCreateStripeCheckoutSessionMutation,
+} from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
   useUpdateUserByUidMutation,
@@ -47,7 +50,6 @@ import {
 import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import PayRentButtonGroup from "features/Rent/common/PayRentButtonGroup";
 import AddMaintenanceDetails from "features/Rent/components/Maintenance/AddMaintenanceDetails";
-import { getStripeFailureReasons } from "features/Rent/components/Settings/common";
 import {
   ADD_MAINTENANCE,
   CASH_APP_BASE_URL,
@@ -57,8 +59,8 @@ import {
   STRIPE_PAYMENT_VALUE,
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
-import { useGenerateStripeCheckoutSession } from "features/Rent/hooks/useGenerateStripeCheckoutSession";
 import { getNumberOfDaysPastDue } from "features/Rent/utils/getNumberOfDaysPastDue";
+import { getStripeFailureReasons } from "features/Rent/utils/getStripeFailureReasons";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultDialogProps ...
@@ -87,14 +89,16 @@ export default function PropertyOwnerInfoCard({
     skip: !property?.id,
   });
 
-  const [getRentByMonth, getRentByMonthResult] = useLazyGetRentByMonthQuery();
+  const [createStripeCheckoutSession] =
+    useCreateStripeCheckoutSessionMutation();
+
+  const [getRentByMonth, { data: getRentByMonthData }] =
+    useLazyGetRentByMonthQuery();
 
   const [
     getMaintenanceRecord,
     { data: maintenanceRecordData, isFetching: isMaintenanceRecordsFetching },
   ] = useLazyGetMaintenanceRecordsQuery();
-
-  const { generateStripeCheckoutSession } = useGenerateStripeCheckoutSession();
 
   const { isRecentRecord } = useCalculateMaintenanceDetails(
     maintenanceRecordData,
@@ -111,8 +115,10 @@ export default function PropertyOwnerInfoCard({
   });
 
   const [updateUser] = useUpdateUserByUidMutation();
-  const [createRentRecord, createRentRecordResult] =
-    useCreateRentRecordMutation();
+  const [
+    createRentRecord,
+    { isError: isCreateRentRecordError, error: createRentRecordError },
+  ] = useCreateRentRecordMutation();
 
   const [stripeValid, setStripeValid] = useState(false);
   const [dialog, setDialog] = useState(DefaultDialogProps);
@@ -123,7 +129,7 @@ export default function PropertyOwnerInfoCard({
   );
 
   const tenant = data.find((item) => item);
-  const currentMonthRentData = getRentByMonthResult?.data;
+  const currentMonthRentData = getRentByMonthData;
 
   // check if rent is paid or intent is demonstrated
   // confirm if payee understands that bank transactions sometimes takes > 3 days to complete.
@@ -223,17 +229,13 @@ export default function PropertyOwnerInfoCard({
       rentMonth: dayjs().format("MMMM YYYY"),
     };
 
-    const populateRentDataForStripePaymentService = {
+    const stripeCheckoutSessionData = await createStripeCheckoutSession({
       ...draftData,
       rentAmount: Math.round(rentAmount * 100),
       additionalCharges: Math.round(additionalCharges * 100),
       initialLateFee: Math.round(Number(initialLateFee) * 100),
       dailyLateFee: Math.round(Number(dailyLateFee) * 100),
-    };
-
-    const stripeCheckoutSessionData = await generateStripeCheckoutSession(
-      populateRentDataForStripePaymentService,
-    );
+    }).unwrap();
 
     await createRentRecord({
       ...draftData,
@@ -590,9 +592,9 @@ export default function PropertyOwnerInfoCard({
 
       <CustomSnackbar
         severity="warning"
-        showSnackbar={createRentRecordResult.isError}
+        showSnackbar={isCreateRentRecordError}
         setShowSnackbar={() => {}}
-        title={`${createRentRecordResult.error?.message}`}
+        title={`${createRentRecordError?.message}`}
       />
     </Card>
   );

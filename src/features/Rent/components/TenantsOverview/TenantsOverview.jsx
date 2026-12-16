@@ -71,7 +71,7 @@ export default function TenantsOverview({
         </Stack>
         {isTenantsLoading ? (
           <Skeleton height="5rem" />
-        ) : activeTenants.length === 0 ? (
+        ) : activeTenants?.length === 0 ? (
           <EmptyComponent caption="Associate tenants to begin." />
         ) : (
           <Tenants

@@ -68,12 +68,7 @@ vi.mock("features/Api/externalIntegrationsApi", () => ({
     isError: false,
     isSuccess: false,
   }),
-}));
-
-vi.mock("features/Rent/hooks/useGenerateStripeCheckoutSession", () => ({
-  useGenerateStripeCheckoutSession: () => ({
-    generateStripeCheckoutSession: vi.fn(),
-  }),
+  useCreateStripeCheckoutSessionMutation: () => [vi.fn(), {}],
 }));
 
 vi.mock("features/Rent/hooks/useCalculateMaintenanceDetails", () => ({
@@ -82,7 +77,7 @@ vi.mock("features/Rent/hooks/useCalculateMaintenanceDetails", () => ({
   }),
 }));
 
-vi.mock("features/Rent/components/Settings/common", () => ({
+vi.mock("features/Rent/utils/getStripeFailureReasons", () => ({
   getStripeFailureReasons: () => [],
 }));
 

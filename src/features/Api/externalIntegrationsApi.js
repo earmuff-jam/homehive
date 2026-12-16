@@ -33,71 +33,42 @@ export const externalIntegrationsApi = createApi({
       }),
       providesTags: [ExternalIntegrationsApiTagTypes.SendEmail],
     }),
-    // getWorkspaces ...
-    // defines an mutation that returns a list of workspaces
-    getWorkspaces: builder.mutation({
-      query: () => ({
+    // createStripeCheckoutSession ...
+    // defines a mutation that creates a valid stripe checkout session url
+    createStripeCheckoutSession: builder.mutation({
+      query: ({
+        rentAmount,
+        additionalCharges,
+        initialLateFee,
+        dailyLateFee,
+        stripeOwnerAccountId,
+        propertyId,
+        propertyOwnerId,
+        tenantId,
+        rentMonth,
+        tenantEmail,
+      }) => ({
         method: "POST",
         body: JSON.stringify({
-          fUrl: "0013_FetchEsignStatus",
+          fUrl: "0007_CreateStripeCheckoutSession",
           fMethod: "POST",
-        }),
-      }),
-      providesTags: [ExternalIntegrationsApiTagTypes.EsignWorkspaces],
-    }),
-    // getEsignTemplates ...
-    // defines a function that returns esign templates
-    getEsignTemplates: builder.query({
-      query: (userId) => ({
-        method: "POST",
-        body: JSON.stringify({
-          fUrl: "0015_FetchEsignTemplates",
-          fMethod: "POST",
-          payload: userId,
-        }),
-      }),
-      providesTags: [ExternalIntegrationsApiTagTypes.EsignTemplates],
-    }),
-    // createTemplate ...
-    // defines a function that creates template
-    createTemplate: builder.mutation({
-      query: (data) => ({
-        method: "POST",
-        body: JSON.stringify({
-          fUrl: "0016_CreateEsignTemplate",
-          fMethod: "POST",
-          payload: data,
-        }),
-      }),
-      invalidatesTags: [ExternalIntegrationsApiTagTypes.EsignTemplates],
-    }),
-    // deleteTemplate ...
-    // defines a function that removes template
-    deleteTemplate: builder.mutation({
-      query: (data) => ({
-        method: "POST",
-        body: JSON.stringify({
-          fUrl: "0017_RemoveEsignTemplate",
-          fMethod: "POST",
-          payload: data,
-        }),
-      }),
-      invalidatesTags: [ExternalIntegrationsApiTagTypes.EsignTemplates],
-    }),
-    // createEsignFromTemplate ...
-    // defines a function that creates Esign documents from the template
-    createEsignFromTemplate: builder.mutation({
-      query: (data) => ({
-        method: "POST",
-        body: JSON.stringify({
-          fUrl: "0018_ConvertTemplateToEsign",
-          fMethod: "POST",
-          payload: data,
+          payload: {
+            rentAmount,
+            additionalCharges,
+            initialLateFee,
+            dailyLateFee,
+            stripeOwnerAccountId,
+            propertyId,
+            propertyOwnerId,
+            tenantId,
+            rentMonth,
+            tenantEmail,
+          },
         }),
       }),
       invalidatesTags: [
-        ExternalIntegrationsApiTagTypes.EsignTemplates,
-        ExternalIntegrationsApiTagTypes.EsignWorkspaces,
+        ExternalIntegrationsApiTagTypes.CheckStripeAccountStatus,
+        ExternalIntegrationsApiTagTypes.RecentStripeTransactions,
       ],
     }),
     // checkStripeAccountStatus ...
@@ -236,12 +207,8 @@ export const externalIntegrationsApi = createApi({
 
 export const {
   useSendEmailMutation,
-  useGetEsignTemplatesQuery,
-  useGetWorkspacesMutation,
-  useCreateTemplateMutation,
-  useDeleteTemplateMutation,
   useAddressOneTimePaymentMutation,
-  useCreateEsignFromTemplateMutation,
+  useCreateStripeCheckoutSessionMutation,
   useCheckStripeAccountStatusQuery,
   useCreateStripeAccountMutation,
   useCreateStripeAccountLinkMutation,

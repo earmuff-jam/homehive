@@ -14,8 +14,8 @@ import {
   MenuItem,
 } from "@mui/material";
 import { useCheckStripeAccountStatusQuery } from "features/Api/externalIntegrationsApi";
-import { getStripeFailureReasons } from "features/Rent/components/Settings/common";
 import { QUICK_ACTIONS_MENU_OPTIONS } from "features/Rent/constants";
+import { getStripeFailureReasons } from "features/Rent/utils/getStripeFailureReasons";
 
 export default function QuickConnectMenu({
   anchorEl,

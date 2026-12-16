@@ -9,7 +9,7 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import {
   MaterialReactTable,
   useMaterialReactTable,
-} from "material-react-table/dist";
+} from "material-react-table";
 
 dayjs.extend(relativeTime);
 

@@ -1,7 +1,7 @@
 import React from "react";
 
 import { Card, CardContent, Grid, Skeleton, Typography } from "@mui/material";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import { getOccupancyRate } from "features/Rent/utils/getOccupancyRate";
 
 export default function PropertyStatistics({
@@ -11,7 +11,7 @@ export default function PropertyStatistics({
   tenants,
   dataTour,
 }) {
-  const { totalRent } = useSelectedPropertyDetails(property, tenants);
+  const { totalRent } = useGetSelectedPropertyDetails(property, tenants);
   return (
     <Grid container spacing={3} sx={{ mt: 2 }} data-tour={dataTour}>
       <Grid size={{ xs: 12, md: 3, sm: 6 }}>

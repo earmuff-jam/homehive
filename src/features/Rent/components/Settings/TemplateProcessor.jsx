@@ -1,8 +1,8 @@
 import dayjs from "dayjs";
 
-import { processTemplate } from "features/Rent/components/Settings/common";
 import { QUICK_ACTIONS_MENU_OPTIONS } from "features/Rent/constants";
 import { getFormattedEmailMsg } from "features/Rent/utils/getFormattedEmailMsg";
+import { getProcessedEmailTemplate } from "features/Rent/utils/getProcessedEmailTemplate";
 import { EditInvoiceRouteUri, FEATURE_FLAG_CONSTANTS } from "src/constants";
 import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 import { getLoggedInUser } from "src/utils/getLoggedInUser";
@@ -59,15 +59,15 @@ export const handleQuickConnectAction = (
     }
 
     case QUICK_ACTIONS_MENU_OPTIONS.SendDefaultInvoice: {
-      const invoiceSubject = processTemplate(
+      const invoiceSubject = getProcessedEmailTemplate(
         templates.invoice.subject,
         templateVariables,
       );
-      const invoiceBody = processTemplate(
+      const invoiceBody = getProcessedEmailTemplate(
         templates.invoice.body,
         templateVariables,
       );
-      const invoiceHtml = processTemplate(
+      const invoiceHtml = getProcessedEmailTemplate(
         templates.invoice.html,
         templateVariables,
         user?.email,
@@ -86,15 +86,15 @@ export const handleQuickConnectAction = (
     }
 
     case QUICK_ACTIONS_MENU_OPTIONS.PaymentReminder: {
-      const reminderSubject = processTemplate(
+      const reminderSubject = getProcessedEmailTemplate(
         templates.reminder.subject,
         templateVariables,
       );
-      const reminderBody = processTemplate(
+      const reminderBody = getProcessedEmailTemplate(
         templates.reminder.body,
         templateVariables,
       );
-      const invoiceHtml = processTemplate(
+      const invoiceHtml = getProcessedEmailTemplate(
         templates.reminder.html,
         templateVariables,
         user?.email,
@@ -113,15 +113,15 @@ export const handleQuickConnectAction = (
     }
 
     case QUICK_ACTIONS_MENU_OPTIONS.RenewLease: {
-      const reminderSubject = processTemplate(
+      const reminderSubject = getProcessedEmailTemplate(
         templates.noticeOfLeaseRenewal.subject,
         templateVariables,
       );
-      const reminderBody = processTemplate(
+      const reminderBody = getProcessedEmailTemplate(
         templates.noticeOfLeaseRenewal.body,
         templateVariables,
       );
-      const reminderHtml = processTemplate(
+      const reminderHtml = getProcessedEmailTemplate(
         templates.noticeOfLeaseRenewal.html,
         templateVariables,
         user?.email,
