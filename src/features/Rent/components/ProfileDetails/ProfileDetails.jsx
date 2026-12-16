@@ -201,8 +201,9 @@ export default function ProfileDetails() {
           {latestSubscription?.subscriptionStatus === PAYMENT_STATUS.Paid && (
             <CardActions sx={{ justifyContent: "flex-end" }}>
               <AButton
+                size="small"
                 label="Manage"
-                variant="text"
+                variant="outlined"
                 onClick={() =>
                   handleManageSubscription(latestSubscription?.stripeCustomerId)
                 }

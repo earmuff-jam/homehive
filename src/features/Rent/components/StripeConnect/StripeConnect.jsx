@@ -227,7 +227,7 @@ export default function StripeConnect() {
         }
       }
     }
-  }, [isStripeStatusSuccess]);
+  }, [isStripeStatusSuccess, stripeStatus]);
 
   if (isUserDataFromDbLoading || isStripeStatusLoading)
     return <Skeleton height="10rem" width="100%" />;
@@ -254,14 +254,16 @@ export default function StripeConnect() {
               <ConnectionStatus
                 stripeAlert={stripeAlert}
                 isUserConnectedToStripe={isUserConnectedToStripe}
-                handleUnlink={updateUser({
-                  uid: userData?.uid,
-                  newData: {
-                    stripeAccountIsActive: false,
-                    updatedOn: dayjs().toISOString(),
-                    updatedBy: user?.uid,
-                  },
-                })}
+                handleUnlink={() =>
+                  updateUser({
+                    uid: userData?.uid,
+                    newData: {
+                      stripeAccountIsActive: false,
+                      updatedOn: dayjs().toISOString(),
+                      updatedBy: user?.uid,
+                    },
+                  })
+                }
               />
             </Box>
           </Box>
@@ -276,9 +278,11 @@ export default function StripeConnect() {
             stripeAlert={stripeAlert}
             handleCreateStripe={handleCreateStripe}
             isUserConnectedToStripe={isUserConnectedToStripe}
-            handleStripeOnboardingSetup={createSecureAccountLink({
-              accountId: userData?.stripeAccountId,
-            })}
+            handleStripeOnboardingSetup={() =>
+              createSecureAccountLink({
+                accountId: userData?.stripeAccountId,
+              })
+            }
             isLaoding={
               isCreateStripeAccountLoading || isCreateSecureAccountLinkLoading
             }
@@ -292,9 +296,9 @@ export default function StripeConnect() {
           stripeAlert={stripeAlert}
           stripeAccountData={stripeAccountData}
           isUserConnectedToStripe={isUserConnectedToStripe}
-          handleManageStripeAccount={createSecureStripeLoginLink(
-            userData?.stripeAccountId,
-          )}
+          handleManageStripeAccount={() =>
+            createSecureStripeLoginLink(userData?.stripeAccountId)
+          }
         />
       </Grid>
       {/* Bank Account Information */}
