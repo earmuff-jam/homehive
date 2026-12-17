@@ -5,21 +5,16 @@ import { useLocation } from "react-router-dom";
 
 import dayjs from "dayjs";
 
-import { isSelectedFeatureEnabled } from "common/utils";
 import { useGetCurrentIPAddressQuery } from "features/Api/analyticsApi";
 import { addDoc, collection } from "firebase/firestore";
 import { analyticsFirestore } from "src/config";
-
-/**
- * NavigationProvider ...
- *
- * Provider context used to perform analytics on navigation routes. This context
- * wraps the application around router history, which in turn updates the firestore
- * db based on the change in the routes of the application layer.
- */
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
 
 const NavigationContext = createContext();
-const analyticsEnabled = isSelectedFeatureEnabled("analytics");
+const analyticsEnabled = getIsSelectedFeatureEnabled(
+  FEATURE_FLAG_CONSTANTS.Analytics,
+);
 
 export const NavigationProvider = ({ children }) => {
   const { pathname } = useLocation();
@@ -30,7 +25,6 @@ export const NavigationProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    // log data only if analytics is enabled
     if (analyticsEnabled) {
       const logUserAnalyticsToFirestore = async () => {
         try {

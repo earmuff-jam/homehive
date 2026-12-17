@@ -15,13 +15,17 @@ const {
   mockUpdateUser: vi.fn(),
 }));
 
-vi.mock("common/utils", () => ({
+vi.mock("src/utils/getLoggedInUser", () => ({
   __esModule: true,
-  fetchLoggedInUser: vi.fn(() => ({
+  getLoggedInUser: vi.fn(() => ({
     uid: "user-1",
     email: "owner@test.com",
   })),
-  isSelectedFeatureEnabled: vi.fn(() => true),
+}));
+
+vi.mock("src/utils/getIsSelectedFeatureEnabled", () => ({
+  __esModule: true,
+  getIsSelectedFeatureEnabled: vi.fn(() => true),
 }));
 
 vi.mock("features/Api/externalIntegrationsApi", () => ({
@@ -88,13 +92,26 @@ vi.mock("features/Rent/components/Image/MultipleImagePicker", () => ({
   default: () => <div data-testid="multiple-image-picker" />,
 }));
 
-vi.mock("features/Rent/utils", () => ({
-  __esModule: true,
-  AddMaintenanceRecordEnumValue: "Maintenance request added",
-  appendDisclaimer: vi.fn((msg) => msg),
-  emailMessageBuilder: vi.fn(() => "email body"),
-  formatAndSendNotification: vi.fn(),
-}));
+vi.mock(
+  "features/Rent/utils/getSendEmailNotification",
+  async (importOriginal) => {
+    const actual = await importOriginal();
+
+    return {
+      ...actual,
+      getSendEmailNotification: vi.fn(),
+    };
+  },
+);
+
+vi.mock("features/Rent/utils/getAppendDisclaimer", async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return {
+    ...actual,
+    getAppendDisclaimer: (m) => m,
+  };
+});
 
 const property = {
   id: "prop-1",

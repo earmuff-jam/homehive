@@ -5,15 +5,14 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import * as externalIntegrationsApi from "features/Api/externalIntegrationsApi";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// mock user util
-vi.mock("common/utils", () => ({
-  fetchLoggedInUser: () => ({
+const mockTrigger = vi.fn();
+
+vi.mock("src/utils/getLoggedInUser", () => ({
+  getLoggedInUser: () => ({
     uid: "123",
     email: "test@example.com",
   }),
 }));
-
-const mockTrigger = vi.fn();
 
 vi.mock("features/Api/externalIntegrationsApi", () => ({
   usePurchaseTokenCheckoutSessionMutation: () => [

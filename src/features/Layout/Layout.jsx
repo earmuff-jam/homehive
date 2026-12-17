@@ -17,16 +17,14 @@ import { useTour } from "@reactour/tour";
 import AButton from "common/AButton";
 import { NavigationProvider } from "common/ANavigation";
 import Banner from "common/Banner";
-import {
-  DefaultTourStepsMapperObj,
-  GeneratedTourSteps,
-} from "common/TourSteps";
-import { HomeRouteUri } from "common/utils";
 import AppToolbar from "features/Layout/components/AppToolbar/AppToolbar";
 import BreadCrumbs from "features/Layout/components/AppToolbar/BreadCrumbs";
 import Footer from "features/Layout/components/Footer/Footer";
 import NavBar from "features/Layout/components/NavBar/NavBar";
-import { retrieveTourKey } from "features/Layout/utils";
+import { getTourKey } from "features/Layout/utils/getTourKey";
+import { TourStepsMapper } from "features/Tour/TourStepsMapper";
+import { getGeneratedTourSteps } from "features/Tour/utils/getGeneratedTourSteps";
+import { HomeRouteUri } from "src/constants";
 
 const defaultDialog = {
   title: "",
@@ -62,19 +60,13 @@ export default function Layout({
   const closeDialog = () => setDialog(defaultDialog);
 
   const setTour = () => {
-    const key = retrieveTourKey(currentUri, "property");
-    const currentTourEl = DefaultTourStepsMapperObj[key];
-
-    let formattedDraftTourSteps;
-    formattedDraftTourSteps = GeneratedTourSteps.slice(
-      currentTourEl.start,
-      currentTourEl.end,
-    );
+    const key = getTourKey(currentUri, "property");
+    const currentEl = TourStepsMapper[key];
 
     setIsOpen(true);
     setCurrentStep(0);
     setCurrentThemeIdx(0);
-    setSteps(formattedDraftTourSteps);
+    setSteps(getGeneratedTourSteps.slice(currentEl.start, currentEl.end));
   };
 
   return (

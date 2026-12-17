@@ -4,20 +4,21 @@ import { useLocation } from "react-router-dom";
 
 import { ErrorOutlineRounded } from "@mui/icons-material";
 import { Alert, Button, Stack, Typography } from "@mui/material";
-import { fetchLoggedInUser, isBasePlanUser } from "common/utils";
 import { useUpdateUserByUidMutation } from "features/Api/firebaseUserApi";
-import { Role } from "features/Auth/AuthHelper";
+import { Role } from "src/constants";
+import { getIsBasePlanUser } from "src/utils/getIsBasePlanUser";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function Banner() {
+  const user = getLoggedInUser();
+
   const location = useLocation();
-  const user = fetchLoggedInUser();
   const currentPath = location?.pathname;
 
   const [updateUser] = useUpdateUserByUidMutation();
 
-  // updates user with the role of property owner;
-  // sets up seven day stripe trial as well.
-  const handleOwnerEmailConfirmation = () => {
+  // setup 7 days stripe trial & provides property owner role
+  const handleConfirmAccountCreation = () => {
     updateUser({
       uid: user?.uid,
       newData: {
@@ -26,7 +27,7 @@ export default function Banner() {
     });
   };
 
-  if (isBasePlanUser(currentPath))
+  if (getIsBasePlanUser(currentPath))
     return (
       <Alert
         icon={<ErrorOutlineRounded fontSize="small" />}
@@ -36,7 +37,7 @@ export default function Banner() {
             size="small"
             variant="outlined"
             color="error"
-            onClick={handleOwnerEmailConfirmation}
+            onClick={handleConfirmAccountCreation}
           >
             Accept
           </Button>

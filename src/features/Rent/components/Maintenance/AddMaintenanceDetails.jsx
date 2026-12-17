@@ -20,7 +20,6 @@ import {
 } from "@mui/material";
 import AButton from "common/AButton";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser, isSelectedFeatureEnabled } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useUploadMultipleImagesMutation } from "features/Api/firebaseStorageApi";
 import { useGetUserByEmailAddressQuery } from "features/Api/firebaseUserApi";
@@ -32,19 +31,19 @@ import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import MultipleImagePicker from "features/Rent/components/Image/MultipleImagePicker";
 import {
   COMPLETED_MAINTENANCE_BADGES,
-  DefaultMaintenanceCategoryTypes,
-  MaintenanceRecordEnumValues,
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
+  MAINTENANCE_CATEGORIES,
+  MAINTENANCE_RESOLUTIONS,
 } from "features/Rent/constants";
-import {
-  AddMaintenanceRecordEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
-import { celebrations } from "src/utils/celebrations";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
+import { FEATURE_FLAG_CONSTANTS } from "src/constants";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getIsSelectedFeatureEnabled } from "src/utils/getIsSelectedFeatureEnabled";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultValuesCreateMaintenanceItem ...
-// default values for creating a maintenance item
 const DefaultValuesCreateMaintenanceItem = {
   tenantFirstName: "",
   tenantLastName: "",
@@ -62,8 +61,10 @@ const AddMaintenanceDetails = ({
   setShowSnackbar,
   closeDialog,
 }) => {
-  const user = fetchLoggedInUser();
-  const isS3StorageEnabled = isSelectedFeatureEnabled("cloudService");
+  const user = getLoggedInUser();
+  const isS3StorageEnabled = getIsSelectedFeatureEnabled(
+    FEATURE_FLAG_CONSTANTS.CloudService,
+  );
 
   const { data: maintenanceRecords = [] } = useGetMaintenanceRecordsQuery(
     { propertyId: property?.id },
@@ -119,7 +120,7 @@ const AddMaintenanceDetails = ({
       propertyId: property?.id,
       propertyOwnerId: property?.createdBy,
       tenantId: primaryTenant?.id || "",
-      status: MaintenanceRecordEnumValues?.Created,
+      status: MAINTENANCE_RESOLUTIONS?.Created.action,
       createdBy: user?.uid,
       createdOn: dayjs().toISOString(),
       updatedBy: user?.uid,
@@ -142,7 +143,7 @@ const AddMaintenanceDetails = ({
       uploadMultipleImages(populatedImages);
 
       const completedMaintenanceList = maintenanceRecords?.filter(
-        (record) => record.status === MaintenanceRecordEnumValues.Completed,
+        (record) => record.status === MAINTENANCE_RESOLUTIONS.Completed.action,
       );
 
       const allocatedBadge =
@@ -151,14 +152,17 @@ const AddMaintenanceDetails = ({
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(AddMaintenanceRecordEnumValue, property.name),
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.AddNotice,
+          property.name,
+        ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: emailAddress,
-        subject: `${AddMaintenanceRecordEnumValue} - ${property.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Maintenance.AddNotice} - ${property.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,
@@ -166,7 +170,7 @@ const AddMaintenanceDetails = ({
 
       closeDialog();
       setShowSnackbar(true);
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isMaintenanceRecordLoading]);
 
@@ -254,7 +258,7 @@ const AddMaintenanceDetails = ({
                   id="maintenanceCategory"
                   label="Maintenance type"
                 >
-                  {DefaultMaintenanceCategoryTypes.map((item) => (
+                  {MAINTENANCE_CATEGORIES.map((item) => (
                     <MenuItem key={item.id} value={item.label}>
                       {item.label}
                     </MenuItem>

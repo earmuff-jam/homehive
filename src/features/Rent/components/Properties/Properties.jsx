@@ -34,7 +34,6 @@ import ConfirmationBox, {
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetSubscriptionOptionsQuery } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
@@ -50,14 +49,12 @@ import { useLazyGetRentsByPropertyIdWithFiltersQuery } from "features/Api/rentAp
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
 import AddProperty from "features/Rent/components/AddProperty/AddProperty";
 import ViewPropertyAccordionDetails from "features/Rent/components/Properties/ViewPropertyAccordionDetails";
-import {
-  AddPropertyTextString,
-  PROPERTIES_BADGES,
-} from "features/Rent/constants";
+import { ADD_PROPERTY, PROPERTIES_BADGES } from "features/Rent/constants";
 import { useVerifySubscriptionForProperties } from "features/Rent/hooks/useVerifySubscriptionForProperties";
-import { sanitizeApiFields } from "features/Rent/utils";
+import { getSanitizedApiFields } from "features/Rent/utils/getSanitizedApiFields";
 import { useAppTitle } from "hooks/useAppTitle";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const defaultDialog = {
   title: "",
@@ -69,7 +66,7 @@ const Properties = () => {
   useAppTitle("View Properties");
 
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const [updateUser] = useUpdateUserByUidMutation();
 
@@ -202,7 +199,7 @@ const Properties = () => {
   const toggleAddPropertyPopup = () => {
     setDialog({
       title: "Add Property",
-      type: AddPropertyTextString,
+      type: ADD_PROPERTY,
       display: true,
     });
   };
@@ -219,7 +216,7 @@ const Properties = () => {
       updatedOn: dayjs().toISOString(),
     };
 
-    const sanitizedPayload = sanitizeApiFields(result);
+    const sanitizedPayload = getSanitizedApiFields(result);
     createProperty(sanitizedPayload);
     closeDialog();
   };
@@ -238,7 +235,7 @@ const Properties = () => {
       const allocatedBadge = PROPERTIES_BADGES[properties?.length + 1]?.value;
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isCreatePropertyLoading, isDeletePropertyLoading]);
 
@@ -414,7 +411,7 @@ const Properties = () => {
       >
         <DialogTitle>{dialog.title}</DialogTitle>
         <DialogContent>
-          {dialog.type === AddPropertyTextString && (
+          {dialog.type === ADD_PROPERTY && (
             <AddProperty
               register={register}
               control={control}

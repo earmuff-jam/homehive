@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 
 import { Box, Menu, MenuItem, MenuList, Typography } from "@mui/material";
-import { fetchLoggedInUser } from "common/utils";
 import { usePurchaseTokenCheckoutSessionMutation } from "features/Api/externalIntegrationsApi";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // EsignTokenPriceMap ...
 // defines the valid token association for server
@@ -22,7 +22,7 @@ const TokenOptionsEnumValues = [
 ];
 
 const ViewTokenMenu = ({ open, anchorEl, handleClose }) => {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const [purchaseTokenCheckoutSession, purchaseTokenCheckoutSessionResult] =
     usePurchaseTokenCheckoutSessionMutation();

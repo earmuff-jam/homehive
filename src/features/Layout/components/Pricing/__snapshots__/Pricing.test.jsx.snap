@@ -32,7 +32,7 @@ exports[`Pricing tests > snapshot tests > matches snapshot 1`] = `
                 <h1
                   class="MuiTypography-root MuiTypography-h1 css-erxs78-MuiTypography-root"
                 >
-                  $5
+                  $5.00
                 </h1>
                 <span
                   class="MuiTypography-root MuiTypography-caption css-zz9wrd-MuiTypography-root"
@@ -90,7 +90,7 @@ exports[`Pricing tests > snapshot tests > matches snapshot 1`] = `
                 <h1
                   class="MuiTypography-root MuiTypography-h1 css-erxs78-MuiTypography-root"
                 >
-                  $15
+                  $15.00
                 </h1>
                 <span
                   class="MuiTypography-root MuiTypography-caption css-zz9wrd-MuiTypography-root"

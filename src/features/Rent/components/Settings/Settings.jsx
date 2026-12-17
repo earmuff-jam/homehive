@@ -10,6 +10,7 @@ import {
   PersonRounded,
 } from "@mui/icons-material";
 import {
+  Box,
   Card,
   Skeleton,
   Stack,
@@ -20,26 +21,39 @@ import {
   useTheme,
 } from "@mui/material";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
-import { Role } from "features/Auth/AuthHelper";
 import ExternalIntegrations from "features/Rent/components/ExternalIntegrations/ExternalIntegrations";
 import ProfileDetails from "features/Rent/components/ProfileDetails/ProfileDetails";
-import { TabPanel } from "features/Rent/components/Settings/common";
+import ManageSubscription from "features/Rent/components/Subscription/ManageSubscription";
 import Templates from "features/Rent/components/Templates/Templates";
-import ManageSubscription from "features/Subscription/ManageSubscription";
-import { useValidateSubscription } from "features/Subscription/useValidateSubscription";
 import { useAppTitle } from "hooks/useAppTitle";
+import { Role } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
+import { useValidateSubscription } from "src/utils/useValidateSubscription";
 
 dayjs.extend(relativeTime);
+
+const TabPanel = ({ children, value, index, ...rest }) => {
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`settings-tabpanel-${index}`}
+      aria-labelledby={`settings-tab-${index}`}
+      {...rest}
+    >
+      {value === index && <Box>{children}</Box>}
+    </div>
+  );
+};
 
 export default function Settings() {
   useAppTitle("View Settings");
 
   const theme = useTheme();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const [searchParams] = useSearchParams();
   const smallFormFactor = useMediaQuery(theme.breakpoints.down("sm"));
 

@@ -4,12 +4,12 @@ import { Navigate } from "react-router-dom";
 import secureLocalStorage from "react-secure-storage";
 
 import { Skeleton } from "@mui/material";
-import { HomeRouteUri, fetchLoggedInUser } from "common/utils";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
+import { HomeRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
-// AuthenticationGuard ...
 export default function AuthenticationGuard({ children }) {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: userDetails, isLoading: isUserDetailsLoading } =
     useGetUserDataByIdQuery(user?.uid, {

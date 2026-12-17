@@ -18,10 +18,10 @@ import {
   RentAppFaqRouteUri,
   RentalRoutePath,
   RentalRouteUri,
+  Role,
   SettingsRoutePath,
   SettingsRouteUri,
-} from "common/utils";
-import { Role } from "features/Auth/AuthHelper";
+} from "src/constants";
 
 const MyRental = React.lazy(
   () => import("features/Rent/components/MyRental/MyRental"),
@@ -45,7 +45,6 @@ const MyReports = React.lazy(
 
 const Faq = React.lazy(() => import("features/Rent/components/Faq/Faq"));
 
-// RentalAppRoutes ...
 export const RentalAppRoutes = [
   {
     id: 1,

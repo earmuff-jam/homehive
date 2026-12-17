@@ -11,7 +11,6 @@ const KeyMap = {
 };
 
 // InvoiceApiTagTypes ...
-// used to define the tag types for rtk query
 const InvoiceApiTagTypes = {
   getInvoiceList: "invoice/getInvoiceList",
   getInvoice: "invoice/getInvoice",
@@ -48,7 +47,6 @@ export const invoiceApi = createApi({
       },
       providesTags: [InvoiceApiTagTypes.getInvoiceList],
     }),
-
     // getInvoices ...
     // defines a function that returns invoices that match passed in IDs
     getInvoices: builder.query({
@@ -68,7 +66,6 @@ export const invoiceApi = createApi({
         }
       },
     }),
-
     // getSenderInfo ...
     // defines a function that returns sender info
     getSenderInfo: builder.query({
@@ -83,7 +80,6 @@ export const invoiceApi = createApi({
       },
       providesTags: [InvoiceApiTagTypes.sender],
     }),
-
     // getReceiverInfo ...
     // defines a function that returns receiver info
     getReceiverInfo: builder.query({
@@ -132,7 +128,6 @@ export const invoiceApi = createApi({
         InvoiceApiTagTypes.getInvoiceList,
       ],
     }),
-
     // upsertSenderInfo ...
     // defines a function that upserts sender info
     upsertSenderInfo: builder.mutation({
@@ -165,7 +160,6 @@ export const invoiceApi = createApi({
         InvoiceApiTagTypes.getInvoiceList,
       ],
     }),
-
     // upsertReceiverInfo ...
     // defines a function that upserts reciever info
     upsertReceiverInfo: builder.mutation({
@@ -200,7 +194,6 @@ export const invoiceApi = createApi({
         InvoiceApiTagTypes.getInvoiceList,
       ],
     }),
-
     // getCustomTemplates ...
     // defines a function that retrieves custom template
     getCustomTemplates: builder.query({
@@ -214,7 +207,6 @@ export const invoiceApi = createApi({
       },
       providesTags: [InvoiceApiTagTypes.templates],
     }),
-
     // upsertCustomTemplate ...
     // defines a function that upserts reciever info
     upsertCustomTemplate: builder.mutation({
@@ -228,7 +220,6 @@ export const invoiceApi = createApi({
       },
       invalidatesTags: [InvoiceApiTagTypes.templates],
     }),
-
     // getDashboardWidgets ...
     // defines a function that retrieves custom widgets for the dashboard
     getDashboardWidgets: builder.query({
@@ -244,7 +235,6 @@ export const invoiceApi = createApi({
       },
       providesTags: [InvoiceApiTagTypes.getDashboardWidgets],
     }),
-
     // upsertDashboardWidgets ...
     // defines a function that upserts dashboard widgets
     upsertDashboardWidgets: builder.mutation({

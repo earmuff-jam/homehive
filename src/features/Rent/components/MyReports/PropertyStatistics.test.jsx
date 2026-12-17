@@ -3,11 +3,11 @@ import React from "react";
 import PropertyStatistics from "./PropertyStatistics";
 import { render, screen } from "@testing-library/react";
 import { useGetMaintenanceRecordsQuery } from "features/Api/maintenanceApi";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("features/Rent/hooks/useGetSelectedPropertyDetails", () => ({
-  useSelectedPropertyDetails: vi.fn(),
+  useGetSelectedPropertyDetails: vi.fn(),
 }));
 
 vi.mock("features/Api/maintenanceApi", () => ({
@@ -25,7 +25,7 @@ describe("PropertyStatistics", () => {
       vi.clearAllMocks();
       vi.useFakeTimers();
 
-      vi.mocked(useSelectedPropertyDetails).mockReturnValue({
+      vi.mocked(useGetSelectedPropertyDetails).mockReturnValue({
         totalRent: 2000,
       });
 
@@ -40,7 +40,7 @@ describe("PropertyStatistics", () => {
     });
 
     it("renders correctly and matches snapshot", () => {
-      vi.setSystemTime(new Date("2026-08-13"));
+      vi.setSystemTime(new Date("2026-08-13T12:00:00.000Z"));
 
       const { asFragment } = render(
         <PropertyStatistics
@@ -59,7 +59,7 @@ describe("PropertyStatistics", () => {
       beforeEach(() => {
         vi.clearAllMocks();
 
-        vi.mocked(useSelectedPropertyDetails).mockReturnValue({
+        vi.mocked(useGetSelectedPropertyDetails).mockReturnValue({
           totalRent: 2000,
         });
 
@@ -159,7 +159,7 @@ describe("PropertyStatistics", () => {
       beforeEach(() => {
         vi.clearAllMocks();
 
-        vi.mocked(useSelectedPropertyDetails).mockReturnValue({
+        vi.mocked(useGetSelectedPropertyDetails).mockReturnValue({
           totalRent: 2000,
         });
 

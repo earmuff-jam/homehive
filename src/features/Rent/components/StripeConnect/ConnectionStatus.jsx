@@ -2,7 +2,7 @@ import React from "react";
 
 import { ErrorOutlineRounded, LinkOffRounded } from "@mui/icons-material";
 import { Chip, IconButton, Tooltip } from "@mui/material";
-import { StripeUserStatusEnums } from "features/Rent/components/Settings/common";
+import { STRIPE_STATUS_TYPE } from "features/Rent/constants";
 
 export default function ConnectionStatus({
   stripeAlert,
@@ -39,7 +39,7 @@ export default function ConnectionStatus({
             color={!stripeAlert && isStripeConnected ? "success" : "error"}
             onClick={handleUnlink}
             // disable link if verification started, but allow modifications
-            disabled={stripeAlert?.type === StripeUserStatusEnums.FAILURE.type}
+            disabled={stripeAlert?.type === STRIPE_STATUS_TYPE.FAILURE.type}
           >
             <LinkOffRounded fontSize="small" />
           </IconButton>
@@ -47,7 +47,7 @@ export default function ConnectionStatus({
       </>
     );
   } else if (stripeAlert) {
-    if (stripeAlert.type === StripeUserStatusEnums.FAILURE.type) {
+    if (stripeAlert.type === STRIPE_STATUS_TYPE.FAILURE.type) {
       return (
         <>
           <Chip
@@ -63,9 +63,7 @@ export default function ConnectionStatus({
               color={!stripeAlert && isStripeConnected ? "success" : "error"}
               onClick={handleUnlink}
               // disable link if verification started, but allow modifications
-              disabled={
-                stripeAlert?.type === StripeUserStatusEnums.FAILURE.type
-              }
+              disabled={stripeAlert?.type === STRIPE_STATUS_TYPE.FAILURE.type}
             >
               <LinkOffRounded fontSize="small" />
             </IconButton>
@@ -80,7 +78,7 @@ export default function ConnectionStatus({
             color={!stripeAlert && isStripeConnected ? "success" : "error"}
             onClick={handleUnlink}
             // disable link if verification started, but allow modifications
-            disabled={stripeAlert?.type === StripeUserStatusEnums.FAILURE.type}
+            disabled={stripeAlert?.type === STRIPE_STATUS_TYPE.FAILURE.type}
           >
             <LinkOffRounded fontSize="small" />
           </IconButton>

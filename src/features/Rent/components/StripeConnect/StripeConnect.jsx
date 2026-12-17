@@ -9,7 +9,6 @@ import {
 } from "@mui/icons-material";
 import { Box, Card, Grid, Skeleton } from "@mui/material";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
 import {
   useCheckStripeAccountStatusQuery,
   useCreateSecureStripeLoginLinkMutation,
@@ -22,21 +21,20 @@ import {
   useUpdateUserByUidMutation,
 } from "features/Api/firebaseUserApi";
 import HelpAndSupport from "features/Rent/components/ExternalIntegrations/HelpAndSupport";
-import {
-  PropertyOwnerStripeAccountType,
-  StripeUserStatusEnums,
-  getStripeFailureReasons,
-} from "features/Rent/components/Settings/common";
 import BankAccountInformation from "features/Rent/components/StripeConnect/BankAccountInformation";
 import ConnectionAlert from "features/Rent/components/StripeConnect/ConnectionAlert";
 import ConnectionButton from "features/Rent/components/StripeConnect/ConnectionButton";
 import ConnectionStatus from "features/Rent/components/StripeConnect/ConnectionStatus";
 import PaymentPricingInfo from "features/Rent/components/StripeConnect/PaymentPricingInfo";
 import RecentTransactions from "features/Rent/components/StripeConnect/RecentTransactions";
+import {
+  STRIPE_ACCOUNT_TYPE,
+  STRIPE_STATUS_TYPE,
+} from "features/Rent/constants";
+import { getStripeFailureReasons } from "features/Rent/utils/getStripeFailureReasons";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
-// stripeConnectOptions ...
-// defines constant stripe connect options
-const stripeConnectOptions = [
+const STRIPE_CONNECT_MENU_OPTIONS = [
   {
     id: 1,
     title: "Setup guide",
@@ -72,7 +70,8 @@ const stripeConnectOptions = [
 ];
 
 export default function StripeConnect() {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
+
   const { data: userData, isLoading: isUserDataFromDbLoading } =
     useGetUserDataByIdQuery(user?.uid, {
       skip: !user?.uid,
@@ -91,14 +90,34 @@ export default function StripeConnect() {
     },
   );
 
-  const [updateUser, updateUserResult] = useUpdateUserByUidMutation();
-  const [createAccount, createAccountResult] = useCreateStripeAccountMutation();
-  const [createSecureAccountLink, createSecureAccountLinkResult] =
-    useCreateStripeAccountLinkMutation();
+  const [updateUser] = useUpdateUserByUidMutation();
+  const [
+    createStripeAccount,
+    {
+      isLoading: isCreateStripeAccountLoading,
+      isSuccess: isCreateStripeAccountSuccess,
+      data: createStripeAccountData,
+    },
+  ] = useCreateStripeAccountMutation();
+
+  const [
+    createSecureAccountLink,
+    {
+      isLoading: isCreateSecureAccountLinkLoading,
+      isSuccess: isCreateSecureAccountLinkSuccess,
+      data: createSecureAccountLinkData,
+    },
+  ] = useCreateStripeAccountLinkMutation();
 
   // allow users to change stripe payment info securely
-  const [createSecureStripeLoginLink, createSecureStripeLoginLinkResult] =
-    useCreateSecureStripeLoginLinkMutation();
+  const [
+    createSecureStripeLoginLink,
+    {
+      isLoading: isCreateSecureStripeLoginLinkLoading,
+      isSuccess: isCreateSecureStripeLoginLinkSuccess,
+      data: createSecureStripeLoginLinkData,
+    },
+  ] = useCreateSecureStripeLoginLinkMutation();
 
   const {
     data: stripeStatus,
@@ -116,7 +135,7 @@ export default function StripeConnect() {
   const handleCreateStripe = () => {
     // connect stripe if there is no previous connection
     if (!userData?.stripeAccountId) {
-      createAccount({ email: userData?.email });
+      createStripeAccount({ email: userData?.email });
     } else {
       updateUser({
         uid: userData?.uid,
@@ -129,68 +148,45 @@ export default function StripeConnect() {
     }
   };
 
-  const handleStripeOnboardingSetup = () => {
-    createSecureAccountLink({
-      accountId: userData?.stripeAccountId,
-    });
-  };
-
-  const handleUnlink = () => {
-    updateUser({
-      uid: userData?.uid,
-      newData: {
-        stripeAccountIsActive: false,
-        updatedOn: dayjs().toISOString(),
-        updatedBy: user?.uid,
-      },
-    });
-  };
-
-  const handleManageStripeAccount = () =>
-    createSecureStripeLoginLink(userData?.stripeAccountId);
-
   useEffect(() => {
-    if (updateUserResult.isSuccess && !updateUserResult.isLoading) {
-      // do smth
-    }
-  }, [updateUserResult.isLoading]);
-
-  useEffect(() => {
-    if (
-      createSecureAccountLinkResult.isSuccess &&
-      !createSecureAccountLinkResult.isLoading
-    ) {
-      const secureURL = createSecureAccountLinkResult.data;
-      window.open(secureURL?.url, "_blank", "noopener,noreferrer");
+    if (isCreateSecureAccountLinkSuccess && !isCreateSecureAccountLinkLoading) {
+      window.open(
+        createSecureAccountLinkData?.url,
+        "_blank",
+        "noopener,noreferrer",
+      );
       return;
     }
-  }, [createSecureAccountLinkResult.isLoading]);
+  }, [isCreateSecureAccountLinkLoading]);
 
   useEffect(() => {
-    if (createAccountResult.isSuccess && !createAccountResult.isLoading) {
+    if (isCreateStripeAccountSuccess && !isCreateStripeAccountLoading) {
       updateUser({
         uid: userData?.uid,
         newData: {
-          stripeAccountId: createAccountResult?.data?.accountId,
-          stripeAccountType: PropertyOwnerStripeAccountType,
+          stripeAccountId: createStripeAccountData?.accountId,
+          stripeAccountType: STRIPE_ACCOUNT_TYPE.Owner,
           stripeAccountIsActive: true,
           updatedOn: dayjs().toISOString(),
           updatedBy: user?.uid,
         },
       });
     }
-  }, [createAccountResult.isLoading]);
+  }, [isCreateStripeAccountLoading]);
 
   useEffect(() => {
     if (
-      createSecureStripeLoginLinkResult.isSuccess &&
-      !createSecureStripeLoginLinkResult.isLoading
+      isCreateSecureStripeLoginLinkSuccess &&
+      !isCreateSecureStripeLoginLinkLoading
     ) {
-      const secureURL = createSecureStripeLoginLinkResult.data?.url;
-      window.open(secureURL, "_blank", "noopener,noreferrer");
+      window.open(
+        createSecureStripeLoginLinkData?.url,
+        "_blank",
+        "noopener,noreferrer",
+      );
       return;
     }
-  }, [createSecureStripeLoginLinkResult.isLoading]);
+  }, [isCreateSecureStripeLoginLinkLoading]);
 
   useEffect(() => {
     if (!isStripeStatusLoading && isStripeStatusSuccess) {
@@ -216,22 +212,22 @@ export default function StripeConnect() {
           status.payouts_enabled
         ) {
           setStripeAlert({
-            type: StripeUserStatusEnums.SUCCESS.type,
-            label: StripeUserStatusEnums.SUCCESS.label,
-            msg: StripeUserStatusEnums.SUCCESS.msg,
+            type: STRIPE_STATUS_TYPE.SUCCESS.type,
+            label: STRIPE_STATUS_TYPE.SUCCESS.label,
+            msg: STRIPE_STATUS_TYPE.SUCCESS.msg,
           });
         } else {
           const reasons = getStripeFailureReasons(status);
           setStripeAlert({
-            type: StripeUserStatusEnums.FAILURE.type,
-            label: StripeUserStatusEnums.FAILURE.label,
-            msg: StripeUserStatusEnums.FAILURE.msg,
+            type: STRIPE_STATUS_TYPE.FAILURE.type,
+            label: STRIPE_STATUS_TYPE.FAILURE.label,
+            msg: STRIPE_STATUS_TYPE.FAILURE.msg,
             reasons: reasons,
           });
         }
       }
     }
-  }, [isStripeStatusSuccess]);
+  }, [isStripeStatusSuccess, stripeStatus]);
 
   if (isUserDataFromDbLoading || isStripeStatusLoading)
     return <Skeleton height="10rem" width="100%" />;
@@ -258,7 +254,16 @@ export default function StripeConnect() {
               <ConnectionStatus
                 stripeAlert={stripeAlert}
                 isUserConnectedToStripe={isUserConnectedToStripe}
-                handleUnlink={handleUnlink}
+                handleUnlink={() =>
+                  updateUser({
+                    uid: userData?.uid,
+                    newData: {
+                      stripeAccountIsActive: false,
+                      updatedOn: dayjs().toISOString(),
+                      updatedBy: user?.uid,
+                    },
+                  })
+                }
               />
             </Box>
           </Box>
@@ -273,10 +278,13 @@ export default function StripeConnect() {
             stripeAlert={stripeAlert}
             handleCreateStripe={handleCreateStripe}
             isUserConnectedToStripe={isUserConnectedToStripe}
-            handleStripeOnboardingSetup={handleStripeOnboardingSetup}
+            handleStripeOnboardingSetup={() =>
+              createSecureAccountLink({
+                accountId: userData?.stripeAccountId,
+              })
+            }
             isLaoding={
-              createAccountResult.isLoading ||
-              createSecureAccountLinkResult.isLoading
+              isCreateStripeAccountLoading || isCreateSecureAccountLinkLoading
             }
           />
         </Card>
@@ -288,7 +296,9 @@ export default function StripeConnect() {
           stripeAlert={stripeAlert}
           stripeAccountData={stripeAccountData}
           isUserConnectedToStripe={isUserConnectedToStripe}
-          handleManageStripeAccount={handleManageStripeAccount}
+          handleManageStripeAccount={() =>
+            createSecureStripeLoginLink(userData?.stripeAccountId)
+          }
         />
       </Grid>
       {/* Bank Account Information */}
@@ -306,7 +316,7 @@ export default function StripeConnect() {
 
       {/* Help & Support */}
       <Grid size={{ xs: 12 }}>
-        <HelpAndSupport options={stripeConnectOptions} />
+        <HelpAndSupport options={STRIPE_CONNECT_MENU_OPTIONS} />
       </Grid>
     </Grid>
   );

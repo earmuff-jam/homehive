@@ -15,7 +15,6 @@ import {
   useTheme,
 } from "@mui/material";
 import { useGetSubscriptionOptionsQuery } from "features/Api/externalIntegrationsApi";
-import { formatCurrency } from "features/Rent/utils";
 
 export default function Pricing({
   handleRentClick,
@@ -109,7 +108,7 @@ export default function Pricing({
                     </Typography>
                     <Stack direction="row" alignItems="baseline" spacing={0.5}>
                       <Typography variant="h1" fontWeight={300}>
-                        ${formatCurrency(plan?.amount / 100)}
+                        ${(plan?.amount / 100).toFixed(2)}
                       </Typography>
                       <Typography variant="caption" color="primary.main">
                         /{plan?.interval}

@@ -26,20 +26,20 @@ import ConfirmationBox, {
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useCreateStripeManageSubscriptionLinkMutation } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
   useUpdateUserByUidMutation,
 } from "features/Api/firebaseUserApi";
 import { useGetLatestSubscriptionByEmailQuery } from "features/Api/subscriptionApi";
-import ViewOwnedBadges from "features/Badges/ViewOwnedBadges";
+import ViewOwnedBadges from "features/Rent/components/Badges/ViewOwnedBadges";
 import { ProfileSubscriptionTooltip } from "features/Rent/components/ProfileDetails/ProfileSubscriptionTooltip";
-import { StripePaymentStatusCompleted } from "features/Subscription/constants";
-import { celebrations } from "src/utils/celebrations";
+import { PAYMENT_STATUS } from "features/Rent/constants";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function ProfileDetails() {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: userData, isLoading: isUserDataLoading } =
     useGetUserDataByIdQuery(user?.uid, {
@@ -102,7 +102,7 @@ export default function ProfileDetails() {
       },
     });
     setShowSnackbar(true);
-    celebrations.commonConfetti();
+    getCelebrations.commonConfetti();
   };
 
   const handleSave = () => {
@@ -173,8 +173,7 @@ export default function ProfileDetails() {
           <Typography variant="body2" color="text.secondary">
             {user?.role}
           </Typography>
-          {latestSubscription?.subscriptionStatus ===
-            StripePaymentStatusCompleted && (
+          {latestSubscription?.subscriptionStatus === PAYMENT_STATUS.Paid && (
             <Tooltip
               title={
                 <ProfileSubscriptionTooltip
@@ -199,12 +198,12 @@ export default function ProfileDetails() {
               </Box>
             </Tooltip>
           )}
-          {latestSubscription?.subscriptionStatus ===
-            StripePaymentStatusCompleted && (
+          {latestSubscription?.subscriptionStatus === PAYMENT_STATUS.Paid && (
             <CardActions sx={{ justifyContent: "flex-end" }}>
               <AButton
+                size="small"
                 label="Manage"
-                variant="text"
+                variant="outlined"
                 onClick={() =>
                   handleManageSubscription(latestSubscription?.stripeCustomerId)
                 }

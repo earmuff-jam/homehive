@@ -10,6 +10,8 @@ export const analyticsApi = createApi({
     },
   }),
   endpoints: (builder) => ({
+    // getCurrentIPAddress ...
+    // retrieves the current IP Address
     getCurrentIPAddress: builder.query({
       query: () => {
         return `/json`;

@@ -18,29 +18,39 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { useAuthenticateMutation } from "features/Api/firebaseUserApi";
+import Pricing from "features/Layout/components/Pricing/Pricing";
+import Review from "features/Layout/components/Review/Review";
+import TitleCard from "features/Layout/components/TitleCard/TitleCard";
+import { useReveal } from "features/Layout/hooks/useReveal";
+import { useAppTitle } from "hooks/useAppTitle";
 import {
   EditInvoiceRouteUri,
   InvoiceDashboardRouteUri,
   PropertiesRouteUri,
   RentalRouteUri,
+  Role,
   ViewEsignRouteUri,
-  fetchLoggedInUser,
-} from "common/utils";
-import { useAuthenticateMutation } from "features/Api/firebaseUserApi";
-import { Role } from "features/Auth/AuthHelper";
-import Pricing from "features/Layout/components/Pricing/Pricing";
-import Review from "features/Layout/components/Review/Review";
-import TitleCard from "features/Layout/components/TitleCard/TitleCard";
-import { useReveal } from "features/Layout/useReveal";
-import { useAppTitle } from "hooks/useAppTitle";
+} from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function SplashPage() {
   useAppTitle("Home");
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const { ref, visible } = useReveal();
 
-  const [authenticate, authenticateResult] = useAuthenticateMutation();
+  const [
+    authenticate,
+    {
+      isLoading: isAuthenticateLoading,
+      isSuccess: isAuthenticateSuccess,
+      data: authenticateData,
+      isError: isAuthenticateError,
+      error: authenticateError,
+      originalArgs: authenticateOriginalArgs,
+    },
+  ] = useAuthenticateMutation();
 
   const handleAuthenticate = ({ isEsign = false }) => {
     if (!user?.uid) {
@@ -56,10 +66,10 @@ export default function SplashPage() {
   };
 
   useEffect(() => {
-    if (!authenticateResult.isLoading && authenticateResult.isSuccess) {
-      const currentUserRole = authenticateResult.data.role;
-      const isEsign = authenticateResult.originalArgs;
-      if (isEsign) {
+    if (isAuthenticateSuccess && !isAuthenticateLoading) {
+      const currentUserRole = authenticateData.role;
+      // passes true/false for esign
+      if (authenticateOriginalArgs) {
         window.location.replace(ViewEsignRouteUri);
       } else {
         currentUserRole === Role.Tenant
@@ -67,15 +77,15 @@ export default function SplashPage() {
           : window.location.replace(PropertiesRouteUri);
       }
     }
-  }, [authenticateResult.isLoading]);
+  }, [isAuthenticateLoading]);
 
-  if (authenticateResult.isError) {
+  if (isAuthenticateError) {
     return (
       <Alert severity="error">
         <Stack>
           <Typography>Error during log in. Please try again later.</Typography>
           <Typography variant="caption">
-            {authenticateResult.error?.message}
+            {authenticateError?.message}
           </Typography>
         </Stack>
       </Alert>

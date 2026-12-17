@@ -17,6 +17,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { OPT_OUT_OF_ANALYTICS_ENUM_VALUE } from "features/Layout/constants";
 
 export default function PrivacyPolicy() {
   const navigate = useNavigate();
@@ -1421,7 +1422,9 @@ export default function PrivacyPolicy() {
           component={Button}
           variant="outlined"
           marginBottom="2rem"
-          onClick={() => handleClick("/contact?subject=no_sp")}
+          onClick={() =>
+            handleClick(`/contact?subject=${OPT_OUT_OF_ANALYTICS_ENUM_VALUE}`)
+          }
         >
           Do Not Sell My Personal Information
         </Box>

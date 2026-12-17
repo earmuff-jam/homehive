@@ -29,7 +29,6 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import {
   useLazyGetBadgeValidationByBadgeKeysQuery,
@@ -39,16 +38,14 @@ import { useAssociateTenantMutation } from "features/Api/tenantsApi";
 import TenantEmailAutocomplete from "features/Rent/components/AssociateTenantPopup/TenantEmailAutocomplete";
 import {
   ASSOCIATED_TENANT_BADGES,
-  DefaultLeaseTermOptions,
+  ASSOCIATE_TENANT_LEASE_OPTIONS,
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
 } from "features/Rent/constants";
-import {
-  AddNotificationEnumType,
-  AddTenantNotificationEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
-import { celebrations } from "src/utils/celebrations";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function AssociateTenantPopup({
   closeDialog,
@@ -56,8 +53,7 @@ export default function AssociateTenantPopup({
   tenants,
   refetchGetProperty,
 }) {
-  const user = fetchLoggedInUser();
-
+  const user = getLoggedInUser();
   const [
     associateTenant,
     {
@@ -97,7 +93,7 @@ export default function AssociateTenantPopup({
     defaultValues: {
       email: "",
       startDate: dayjs().toISOString(),
-      term: DefaultLeaseTermOptions.find(
+      term: ASSOCIATE_TENANT_LEASE_OPTIONS.find(
         (leaseOption) => leaseOption.amount === 12,
       ).value,
       taxRate: 1,
@@ -172,17 +168,17 @@ export default function AssociateTenantPopup({
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(
-          AddNotificationEnumType,
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.User.AddNotice,
           associateTenantOriginalArgs?.property?.name,
         ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: associateTenantOriginalArgs?.draftData.email,
-        subject: `${AddTenantNotificationEnumValue} - ${associateTenantOriginalArgs?.property?.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.User.AddNotice} - ${associateTenantOriginalArgs?.property?.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,
@@ -191,7 +187,7 @@ export default function AssociateTenantPopup({
       reset();
       closeDialog();
       refetchGetProperty();
-      celebrations.commonConfetti();
+      getCelebrations.commonConfetti();
     }
   }, [isAssociateTenantLoading]);
 
@@ -271,7 +267,7 @@ export default function AssociateTenantPopup({
                 <MenuItem value="" disabled>
                   <em>Select Lease Term</em>
                 </MenuItem>
-                {DefaultLeaseTermOptions.map((option) => (
+                {ASSOCIATE_TENANT_LEASE_OPTIONS.map((option) => (
                   <MenuItem key={option.id} value={option?.value}>
                     {option?.label}
                   </MenuItem>

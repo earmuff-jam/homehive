@@ -22,7 +22,7 @@ import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import relativeTime from "dayjs/plugin/relativeTime";
 import UpdateMaintenanceDetails from "features/Rent/components/Maintenance/UpdateMaintenanceDetails";
-import { MaintenanceRecordEnumValues } from "features/Rent/constants";
+import { MAINTENANCE_RESOLUTIONS } from "features/Rent/constants";
 import {
   MaterialReactTable,
   useMaterialReactTable,
@@ -64,7 +64,7 @@ const ViewMaintenanceRecord = ({
   };
 
   const isSelectedItemCompleted =
-    dialog?.status === MaintenanceRecordEnumValues.Completed;
+    dialog?.status === MAINTENANCE_RESOLUTIONS.Completed.action;
 
   const columns = useMemo(
     () => [

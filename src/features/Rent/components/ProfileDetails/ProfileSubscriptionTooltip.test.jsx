@@ -3,7 +3,7 @@ import React from "react";
 import { ProfileSubscriptionTooltip } from "./ProfileSubscriptionTooltip";
 import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
-import { StripePaymentStatusCompleted } from "features/Subscription/constants";
+import { PAYMENT_STATUS } from "features/Rent/constants";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("dayjs", () => ({
@@ -13,16 +13,15 @@ vi.mock("dayjs", () => ({
   }),
 }));
 
-vi.mock("@mui/icons-material", () => ({
-  __esModule: true,
-  Payment: (props) => <div data-testid="payment-icon" {...props} />,
-  DateRangeRounded: (props) => <div data-testid="date-icon" {...props} />,
-}));
+vi.mock("@mui/icons-material", async (importOriginal) => {
+  const actual = await importOriginal();
 
-vi.mock("features/Subscription/SubscriptionGuard", () => ({
-  __esModule: true,
-  StripePaymentStatusCompleted: StripePaymentStatusCompleted,
-}));
+  return {
+    ...actual,
+    Payment: (props) => <div data-testid="payment-icon" {...props} />,
+    DateRangeRounded: (props) => <div data-testid="date-icon" {...props} />,
+  };
+});
 
 describe("ProfileSubscriptionTooltip", () => {
   it("shows loading skeleton", () => {
@@ -38,7 +37,7 @@ describe("ProfileSubscriptionTooltip", () => {
       <ProfileSubscriptionTooltip
         isLoading={false}
         data={{
-          subscriptionStatus: StripePaymentStatusCompleted,
+          subscriptionStatus: PAYMENT_STATUS.Paid,
           updatedOn: "2026-01-01T00:00:00.000Z",
         }}
       />,

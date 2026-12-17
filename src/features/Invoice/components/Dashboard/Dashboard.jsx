@@ -28,7 +28,6 @@ import {
 import AIconButton from "common/AIconButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
-import { pluralize } from "common/utils";
 import {
   useGetDashboardWidgetsQuery,
   useUpsertDashboardWidgetsMutation,
@@ -38,7 +37,8 @@ import DndGridLayout from "features/Invoice/components/Dashboard/DndGridLayout";
 import EditWidgetDrawer from "features/Invoice/components/EditWidget/EditWidgetDrawer";
 import { WidgetTypeList, WidgetTypeProps } from "features/Invoice/constants";
 import { useAppTitle } from "hooks/useAppTitle";
-import { celebrations } from "src/utils/celebrations";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getPluralizedValue } from "src/utils/getPluralizedValue";
 
 export default function Dashboard() {
   useAppTitle("Dashboard");
@@ -141,7 +141,7 @@ export default function Dashboard() {
       formMethods.reset({
         widgets: dashboardWidgets,
       });
-      dashboardWidgets?.length > 0 && celebrations?.commonConfetti();
+      dashboardWidgets?.length > 0 && getCelebrations?.commonConfetti();
     } else {
       formMethods.reset({ widgets: [] });
     }
@@ -167,8 +167,8 @@ export default function Dashboard() {
             {!medFormFactor && (
               <RowHeader
                 title="Viewing standard layout"
-                caption={`Displaying ${widgets.length} ${pluralize(
-                  widgets?.length,
+                caption={`Displaying ${widgets.length} ${getPluralizedValue(
+                  widgets,
                   "widget",
                 )}`}
                 sxProps={{

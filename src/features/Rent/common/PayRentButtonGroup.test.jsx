@@ -3,6 +3,7 @@ import React from "react";
 import PayRentButtonGroup from "./PayRentButtonGroup";
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { PAYMENT_TYPE } from "features/Rent/constants";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
@@ -15,20 +16,12 @@ const {
   mockHandleCashAppClick: vi.fn(),
 }));
 
-vi.mock("common/utils", () => ({
-  fetchLoggedInUser: () => ({ uid: "user-1" }),
+vi.mock("src/utils/getLoggedInUser", () => ({
+  getLoggedInUser: () => ({ uid: "user-1" }),
 }));
 
 vi.mock("features/Api/firebaseUserApi", () => ({
   useGetUserDataByIdQuery: (...args) => mockGetUserDataByIdQuery(...args),
-}));
-
-vi.mock("features/Rent/constants", () => ({
-  STRIPE_PAYMENT_VALUE: "STRIPE",
-  DefaultRentPaymentOptions: [
-    { id: "stripe", label: "Pay with Card", value: "STRIPE" },
-    { id: "cash-app", label: "Pay with Cash App", value: "CASH_APP" },
-  ],
 }));
 
 vi.mock("common/AButton", () => ({
@@ -44,6 +37,10 @@ vi.mock("common/AButton", () => ({
   ),
 }));
 
+const cashAppOption = Object.values(PAYMENT_TYPE).find((option) =>
+  /cashapp/i.test(option.buttonLabel),
+);
+
 const defaultProps = {
   isStripeStatusLoading: false,
   isStripeValid: true,
@@ -51,6 +48,14 @@ const defaultProps = {
   handleStripeClick: mockHandleStripeClick,
   handleCashAppClick: mockHandleCashAppClick,
   isRentPaymentSuccessForCurrentMonth: false,
+};
+
+const mockCashAppPreference = () => {
+  mockGetUserDataByIdQuery.mockReturnValue({
+    data: {
+      preferredMethodOfRentPayment: cashAppOption.value,
+    },
+  });
 };
 
 describe("PayRentButtonGroup", () => {
@@ -66,43 +71,35 @@ describe("PayRentButtonGroup", () => {
     render(<PayRentButtonGroup {...defaultProps} />);
 
     expect(
-      screen.getByRole("button", { name: "Pay with Card" }),
+      screen.getByRole("button", { name: "Card Payment" }),
     ).toBeInTheDocument();
   });
 
   it("uses the user's preferred payment method", () => {
-    mockGetUserDataByIdQuery.mockReturnValue({
-      data: {
-        preferredMethodOfRentPayment: "CASH_APP",
-      },
-    });
+    mockCashAppPreference();
 
     render(<PayRentButtonGroup {...defaultProps} />);
 
     expect(
-      screen.getByRole("button", { name: "Pay with Cash App" }),
+      screen.getByRole("button", { name: "Cash App" }),
     ).toBeInTheDocument();
   });
 
   it("calls the Stripe handler when Stripe is selected", () => {
     render(<PayRentButtonGroup {...defaultProps} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Pay with Card" }));
+    fireEvent.click(screen.getByRole("button", { name: "Card Payment" }));
 
     expect(mockHandleStripeClick).toHaveBeenCalledTimes(1);
     expect(mockHandleCashAppClick).not.toHaveBeenCalled();
   });
 
   it("calls the Cash App handler when Cash App is selected", () => {
-    mockGetUserDataByIdQuery.mockReturnValue({
-      data: {
-        preferredMethodOfRentPayment: "CASH_APP",
-      },
-    });
+    mockCashAppPreference();
 
     render(<PayRentButtonGroup {...defaultProps} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Pay with Cash App" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cash App" }));
 
     expect(mockHandleCashAppClick).toHaveBeenCalledTimes(1);
     expect(mockHandleStripeClick).not.toHaveBeenCalled();
@@ -116,14 +113,14 @@ describe("PayRentButtonGroup", () => {
     );
 
     fireEvent.click(
-      await screen.findByRole("menuitem", { name: "Pay with Cash App" }),
+      await screen.findByRole("menuitem", { name: "Pay with Cashapp" }),
     );
 
     expect(
-      screen.getByRole("button", { name: "Pay with Cash App" }),
+      screen.getByRole("button", { name: "Cash App" }),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Pay with Cash App" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cash App" }));
 
     expect(mockHandleCashAppClick).toHaveBeenCalledTimes(1);
   });
@@ -131,31 +128,34 @@ describe("PayRentButtonGroup", () => {
   it("disables the Stripe payment button when Stripe is invalid", () => {
     render(<PayRentButtonGroup {...defaultProps} isStripeValid={false} />);
 
-    expect(
-      screen.getByRole("button", { name: "Pay with Card" }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Card Payment" })).toBeDisabled();
   });
 
   it("disables the Cash App payment button when Cash App is invalid", () => {
-    mockGetUserDataByIdQuery.mockReturnValue({
-      data: {
-        preferredMethodOfRentPayment: "CASH_APP",
-      },
-    });
+    mockCashAppPreference();
 
     render(<PayRentButtonGroup {...defaultProps} isCashAppValid={false} />);
 
-    expect(
-      screen.getByRole("button", { name: "Pay with Cash App" }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Cash App" })).toBeDisabled();
   });
 
   it("shows the Stripe loading state", () => {
     render(<PayRentButtonGroup {...defaultProps} isStripeStatusLoading />);
 
     expect(
-      screen.getByRole("button", { name: "Pay with Card" }),
+      screen.getByRole("button", { name: "Card Payment" }),
     ).toHaveAttribute("data-loading", "true");
+  });
+
+  it("does not show the Stripe loading state for Cash App", () => {
+    mockCashAppPreference();
+
+    render(<PayRentButtonGroup {...defaultProps} isStripeStatusLoading />);
+
+    expect(screen.getByRole("button", { name: "Cash App" })).toHaveAttribute(
+      "data-loading",
+      "false",
+    );
   });
 
   it("disables the dropdown when rent has already been paid", () => {

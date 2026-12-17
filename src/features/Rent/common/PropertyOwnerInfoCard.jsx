@@ -34,8 +34,10 @@ import ConfirmationBox, {
 } from "common/ConfirmationBox";
 import CustomSnackbar from "common/CustomSnackbar";
 import RowHeader from "common/RowHeader";
-import { fetchLoggedInUser } from "common/utils";
-import { useCheckStripeAccountStatusQuery } from "features/Api/externalIntegrationsApi";
+import {
+  useCheckStripeAccountStatusQuery,
+  useCreateStripeCheckoutSessionMutation,
+} from "features/Api/externalIntegrationsApi";
 import {
   useGetUserDataByIdQuery,
   useUpdateUserByUidMutation,
@@ -48,28 +50,20 @@ import {
 import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import PayRentButtonGroup from "features/Rent/common/PayRentButtonGroup";
 import AddMaintenanceDetails from "features/Rent/components/Maintenance/AddMaintenanceDetails";
-import { getStripeFailureReasons } from "features/Rent/components/Settings/common";
 import {
-  AddMaintenanceRecordTextString,
+  ADD_MAINTENANCE,
   CASH_APP_BASE_URL,
   CASH_APP_PAYMENT_VALUE,
+  PAYMENT_STATUS,
+  PAYMENT_TYPE,
   STRIPE_PAYMENT_VALUE,
 } from "features/Rent/constants";
 import { useCalculateMaintenanceDetails } from "features/Rent/hooks/useCalculateMaintenanceDetails";
-import { useGenerateStripeCheckoutSession } from "features/Rent/hooks/useGenerateStripeCheckoutSession";
-import {
-  CashAppRentPaymentEnumValue,
-  CompleteRentStatusEnumValue,
-  ManualRentStatusEnumValue,
-  PaidRentStatusEnumValue,
-  RentIntentStatusEnumValue,
-  StripeRentPaymentEnumValue,
-  formatCurrency,
-  getNumberOfDaysPastDue,
-} from "features/Rent/utils";
+import { getNumberOfDaysPastDue } from "features/Rent/utils/getNumberOfDaysPastDue";
+import { getStripeFailureReasons } from "features/Rent/utils/getStripeFailureReasons";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultDialogProps ...
-// defines the default props for dialog component
 const DefaultDialogProps = {
   title: "",
   type: "",
@@ -82,7 +76,7 @@ export default function PropertyOwnerInfoCard({
   property,
   dataTour,
 }) {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: owner = {}, isLoading } = useGetUserDataByIdQuery(
     property?.createdBy,
@@ -95,14 +89,16 @@ export default function PropertyOwnerInfoCard({
     skip: !property?.id,
   });
 
-  const [getRentByMonth, getRentByMonthResult] = useLazyGetRentByMonthQuery();
+  const [createStripeCheckoutSession] =
+    useCreateStripeCheckoutSessionMutation();
+
+  const [getRentByMonth, { data: getRentByMonthData }] =
+    useLazyGetRentByMonthQuery();
 
   const [
     getMaintenanceRecord,
     { data: maintenanceRecordData, isFetching: isMaintenanceRecordsFetching },
   ] = useLazyGetMaintenanceRecordsQuery();
-
-  const { generateStripeCheckoutSession } = useGenerateStripeCheckoutSession();
 
   const { isRecentRecord } = useCalculateMaintenanceDetails(
     maintenanceRecordData,
@@ -119,8 +115,10 @@ export default function PropertyOwnerInfoCard({
   });
 
   const [updateUser] = useUpdateUserByUidMutation();
-  const [createRentRecord, createRentRecordResult] =
-    useCreateRentRecordMutation();
+  const [
+    createRentRecord,
+    { isError: isCreateRentRecordError, error: createRentRecordError },
+  ] = useCreateRentRecordMutation();
 
   const [stripeValid, setStripeValid] = useState(false);
   const [dialog, setDialog] = useState(DefaultDialogProps);
@@ -131,7 +129,7 @@ export default function PropertyOwnerInfoCard({
   );
 
   const tenant = data.find((item) => item);
-  const currentMonthRentData = getRentByMonthResult?.data;
+  const currentMonthRentData = getRentByMonthData;
 
   // check if rent is paid or intent is demonstrated
   // confirm if payee understands that bank transactions sometimes takes > 3 days to complete.
@@ -139,11 +137,12 @@ export default function PropertyOwnerInfoCard({
 
   // check if rent payment is made and is successful
   const isRentPaymentSuccessForCurrentMonth = Boolean(
-    currentMonthRentData?.some(
-      (item) =>
-        item.status === CompleteRentStatusEnumValue ||
-        item.status === PaidRentStatusEnumValue ||
-        item.status === ManualRentStatusEnumValue,
+    currentMonthRentData?.some((item) =>
+      [
+        PAYMENT_STATUS.Complete,
+        PAYMENT_STATUS.Manual,
+        PAYMENT_STATUS.Paid,
+      ].includes(item.status),
     ),
   );
 
@@ -176,8 +175,8 @@ export default function PropertyOwnerInfoCard({
 
     await createRentRecord({
       ...draftData,
-      paymentMethod: CashAppRentPaymentEnumValue,
-      status: RentIntentStatusEnumValue,
+      paymentMethod: PAYMENT_TYPE.CashApp.method,
+      status: PAYMENT_STATUS.Intent,
       createdBy: draftData?.tenantId, // tenant is the only one who can pay
       createdOn: dayjs().toISOString(),
       updatedBy: draftData?.tenantId,
@@ -187,7 +186,7 @@ export default function PropertyOwnerInfoCard({
     await updateUser({
       uid: user?.uid,
       newData: {
-        preferredMethodOfRentPayment: CashAppRentPaymentEnumValue,
+        preferredMethodOfRentPayment: PAYMENT_TYPE.CashApp.method,
       },
     }).unwrap();
 
@@ -230,22 +229,18 @@ export default function PropertyOwnerInfoCard({
       rentMonth: dayjs().format("MMMM YYYY"),
     };
 
-    const populateRentDataForStripePaymentService = {
+    const stripeCheckoutSessionData = await createStripeCheckoutSession({
       ...draftData,
       rentAmount: Math.round(rentAmount * 100),
       additionalCharges: Math.round(additionalCharges * 100),
       initialLateFee: Math.round(Number(initialLateFee) * 100),
       dailyLateFee: Math.round(Number(dailyLateFee) * 100),
-    };
-
-    const stripeCheckoutSessionData = await generateStripeCheckoutSession(
-      populateRentDataForStripePaymentService,
-    );
+    }).unwrap();
 
     await createRentRecord({
       ...draftData,
-      paymentMethod: StripeRentPaymentEnumValue,
-      status: RentIntentStatusEnumValue,
+      paymentMethod: PAYMENT_TYPE.Stripe.method,
+      status: PAYMENT_STATUS.Intent,
       createdBy: tenantId, // tenant is the only one who can pay
       createdOn: dayjs().toISOString(),
       updatedBy: tenantId,
@@ -255,7 +250,7 @@ export default function PropertyOwnerInfoCard({
     await updateUser({
       uid: user?.uid,
       newData: {
-        preferredMethodOfRentPayment: StripeRentPaymentEnumValue,
+        preferredMethodOfRentPayment: PAYMENT_TYPE.Stripe.method,
       },
     }).unwrap();
 
@@ -456,20 +451,19 @@ export default function PropertyOwnerInfoCard({
                         propertyOwnerId: property?.createdBy, // the owner of the property
                         tenantId: user?.uid, // the current payee which is also a tenant
                         tenantEmail: user?.email, // the current renter
-                        rentAmount: formatCurrency(Number(property?.rent)),
-                        additionalCharges: formatCurrency(
-                          Number(property?.additionalRent),
+                        rentAmount: Number(property?.rent).toFixed(2),
+                        additionalCharges: Number(
+                          property?.additionalRent,
+                        ).toFixed(2),
+                        initialLateFee: Number(tenant?.initialLateFee).toFixed(
+                          2,
                         ),
-                        initialLateFee: formatCurrency(
-                          Number(tenant?.initialLateFee),
-                        ),
-                        dailyLateFee: formatCurrency(
+                        dailyLateFee:
                           Number(tenant?.dailyLateFee) *
-                            getNumberOfDaysPastDue(
-                              tenant?.startDate,
-                              tenant?.gracePeriod,
-                            ).count,
-                        ),
+                          getNumberOfDaysPastDue(
+                            tenant?.startDate,
+                            tenant?.gracePeriod,
+                          ).count.toFixed(2),
                       },
                     });
                   }}
@@ -484,20 +478,19 @@ export default function PropertyOwnerInfoCard({
                         propertyOwnerId: property?.createdBy, // the owner of the property
                         tenantId: user?.uid, // the current payee which is also a tenant
                         tenantEmail: user?.email, // the current renter
-                        rentAmount: formatCurrency(Number(property?.rent)),
-                        additionalCharges: formatCurrency(
-                          Number(property?.additionalRent),
+                        rentAmount: Number(property?.rent).toFixed(2),
+                        additionalCharges: Number(
+                          property?.additionalRent,
+                        ).toFixed(2),
+                        initialLateFee: Number(tenant?.initialLateFee).toFixed(
+                          2,
                         ),
-                        initialLateFee: formatCurrency(
-                          Number(tenant?.initialLateFee),
-                        ),
-                        dailyLateFee: formatCurrency(
+                        dailyLateFee:
                           Number(tenant?.dailyLateFee) *
-                            getNumberOfDaysPastDue(
-                              tenant?.startDate,
-                              tenant?.gracePeriod,
-                            ).count,
-                        ),
+                          getNumberOfDaysPastDue(
+                            tenant?.startDate,
+                            tenant?.gracePeriod,
+                          ).count.toFixed(2),
                       },
                     })
                   }
@@ -509,7 +502,7 @@ export default function PropertyOwnerInfoCard({
                   onClick={() =>
                     setDialog({
                       title: "Create maintenance issue",
-                      type: AddMaintenanceRecordTextString,
+                      type: ADD_MAINTENANCE,
                       display: true,
                     })
                   }
@@ -528,7 +521,7 @@ export default function PropertyOwnerInfoCard({
         aria-describedby="alert-dialog-slide-description"
       >
         <DialogTitle>
-          {dialog.type === AddMaintenanceRecordTextString && (
+          {dialog.type === ADD_MAINTENANCE && (
             <Stack spacing={1}>
               <Stack
                 direction="row"
@@ -561,7 +554,7 @@ export default function PropertyOwnerInfoCard({
           )}
         </DialogTitle>
         <DialogContent>
-          {dialog.type === AddMaintenanceRecordTextString && (
+          {dialog.type === ADD_MAINTENANCE && (
             <AddMaintenanceDetails
               property={property}
               // ignore this function for tenants
@@ -599,9 +592,9 @@ export default function PropertyOwnerInfoCard({
 
       <CustomSnackbar
         severity="warning"
-        showSnackbar={createRentRecordResult.isError}
+        showSnackbar={isCreateRentRecordError}
         setShowSnackbar={() => {}}
-        title={`${createRentRecordResult.error?.message}`}
+        title={`${createRentRecordError?.message}`}
       />
     </Card>
   );

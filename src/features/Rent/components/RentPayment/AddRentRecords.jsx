@@ -12,7 +12,6 @@ import { LocalizationProvider, MobileDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AButton from "common/AButton";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import {
   useGetUserByEmailAddressQuery,
@@ -23,15 +22,16 @@ import {
   useGetRentsByPropertyIdQuery,
 } from "features/Api/rentApi";
 import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
-import { RENT_INCOME_BADGES } from "features/Rent/constants";
 import {
-  AddRentPaymentNotificationEnumValue,
-  ManualRentStatusEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
-import { celebrations } from "src/utils/celebrations";
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
+  PAYMENT_STATUS,
+  RENT_INCOME_BADGES,
+} from "features/Rent/constants";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
+import { getCelebrations } from "src/utils/getCelebrations";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 export default function AddRentRecords({
   property,
@@ -39,8 +39,7 @@ export default function AddRentRecords({
   setShowSnackbar,
   closeDialog,
 }) {
-  const user = fetchLoggedInUser();
-
+  const user = getLoggedInUser();
   const [sendEmail] = useSendEmailMutation();
 
   const [
@@ -109,7 +108,7 @@ export default function AddRentRecords({
 
     createRentRecord({
       ...draftData,
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
       createdBy: user?.uid,
       createdOn: dayjs().toISOString(),
       updatedBy: user?.uid,
@@ -123,14 +122,17 @@ export default function AddRentRecords({
       allocatedBadge &&
         validateBadge({ uid: user?.uid, keys: [allocatedBadge] });
 
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(AddRentPaymentNotificationEnumValue, property.name),
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.AddNotice,
+          property.name,
+        ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: createRentRecordOrginalArgs?.tenantEmail,
-        subject: `${AddRentPaymentNotificationEnumValue} - ${property.name}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.AddNotice} - ${property.name}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,
@@ -138,7 +140,7 @@ export default function AddRentRecords({
 
       closeDialog();
       setShowSnackbar(true);
-      celebrations?.commonConfetti();
+      getCelebrations?.commonConfetti();
     }
   }, [isCreateRentRecordLoading]);
 

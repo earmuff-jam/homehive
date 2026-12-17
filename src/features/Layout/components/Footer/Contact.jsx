@@ -13,27 +13,11 @@ import {
   Typography,
 } from "@mui/material";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
-
-// ContactEmailEnumValue ...
-const ContactEmailEnumValue = import.meta.env.VITE_PRIMARY_EMAIL;
-// DoNotSellMyInformationEnumValue ...
-const DoNotSellMyInformationEnumValue = "no_sp";
-
-const derieveEmailMessageFromQueryParams = (subject = "") => {
-  if (subject === "") {
-    return { subject: "", message: "" };
-  }
-  if (subject == DoNotSellMyInformationEnumValue) {
-    return {
-      subject: "Opt out of analytics",
-      message: "Please out me out of analytics",
-    };
-  }
-};
+import { PRIMARY_POC_EMAIL_ADDRESS } from "features/Layout/constants";
+import { getEmailMsgQueryParams } from "features/Layout/utils/getEmailMsgQueryParams";
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
-
   const draftSubject = searchParams.get("subject");
 
   const {
@@ -50,30 +34,37 @@ export default function Contact() {
     },
   });
 
-  const [sendEmail, sendEmailResponse] = useSendEmailMutation();
+  const [
+    sendEmail,
+    {
+      isLoading: isSendEmailLoading,
+      isSuccess: isSendEmailSuccess,
+      isError: isSendEmailError,
+      reset: sendEmailReset,
+    },
+  ] = useSendEmailMutation();
 
   const onSubmit = (data) => {
     sendEmail({
-      to: ContactEmailEnumValue,
+      to: PRIMARY_POC_EMAIL_ADDRESS,
       subject: data?.subject,
       text: `${data?.email} ${data?.message}`,
     });
   };
 
   useEffect(() => {
-    if (sendEmailResponse.isSuccess) {
+    if (isSendEmailSuccess) {
       const t = setTimeout(() => {
         reset();
-        sendEmailResponse.reset();
+        sendEmailReset();
       }, 3000);
       return () => clearTimeout(t);
     }
-  }, [sendEmailResponse.isLoading]);
+  }, [isSendEmailLoading]);
 
   useEffect(() => {
     if (draftSubject) {
-      const { subject, message } =
-        derieveEmailMessageFromQueryParams(draftSubject);
+      const { subject, message } = getEmailMsgQueryParams(draftSubject);
       setValue("subject", subject);
       setValue("message", message);
     }
@@ -96,13 +87,13 @@ export default function Contact() {
         sx={{ mt: 3 }}
         noValidate
       >
-        {sendEmailResponse.isSuccess && (
+        {isSendEmailSuccess && (
           <Alert severity="success" sx={{ mb: 3 }}>
             Message sent successfully! We will get back to you soon.
           </Alert>
         )}
 
-        {sendEmailResponse.isError && (
+        {isSendEmailError && (
           <Alert severity="error" sx={{ mb: 3 }}>
             Something went wrong. Please try again later.
           </Alert>
@@ -152,10 +143,10 @@ export default function Contact() {
           type="submit"
           variant="contained"
           size="large"
-          disabled={isSubmitting || sendEmailResponse.isLoading}
+          disabled={isSubmitting || isSendEmailLoading}
           sx={{ mt: 2 }}
         >
-          {sendEmailResponse.isLoading ? (
+          {isSendEmailLoading ? (
             <>
               <CircularProgress size={20} sx={{ mr: 1 }} color="inherit" />
               Sending...

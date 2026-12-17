@@ -32,7 +32,6 @@ import AButton from "common/AButton";
 import CustomSnackbar from "common/CustomSnackbar";
 import EmptyComponent from "common/EmptyComponent";
 import RowHeader from "common/RowHeader";
-import { SettingsRouteUri, fetchLoggedInUser } from "common/utils";
 import {
   useAddressOneTimePaymentMutation,
   useSendEmailMutation,
@@ -42,16 +41,17 @@ import { useGetTenantByPropertyIdQuery } from "features/Api/tenantsApi";
 import OnetimeChargeForm from "features/Rent/components/OnetimeCharge/OnetimeChargeForm";
 import QuickConnectMenu from "features/Rent/components/QuickConnect/QuickConnectMenu";
 import { handleQuickConnectAction } from "features/Rent/components/Settings/TemplateProcessor";
-import { DefaultRentalAppEmailTemplates } from "features/Rent/components/Templates/constants";
-import { useSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
 import {
-  ManualRentStatusEnumValue,
-  RentIntentStatusEnumValue,
-  getColorAndLabelForCurrentMonth,
-} from "features/Rent/utils";
+  EMAIL_TEMPLATES,
+  PAYMENT_STATUS,
+  STRIPE_PAYMENT_VALUE,
+} from "features/Rent/constants";
+import { useGetSelectedPropertyDetails } from "features/Rent/hooks/useGetSelectedPropertyDetails";
+import { getLabelColorCurrentMonth } from "features/Rent/utils/getLabelColorCurrentMonth";
+import { SettingsRouteUri } from "src/constants";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DefaultOneTimePaymentValues ...
-// defines the default values for one time payment form
 const DefaultOneTimePaymentValues = {
   note: "",
   amount: "",
@@ -64,7 +64,7 @@ const ViewPropertyAccordionDetails = ({
   isRentDetailsLoading,
 }) => {
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
   const redirectTo = (path) => navigate(path);
 
   const { data: tenants = [], isLoading: isGetTenantsLoading } =
@@ -103,7 +103,7 @@ const ViewPropertyAccordionDetails = ({
   // PaymentIntent is not considered as currentMonthRent
   const currentMonthRent = rentDetails?.find(
     (rentDetail) =>
-      rentDetail?.status !== RentIntentStatusEnumValue &&
+      rentDetail?.status !== PAYMENT_STATUS.Intent &&
       rentDetail.rentMonth === currentMonth,
   );
 
@@ -117,7 +117,7 @@ const ViewPropertyAccordionDetails = ({
   const handleCloseQuickConnect = () => setAnchorEl(null);
   const handleOpenQuickConnect = (ev) => setAnchorEl(ev.currentTarget);
 
-  const { nextPaymentDueDate, totalRent } = useSelectedPropertyDetails(
+  const { nextPaymentDueDate, totalRent } = useGetSelectedPropertyDetails(
     property,
     tenants,
     currentMonthRent,
@@ -127,7 +127,7 @@ const ViewPropertyAccordionDetails = ({
     color: statusColor,
     label: statusLabel,
     icon: statusIcon,
-  } = getColorAndLabelForCurrentMonth(
+  } = getLabelColorCurrentMonth(
     primaryTenant?.startDate,
     currentMonthRent,
     Number(primaryTenant?.gracePeriod),
@@ -139,9 +139,9 @@ const ViewPropertyAccordionDetails = ({
       propertyOwnerId: property?.createdBy,
       stripeOwnerAccountId: propertyOwnerData?.stripeAccountId,
       rentAmount: formData?.amount,
-      paymentMethod: formData?.paymentMethod || "card",
+      paymentMethod: formData?.paymentMethod || STRIPE_PAYMENT_VALUE,
       rentMonth: dayjs().format("MMMM"),
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
       tenantEmail: primaryTenant?.email,
       tenantId: primaryTenant?.id,
       note: formData.note,
@@ -154,7 +154,7 @@ const ViewPropertyAccordionDetails = ({
 
   const templates = useMemo(() => {
     const stored = localStorage.getItem("templates");
-    return stored ? JSON.parse(stored) : DefaultRentalAppEmailTemplates;
+    return stored ? JSON.parse(stored) : EMAIL_TEMPLATES;
   }, []);
 
   useEffect(() => {
@@ -186,7 +186,6 @@ const ViewPropertyAccordionDetails = ({
           flexWrap: "wrap",
         }}
       >
-        {/* LEFT SECTION */}
         <Stack direction="row" spacing={2} flex={1}>
           <Avatar sx={{ bgcolor: "primary.main", mt: 0.5 }}>
             {primaryTenant?.firstName ||
@@ -263,7 +262,6 @@ const ViewPropertyAccordionDetails = ({
           </Stack>
         </Stack>
 
-        {/* RIGHT SECTION */}
         <Box
           display="flex"
           alignItems="center"

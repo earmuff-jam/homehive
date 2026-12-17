@@ -1,12 +1,7 @@
 import secureLocalStorage from "react-secure-storage";
 
 import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
-import {
-  Role,
-  authenticateViaGoogle,
-  generateUserWithRoleShape,
-  setupStripe,
-} from "features/Auth/AuthHelper";
+import { externalIntegrationsApi } from "features/Api/externalIntegrationsApi";
 import { getAuth, signOut } from "firebase/auth";
 import {
   arrayUnion,
@@ -20,6 +15,8 @@ import {
   where,
 } from "firebase/firestore";
 import { authenticatorConfig, authenticatorFirestore as db } from "src/config";
+import { Role } from "src/constants";
+import { getUserDataFromGoogleAuth } from "src/utils/getUserDataFromGoogleAuth";
 
 // FirebaseUserApiTagTypes ...
 const FirebaseUserApiTagTypes = {
@@ -33,7 +30,8 @@ export const firebaseUserApi = createApi({
   tagTypes: Object.values(FirebaseUserApiTagTypes),
 
   endpoints: (builder) => ({
-    // fetch user data where user id matches the passed in user id from users db
+    // getUserDataById ...
+    // defines a function that fetches user data where user id matches the passed in user id from users db
     getUserDataById: builder.query({
       async queryFn(uid) {
         try {
@@ -53,7 +51,8 @@ export const firebaseUserApi = createApi({
       },
       providesTags: [FirebaseUserApiTagTypes.User],
     }),
-    // fetch user data by email address
+    // getUserByEmailAddress ...
+    // defines a function that fetches user data by email address
     getUserByEmailAddress: builder.query({
       async queryFn(emailAddress) {
         try {
@@ -82,26 +81,27 @@ export const firebaseUserApi = createApi({
       },
       providesTags: [FirebaseUserApiTagTypes.User],
     }),
-    // create user in users db
+    // authenticate ...
+    // defines a function that creates user in users db
     authenticate: builder.mutation({
-      async queryFn(isEsign = false) {
+      async queryFn(isEsign = false, { dispatch }) {
         try {
-          const userDetails = await authenticateViaGoogle();
+          const userDetails = await getUserDataFromGoogleAuth();
           const userRef = doc(db, "users", userDetails?.uid);
           await setDoc(userRef, { ...userDetails }, { merge: true });
           // refetch to get accurate roles
           const refetchUserDataSnapshot = await getDoc(userRef);
           const refetchUserData = refetchUserDataSnapshot.data();
-          const userWithRole = generateUserWithRoleShape(refetchUserData);
 
-          // default user
-          if (!Object.values(Role).includes(refetchUserData?.role)) {
+          // no roles === new user
+          const isNewUser = !Object.values(Role).includes(
+            refetchUserData?.role,
+          );
+
+          if (isNewUser) {
+            // check if is rentee; rentees get invitation for new user
             const inviteRef = doc(db, "invites", userDetails?.email);
             const inviteSnapshot = await getDoc(inviteRef);
-
-            // setup stripe subscription
-            // takes precendence over creating new user to minimize overflow
-            await setupStripe();
 
             if (inviteSnapshot.exists()) {
               const invite = inviteSnapshot.data();
@@ -118,7 +118,20 @@ export const firebaseUserApi = createApi({
               await deleteDoc(inviteRef);
               return;
             }
+
+            // if isNewUser && !invitation then setup stripe
+            await dispatch(
+              externalIntegrationsApi.endpoints.createStripeAccount.initiate(
+                userDetails?.email,
+              ),
+            ).unwrap();
           }
+
+          const userWithRole = {
+            uid: refetchUserData?.uid,
+            role: refetchUserData?.role,
+            email: refetchUserData?.email,
+          };
 
           secureLocalStorage.setItem("user", userWithRole);
           return { data: userWithRole, isEsign };
@@ -137,7 +150,8 @@ export const firebaseUserApi = createApi({
       },
       invalidatesTags: [FirebaseUserApiTagTypes.User],
     }),
-    // update user in users db
+    // updateUserByUid ...
+    // defines a function that updates user in users db
     updateUserByUid: builder.mutation({
       async queryFn({ uid, newData }) {
         try {
@@ -161,7 +175,8 @@ export const firebaseUserApi = createApi({
         FirebaseUserApiTagTypes.Badges,
       ],
     }),
-    // log off users from the system
+    // logout ...
+    // defines a function that logs off users from the system
     logout: builder.mutation({
       async queryFn() {
         try {
@@ -184,6 +199,8 @@ export const firebaseUserApi = createApi({
         FirebaseUserApiTagTypes.Badges,
       ],
     }),
+    // getBadgeValidationByBadgeKeys ...
+    // defines a function that retrieves badge validation by keys
     getBadgeValidationByBadgeKeys: builder.query({
       async queryFn({ uid, keys = [] }) {
         try {
@@ -214,6 +231,8 @@ export const firebaseUserApi = createApi({
       },
       providesTags: [FirebaseUserApiTagTypes.Badges],
     }),
+    // getUserOwnedBadges ...
+    // defines a function that retrieves user owned badges
     getUserOwnedBadges: builder.query({
       async queryFn(uid) {
         try {

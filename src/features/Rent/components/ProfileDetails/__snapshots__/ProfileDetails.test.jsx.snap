@@ -39,9 +39,7 @@ exports[`ProfileDetails > matches snapshot 1`] = `
         </h6>
         <p
           class="MuiTypography-root MuiTypography-body2 css-1wle3ir-MuiTypography-root"
-        >
-          tenant
-        </p>
+        />
       </div>
     </div>
     <div

@@ -5,7 +5,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Alert, Grid, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import AButton from "common/AButton";
 import EmptyComponent from "common/EmptyComponent";
-import { fetchLoggedInUser } from "common/utils";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import { useGetMaintenanceRecordsQuery } from "features/Api/maintenanceApi";
 import { useGetPropertiesByPropertyIdQuery } from "features/Api/propertiesApi";
@@ -18,15 +17,16 @@ import PropertyDetails from "features/Rent/common/PropertyDetails";
 import PropertyHeader from "features/Rent/common/PropertyHeader";
 import PropertyOwnerInfoCard from "features/Rent/common/PropertyOwnerInfoCard";
 import PropertyStatistics from "features/Rent/common/PropertyStatistics";
+import FinancialOverview from "features/Rent/components/FinancialOverview/FinancialOverview";
 import MaintenanceRecords from "features/Rent/components/Maintenance/MaintenanceRecords";
-import PaymentsOverview from "features/Rent/components/RentPayment/PaymentsOverview";
-import FinancialOverview from "features/Rent/components/Widgets/FinancialOverview";
+import PaymentsOverview from "features/Rent/components/PaymentsOverview/PaymentsOverview";
 import { useAppTitle } from "hooks/useAppTitle";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 const MyRental = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const { data: renter, isLoading } = useGetActiveTenantsByEmailAddressQuery(
     user?.email,
@@ -143,7 +143,7 @@ const MyRental = () => {
         />
       </Paper>
 
-      <Grid container spacing={3}>
+      <Grid container spacing={1}>
         <Grid size={{ xs: 12, md: 8 }}>
           <FinancialOverview
             isTenantsLoading={isTenantsLoading}

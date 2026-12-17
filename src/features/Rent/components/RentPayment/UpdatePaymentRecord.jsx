@@ -10,21 +10,21 @@ import { LocalizationProvider, MobileDatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import AButton from "common/AButton";
 import TextFieldWithLabel from "common/TextFieldWithLabel";
-import { fetchLoggedInUser } from "common/utils";
 import { useSendEmailMutation } from "features/Api/externalIntegrationsApi";
 import { useGetUserDataByIdQuery } from "features/Api/firebaseUserApi";
 import {
   useGetRentRecordQuery,
   useUpdateRentRecordMutation,
 } from "features/Api/rentApi";
-import { RentalPaymentEnumValues } from "features/Rent/constants";
 import {
-  ManualRentStatusEnumValue,
-  UpdateRentPaymentNotificationEnumValue,
-  appendDisclaimer,
-  emailMessageBuilder,
-  formatAndSendNotification,
-} from "features/Rent/utils";
+  EMAIL_SERVICE_NOTIFICATION_TYPE,
+  PAYMENT_STATUS,
+  PAYMENT_TYPE_LABELS,
+} from "features/Rent/constants";
+import { getAppendDisclaimer } from "features/Rent/utils/getAppendDisclaimer";
+import { getEmailMessage } from "features/Rent/utils/getEmailMessage";
+import { getSendEmailNotification } from "features/Rent/utils/getSendEmailNotification";
+import { getLoggedInUser } from "src/utils/getLoggedInUser";
 
 // DEFAULT_RENT_RECORD_FORM_VALUES ...
 // defines the rent record form values
@@ -43,7 +43,7 @@ const DEFAULT_RENT_RECORD_FORM_VALUES = {
 };
 
 const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
-  const user = fetchLoggedInUser();
+  const user = getLoggedInUser();
 
   const {
     data: rentRecord,
@@ -99,7 +99,7 @@ const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
     updateRentRecord({
       ...data,
       id: rentId,
-      status: ManualRentStatusEnumValue,
+      status: PAYMENT_STATUS.Manual,
       updatedBy: user?.uid,
       updatedOn: dayjs().toISOString(),
     });
@@ -138,17 +138,17 @@ const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
 
   useEffect(() => {
     if (isUpdateRentRecordSuccess) {
-      const emailMsgWithDisclaimer = appendDisclaimer(
-        emailMessageBuilder(
-          UpdateRentPaymentNotificationEnumValue,
+      const emailMsgWithDisclaimer = getAppendDisclaimer(
+        getEmailMessage(
+          EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.UpdateNotice,
           propertyName,
         ),
         user?.email,
       );
 
-      formatAndSendNotification({
+      getSendEmailNotification({
         to: updateRentRecordOriginalArgs?.tenantEmail,
-        subject: `${UpdateRentPaymentNotificationEnumValue} - ${propertyName}`,
+        subject: `${EMAIL_SERVICE_NOTIFICATION_TYPE.Payment.UpdateNotice} - ${propertyName}`,
         body: emailMsgWithDisclaimer,
         ccEmailIds: [user?.email],
         sendEmail,
@@ -265,7 +265,7 @@ const UpdateRentRecord = ({ rentId, propertyName, closeDialog }) => {
           <TextFieldWithLabel
             label="Payment Method *"
             id="paymentMethod"
-            value={RentalPaymentEnumValues[watch("paymentMethod")] || ""}
+            value={PAYMENT_TYPE_LABELS[watch("paymentMethod")] || ""}
             placeholder="Payment Method"
             errorMsg={errors.paymentMethod?.message}
             inputProps={{

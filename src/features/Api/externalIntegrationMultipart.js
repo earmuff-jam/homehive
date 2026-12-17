@@ -8,6 +8,8 @@ export const externalIntegrationMultipart = createApi({
     baseUrl: "/.netlify/functions/formDataProxy",
   }),
   endpoints: (builder) => ({
+    // sendPreparedDocument ...
+    // defines a function to send prepared pdf document
     sendPreparedDocument: builder.mutation({
       query: (formData) => ({
         method: "POST",
