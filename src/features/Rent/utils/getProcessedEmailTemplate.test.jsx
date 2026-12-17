@@ -21,10 +21,10 @@ describe("getProcessedEmailTemplate", () => {
   });
 
   it("replaces missing or falsy variable values with empty strings", () => {
-    const result = getProcessedEmailTemplate(
-      "Hello {{name}}, {{message}}",
-      { name: "", message: null },
-    );
+    const result = getProcessedEmailTemplate("Hello {{name}}, {{message}}", {
+      name: "",
+      message: null,
+    });
 
     expect(result).toBe("Hello , ");
   });

@@ -288,7 +288,7 @@ export default function PropertyOwnerInfoCard({
   if (isLoading) return <Skeleton height="10rem" />;
 
   return (
-    <Card sx={{ marginBottom: 3 }} data-tour={dataTour}>
+    <Card sx={{ marginBottom: 1 }} data-tour={dataTour}>
       <CardContent>
         <RowHeader
           title="Property Owner"

@@ -83,7 +83,7 @@ export default function PropertyDetails({
   }, [saveAmenitiesForPropertyResult.isLoading]);
 
   return (
-    <Card sx={{ marginBottom: 3 }} data-tour={dataTour}>
+    <Card sx={{ marginBottom: 1 }} data-tour={dataTour}>
       <PropertyMap
         location={property?.location}
         amenities={data?.propertyAmenities}

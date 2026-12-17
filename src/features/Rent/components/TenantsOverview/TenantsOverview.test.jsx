@@ -1,8 +1,8 @@
 import React from "react";
 
 import TenantsOverview from "./TenantsOverview";
-import { fireEvent, render, screen } from "@testing-library/react";
 import { useMediaQuery } from "@mui/material";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@mui/material", async () => {
@@ -15,9 +15,7 @@ vi.mock("@mui/material", async () => {
 });
 
 vi.mock("common/AButton", () => ({
-  default: ({ label, onClick }) => (
-    <button onClick={onClick}>{label}</button>
-  ),
+  default: ({ label, onClick }) => <button onClick={onClick}>{label}</button>,
 }));
 
 vi.mock("common/AIconButton", () => ({
@@ -87,9 +85,7 @@ describe("TenantsOverview", () => {
 
     render(<TenantsOverview {...defaultProps} activeTenants={[]} />);
 
-    expect(
-      screen.getByText("Associate tenants to begin."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Associate tenants to begin.")).toBeInTheDocument();
   });
 
   it("renders Tenants component when active tenants exist", () => {
@@ -127,9 +123,7 @@ describe("TenantsOverview", () => {
 
     render(<TenantsOverview {...defaultProps} />);
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Associate tenants" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Associate tenants" }));
 
     expect(toggleAssociateTenantsPopup).toHaveBeenCalledOnce();
   });
@@ -140,10 +134,7 @@ describe("TenantsOverview", () => {
     render(
       <TenantsOverview
         {...defaultProps}
-        activeTenants={[
-          { id: "tenant-1" },
-          { id: "tenant-2" },
-        ]}
+        activeTenants={[{ id: "tenant-1" }, { id: "tenant-2" }]}
       />,
     );
 

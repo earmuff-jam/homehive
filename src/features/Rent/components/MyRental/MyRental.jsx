@@ -165,7 +165,6 @@ const MyRental = () => {
           />
         </Grid>
 
-        {/* Sidebar */}
         <Grid size={{ xs: 12, md: 4 }}>
           <PropertyOwnerInfoCard
             dataTour="rental-3"

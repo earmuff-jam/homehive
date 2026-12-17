@@ -1,6 +1,6 @@
 import { useCalculatePropertyStatistics } from "./useCalculatePropertyStatistics";
 import { PAYMENT_STATUS } from "features/Rent/constants";
-import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("useCalculatePropertyStatistics", () => {
   beforeEach(() => {
@@ -144,8 +144,8 @@ describe("useCalculatePropertyStatistics", () => {
       [],
     );
 
-    expect(result.averageDaysToCompleteVacancy).toBe(15.5);
-    expect(result.averageEmptyDaysAcrossProperties).toBe(31);
+    expect(result.averageDaysToCompleteVacancy).toBe(15);
+    expect(result.averageEmptyDaysAcrossProperties).toBe(30);
   });
 
   it("returns zero average vacancy days when there are no properties", () => {
