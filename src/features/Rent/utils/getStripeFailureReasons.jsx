@@ -1,4 +1,4 @@
-export const StripeUserFailureEnums = {
+export const STRIPE_FAILURE_REASONS = {
   MISSING_BUSINESS_DETAILS:
     "Missing required business or individual information.",
   MISSING_ID_VERIFICATION:
@@ -20,7 +20,7 @@ export const getStripeFailureReasons = (account) => {
   const pastDue = req.past_due || [];
 
   if (!account.details_submitted) {
-    reasons.push(StripeUserFailureEnums.MISSING_BUSINESS_DETAILS);
+    reasons.push(STRIPE_FAILURE_REASONS.MISSING_BUSINESS_DETAILS);
   }
 
   if (!account.charges_enabled || !account.payouts_enabled) {
@@ -29,29 +29,29 @@ export const getStripeFailureReasons = (account) => {
       pending.includes("individual.verification.document") ||
       pastDue.includes("individual.verification.document")
     ) {
-      reasons.push(StripeUserFailureEnums.MISSING_ID_VERIFICATION);
+      reasons.push(STRIPE_FAILURE_REASONS.MISSING_ID_VERIFICATION);
     }
 
     if (
       due.includes("external_account") ||
       pastDue.includes("external_account")
     ) {
-      reasons.push(StripeUserFailureEnums.MISSING_BANK_ACCOUNT);
+      reasons.push(STRIPE_FAILURE_REASONS.MISSING_BANK_ACCOUNT);
     }
 
     if (
       due.includes("tos_acceptance.date") ||
       pastDue.includes("tos_acceptance.date")
     ) {
-      reasons.push(StripeUserFailureEnums.UNACCEPTED_TOS);
+      reasons.push(STRIPE_FAILURE_REASONS.UNACCEPTED_TOS);
     }
 
     if (pending.length === 0 && due.length === 0 && pastDue.length === 0) {
-      reasons.push(StripeUserFailureEnums.PENDING_STRIPE_REVIEW);
+      reasons.push(STRIPE_FAILURE_REASONS.PENDING_STRIPE_REVIEW);
     }
 
     if (reasons.length === 0) {
-      reasons.push(StripeUserFailureEnums.GENERIC_INCOMPLETE_SETUP);
+      reasons.push(STRIPE_FAILURE_REASONS.GENERIC_INCOMPLETE_SETUP);
     }
   }
 
