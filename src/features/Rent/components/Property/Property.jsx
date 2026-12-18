@@ -81,8 +81,7 @@ const Property = () => {
 
   return (
     <Stack data-tour="property-0">
-      {/* Property Header */}
-      <Paper elevation={0} sx={{ padding: 3, margin: "1rem 0rem" }}>
+      <Paper elevation={0} sx={{ padding: 3, marginY: "0.5rem" }}>
         {isPropertyLoading ? (
           <Skeleton height="5rem" />
         ) : (

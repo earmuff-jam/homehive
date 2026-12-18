@@ -15,25 +15,20 @@ const calculateRentInfo = (
     };
   }
 
-  const totalTimeline = totalMonthsRenting > 12 ? 12 : totalMonthsRenting;
-  const totalMonthsRentingInArr = Array.from(
+  const totalTimeline = Math.min(totalMonthsRenting, 12);
+  const populateRentDetails = Array.from(
     { length: totalTimeline },
     (_, idx) => idx + 1,
-  );
-
-  const populateRentDetails = Array.from(totalMonthsRentingInArr)?.reduce(
+  ).reduce(
     (acc, el) => {
-      // every iteration we add 1 month depending on how long the tenant is residing
-      const rentDueOn = dayjs(primaryTenant?.startDate)
+      const rentDueOn = dayjs(primaryTenant.startDate)
         .add(el, "month")
-        .add(primaryTenant?.gracePeriod, "day")
-        .toISOString();
+        .add(primaryTenant.gracePeriod || 0, "day");
 
-      const monthRentDueOn = dayjs(rentDueOn).format("MMMM");
+      const monthRentDueOn = rentDueOn.format("MMMM");
+
       const selectedMonthRent = rentsForSelectedProperty?.find(
-        (filteredRent) => {
-          return filteredRent?.rentMonth === monthRentDueOn;
-        },
+        (filteredRent) => filteredRent?.rentMonth === monthRentDueOn,
       );
 
       const isRentForSelectedMonthPaid = [
@@ -43,31 +38,19 @@ const calculateRentInfo = (
       ].includes(selectedMonthRent?.status);
 
       if (isRentForSelectedMonthPaid) {
-        const isRentPaidWithinGraceDeadline = dayjs(
-          selectedMonthRent?.createdOn,
-        ).isBefore(rentDueOn);
+        const rentPaidOn = dayjs(selectedMonthRent.createdOn);
 
-        // if rent is paid and within deadline
-        if (isRentPaidWithinGraceDeadline) {
+        if (!rentPaidOn.isAfter(rentDueOn)) {
           acc.totalOnTimePaymentsMade++;
         } else {
-          // if rent is paid but not within deadline
-          const isRentPaymentLate = dayjs(selectedMonthRent?.createdOn).isAfter(
-            rentDueOn,
-          );
+          const lateDays = rentPaidOn
+            .startOf("day")
+            .diff(rentDueOn.startOf("day"), "day");
 
-          if (isRentPaymentLate) {
-            // number of calendar days late
-            const timeDifference = dayjs(selectedMonthRent.createdOn)
-              .startOf("day")
-              .diff(dayjs(rentDueOn).startOf("day"), "day");
-            acc.totalLateDaysPaymentMade += timeDifference;
-          }
+          acc.totalLateDaysPaymentMade += lateDays;
         }
       } else {
-        // if rent is not paid
-        // does not take other forms of due into account
-        acc.outstandingBalance += primaryTenant?.rent;
+        acc.outstandingBalance += primaryTenant.rent;
       }
 
       return acc;
@@ -126,7 +109,7 @@ export const useCalculatePropertyStatistics = (
   );
 
   const averageOnTimeRentPayment =
-    existingRents?.length > 0
+    filteredRentsForSelectedProperty?.length > 0
       ? draftRentInfo?.totalOnTimePaymentsMade /
         filteredRentsForSelectedProperty?.length
       : 0;
@@ -146,6 +129,7 @@ export const useCalculatePropertyStatistics = (
     const tenantForSelectedProperty = existingTenants?.find(
       (existing) => existing?.propertyId === el.id,
     );
+
     const totalDiffInDays = Math.max(
       dayjs(tenantForSelectedProperty?.startDate).diff(
         dayjs(el?.moveOutDate),
@@ -153,6 +137,7 @@ export const useCalculatePropertyStatistics = (
       ),
       0,
     );
+
     return acc + totalDiffInDays;
   }, 0);
 
