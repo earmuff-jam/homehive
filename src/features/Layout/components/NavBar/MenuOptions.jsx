@@ -39,7 +39,7 @@ export default function MenuOptions({
         variant="outlined"
         onClick={handleClick}
         ariaLabel="Help with this page"
-        label={<HelpOutlineRounded />}
+        label={<HelpOutlineRounded fontSize="small" />}
       />
       <Menu
         id="customized-btn"
