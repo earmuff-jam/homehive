@@ -75,8 +75,8 @@ export default function TenantsOverview({
           <EmptyComponent caption="Associate tenants to begin." />
         ) : (
           <Tenants
-            activeTenants={activeTenants || []}
             property={property}
+            activeTenants={activeTenants || []}
             refetchGetProperty={refetchGetProperty}
           />
         )}
