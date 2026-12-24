@@ -90,6 +90,7 @@ export default function Tenants({
       updatedOn: dayjs().toISOString(),
     };
     removeTenant(updatedData);
+    setShowConfirmationBox(DefaultConfirmationBoxProps);
   };
 
   const gtSmallFormFactor = useMediaQuery(theme.breakpoints.up("sm"));

@@ -78,6 +78,9 @@ export default function AssociateTenantPopup({
 
   const [showSnackbar, setShowSnackbar] = useState(false);
 
+  const existingPrimaryPOC =
+    tenants?.filter((tenant) => tenant?.isPrimary)?.length > 0;
+
   const {
     control,
     handleSubmit,
@@ -106,7 +109,7 @@ export default function AssociateTenantPopup({
       gracePeriod: 3,
       isAutoRenewPolicySet: false,
       autoRenewDays: 60,
-      isPrimary: true,
+      isPrimary: false,
       isSoR: false,
       assignedRoomName: "",
       guestsPermittedStayDays: 15,
@@ -122,9 +125,14 @@ export default function AssociateTenantPopup({
     const draftData = { ...data };
 
     if (!draftData.isSoR) {
-      draftData.isPrimary = true;
       delete draftData.assignedRoomName;
     }
+
+    // first associated tenant is primary
+    if (!existingPrimaryPOC) {
+      draftData.isPrimary = true;
+    }
+
     draftData.id = uuidv4();
     draftData.isActive = true;
     draftData.propertyId = property.id;
@@ -137,8 +145,6 @@ export default function AssociateTenantPopup({
     associateTenant({ draftData, property });
   };
 
-  const isSoR = watch("isSoR");
-  const isPrimaryTenant = watch("isPrimary");
   const isAutoRenewPolicySet = watch("isAutoRenewPolicySet");
 
   const dailyLateFee = watch("dailyLateFee");
@@ -604,7 +610,7 @@ export default function AssociateTenantPopup({
                   <Checkbox
                     {...field}
                     checked={field.value}
-                    disabled={tenants.some((t) => t.isPrimary)}
+                    disabled={existingPrimaryPOC}
                   />
                 }
                 label="Primary point of contact (PoC)"
@@ -803,10 +809,7 @@ export default function AssociateTenantPopup({
           variant="outlined"
           type="submit"
           disabled={
-            !isValid ||
-            Object.keys(errors).length > 0 ||
-            (!isSoR && !isPrimaryTenant) ||
-            showLateFeeAlert
+            !isValid || Object.keys(errors).length > 0 || showLateFeeAlert
           }
         />
 
