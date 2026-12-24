@@ -108,7 +108,7 @@ export default function AssociateTenantPopup({
       returnedPaymentFee: 75,
       gracePeriod: 3,
       isAutoRenewPolicySet: false,
-      autoRenewDays: 60,
+      autoRenewDays: 10,
       isPrimary: false,
       isSoR: false,
       assignedRoomName: "",
@@ -543,6 +543,14 @@ export default function AssociateTenantPopup({
         />
 
         <Stack>
+          {isAutoRenewPolicySet && errors.autoRenewDays?.message && (
+            <Alert severity="warning">
+              <Typography variant="subtitle2">
+                Autorenew is limited to 10 days to give time for tenants to
+                consider lease options.
+              </Typography>
+            </Alert>
+          )}
           <Controller
             name="isAutoRenewPolicySet"
             control={control}
@@ -572,7 +580,7 @@ export default function AssociateTenantPopup({
             <TextFieldWithLabel
               label={
                 <Stack direction="row" alignItems="center">
-                  <Tooltip title="Enter the amount of days you would like the auto renewal notice to be sent within. Eg, 60 days.">
+                  <Tooltip title="Enter the amount of days you would like the auto renewal notice to be sent within. Eg, 10 days.">
                     <InfoRounded
                       color="secondary"
                       fontSize="small"
@@ -585,14 +593,20 @@ export default function AssociateTenantPopup({
                 </Stack>
               }
               id="autoRenewDays"
-              placeholder="Enter the exact days to send the lease in. Eg, 60."
+              placeholder="Enter the exact days to send the lease in. Eg, 10"
               errorMsg={errors.autoRenewDays?.message}
               inputProps={{
                 ...register("autoRenewDays", {
                   required: "Auto renewal days is required",
                   pattern: {
                     value: /^\d+$/,
-                    message: "Auto renewal days must be a valid days (e.g. 60)",
+                    message:
+                      "Auto renewal days must be a valid number (e.g. 9)",
+                  },
+                  max: {
+                    value: 10,
+                    message:
+                      "Auto renewal days must be less or equal to 10 days",
                   },
                 }),
               }}

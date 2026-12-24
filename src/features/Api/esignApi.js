@@ -1,4 +1,5 @@
 import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
+import { propertiesApi } from "features/Api/propertiesApi";
 import {
   collection,
   deleteDoc,
@@ -96,22 +97,31 @@ export const esignApi = createApi({
       providesTags: [EsignApiTagTypes.EsignPrefilledDocument],
     }),
     // createEsignDocument ...
-    // defines a function that uploads pdf documents to storage and saves the metadata
+    // defines a function that retrieves matching property details and also uploads pdf documents to storage and saves the metadata
     createEsignDocument: builder.mutation({
-      async queryFn({
-        file,
-        path,
-        fileId,
-        fileName,
-        userId,
-        signers = [],
-        pdfFormFields = [],
-        signatureBoxes = [],
-        signingFormFields = [],
-        createdAt,
-        createdBy,
-      }) {
+      async queryFn(
+        {
+          file,
+          path,
+          fileId,
+          fileName,
+          userId,
+          signers = [],
+          pdfFormFields = [],
+          signatureBoxes = [],
+          signingFormFields = [],
+          createdAt,
+          createdBy,
+        },
+        { dispatch },
+      ) {
         try {
+          const propertyDetailsResult = await dispatch(
+            propertiesApi.endpoints.getPropertiesByUserId.initiate(userId),
+          ).unwrap();
+
+          console.log(propertyDetailsResult);
+
           const storageRef = ref(firebaseCloudStorage, path);
           await uploadBytes(storageRef, file);
           const downloadURL = await getDownloadURL(storageRef);
@@ -125,6 +135,7 @@ export const esignApi = createApi({
                 fileId: fileId,
                 fileName: fileName,
                 userId: userId,
+                propertyId: propertyId,
                 signers: signers,
                 pdfFormFields: pdfFormFields,
                 signatureBoxes: signatureBoxes,
@@ -140,6 +151,7 @@ export const esignApi = createApi({
               fileId: fileId,
               fileName: fileName,
               userId: userId,
+              propertyId: propertyId,
               signers: signers,
               signatureBoxes: signatureBoxes,
               signingFormFields: signingFormFields,

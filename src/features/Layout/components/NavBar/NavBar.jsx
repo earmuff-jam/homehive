@@ -86,13 +86,12 @@ export default function NavBar({
           }}
         >
           <Stack direction="row" spacing={2} alignItems="center">
-            <img src="/logo-no-text.png" width="18%" />
+            <img src="/logo-no-text.png" width="19%" />
             <Typography
               sx={{
                 fontFamily: "'Instrument Serif', serif",
-                fontSize: "1.8rem",
+                fontSize: "1.4rem",
                 fontWeight: 700,
-                letterSpacing: "-0.02em",
               }}
             >
               Homehive
